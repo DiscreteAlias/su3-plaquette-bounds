@@ -85,5 +85,5 @@ def main(base):
             print('Example',tag,sign,w,'R=',r,'normalized support exceeding output budget by >',F((a*10**12/N).__floor__(),10**12))
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('base',type=type(OUT),nargs='?',default=OUT.parents[2]/'cascade'/'delivery')
+    p.add_argument('base',type=type(OUT),nargs='?',default=OUT.parent.parent/'conditional')
     main(p.parse_args().base.resolve())

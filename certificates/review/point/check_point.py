@@ -109,7 +109,7 @@ def census(X,J,x,N):
         out.writerows(rows)
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('base',type=Path,nargs='?',default=OUT.parents[2]/'cascade'/'delivery')
+    p.add_argument('base',type=Path,nargs='?',default=OUT.parent.parent/'conditional')
     p.add_argument('--quick',action='store_true')
     args=p.parse_args()
     base=args.base.resolve()
