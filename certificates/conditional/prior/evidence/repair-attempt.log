@@ -1,0 +1,10 @@
+worst violations Counter({'legPSD': 23, 'bridgeGram': 2, 'siteVertex': 2, 'across': 1, 'signedGram': 1, 'halfStar': 1})
+source 0.335 equality error 3.801805359294175e-16 fail 30
+0 30 18060 372450.15350392804 changed 4131 min 4.999999999502744e-12 -0.0001556430491858043 bad 193
+1 224 26456 438094.4127618261 changed 5303 min 4.999999999502744e-12 -5.636935827437741e-05 bad 109
+Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)
+Traceback (most recent call last):
+  File "calc/fullfixed.py", line 26, in <module>
+    if out is None:raise ValueError('Need next data')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Need next data

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+certificates/** -text
+*.pdf binary
+*.zip binary
+*.gz binary

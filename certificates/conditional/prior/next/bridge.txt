@@ -1,0 +1,3 @@
+compact synthetic test 1060 columns 625 equations 91 cuts. Mass corruption detected.
+position synthetic test 4422 columns 1003 equations 344 cuts. Mass corruption detected.
+Synthetic J symmetry reconstruction gives 16424 columns. No archive or physical point used.

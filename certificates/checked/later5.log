@@ -1,0 +1,77 @@
+Independent signed and mean gains, tails, and rounded weights pass. Smallest finite margin above 177699 times 1e-13.
+Joint atlas 6400 orbits 1676 multiplicities {1: 12, 4: 1530, 2: 134}
+Exact probabilities. Table sizes and sums {'sq': (2888, 9604), 'near': (664, 1280), 'bridge': (400, 1280), 'shared': (264, 768), 'X': (760, 4096), 'R': (1872, 16384), 'J': (16424, 102400), 'seven': (6028, 38416), 'U': (7264, 65536), 'wing': (1134, 1134), 'hist': (140, 140), 'vertex': (1523, 1523), 'cube': (144, 144), 'cnt': (330, 330), 'position': (4422, 4422), 'DC': (238, 800)}
+Stage 1 matched 4205 additional rows.
+Model (44720, 12602, 73659) selected 17490 used 17223 equalities 9928
+Path row incidences 0
+Extra charges [('old', '0.0000000000004442009180721')]
+Grouped charges [('sq', '0.0000000000000002438043950'), ('near', '0.0000000000000001067730367'), ('bridge', '0.0000000000000000979300498'), ('shared', '0.0000000000000001660899436'), ('X', '0.0000000000000002220446049'), ('R', '0.0000000000000004884828975'), ('J', '0.0000000000000000650000010'), ('seven', '0.0000000000000001665334536'), ('U', '0.0000000000000000643053647'), ('wing', '0.0000000000000000000000000'), ('hist', '0.0000000000000001754152378'), ('vertex', '0.0000000000000000000000000'), ('cube', '0.0000000000000000000000000'), ('cnt', '0.0000000000000001110087499'), ('position', '0.0000000000000000856213438'), ('DC', '0.0000000000000000000000000')]
+Raw 0.3230522710958589338581248 loss 0.0000000000004461939271509 y 0.3230522710954127399309739 u 0.4721369776413558009407005
+Face and one before 0.0000000000004442009180721 after 0.0000000000002394295420451
+Improved loss 0.0000000000002414225511239 y 0.3230522710956175113070009 u 0.4721369776413872439415721
+Projected loss 0.0000000000000474675255976 y 0.3230522710958114663325271 u 0.4721369776414170260730155
+selected axial directions 2250 orbits 1676 ordered matrices 6400 simultaneous {}
+positive axial directions 2245 orbits 1674 ordered matrices 6396 simultaneous {}
+Projected share of target, floor in units of 1e-18 788468369307342251
+Stage 2 matched 2222 additional rows.
+Model (44720, 12602, 75881) selected 18742 used 16585 equalities 9929
+Path row incidences 0
+Extra charges [('old', '0.0000001203048684859458250'), ('faces', '0.0000003820279659280556955')]
+Grouped charges [('sq', '0.0000000073422521421711131'), ('near', '0.0000000023162743201692555'), ('bridge', '0.0000000000000001526556658'), ('shared', '0.0000000091535878488259510'), ('X', '0.0000000129873107915064655'), ('R', '0.0000000164788012436785995'), ('J', '0.0000000475488903608497559'), ('seven', '0.0000000065997982422708567'), ('U', '0.0000000158348233892109416'), ('wing', '0.0000000321676704521552501'), ('hist', '0.0000000000471702603943059'), ('vertex', '0.0000000000000000000000000'), ('cube', '0.0000000011367489768521004'), ('cnt', '0.0000000000000002081668171'), ('position', '0.0000000128826735032314224'), ('DC', '0.0000000235023688250695532')]
+Raw 0.3231652816064749522695365 loss 0.0000006903312051312095751 y 0.3231645912752698210599613 u 0.4721542246002895726046890
+Face and one before 0.0000005023328344140015206 after 0.0000000021388312945391192
+Improved loss 0.0000001901372020117471736 y 0.3231650914692729405223628 u 0.4721543014059485530051985
+Projected loss 0.0000000841475050112070170 y 0.3231651974589699410625194 u 0.4721543176808508359004756
+selected axial directions 2535 orbits 1676 ordered matrices 6400 simultaneous {}
+positive axial directions 2242 orbits 1616 ordered matrices 6182 simultaneous {}
+Projected share of target, floor in units of 1e-18 788743986826170849
+Simultaneous rows before and after deduplication 2585 1322
+J {'sources': 6357, 'eta positive': 5242, 'R zero': 235, 'specs': 2501, 'multi-input': 2366, 'shared bin': 2366, 'target aliases': 36, 'source aliases': 206, 'activity-target collision': 896, 'distinct': 1273}
+seven {'sources': 1791, 'eta positive': 1261, 'R zero': 140, 'specs': 84, 'multi-input': 84, 'shared bin': 84, 'target aliases': 14, 'source aliases': 84, 'activity-target collision': 84, 'distinct': 49}
+Rejected duplicate input, negative amplitude, zero price on a reachable path and invalid signed support.
+Stage 3 matched 3473 additional rows.
+Model (44720, 12602, 79354) selected 19912 used 17260 equalities 9910
+Path row incidences 0
+Extra charges [('old', '0.0000002391337059806547301'), ('faces', '0.0000002665238395011861151')]
+Grouped charges [('sq', '0.0000000054503972168884473'), ('near', '0.0000000014743094384686003'), ('bridge', '0.0000000001208987386719474'), ('shared', '0.0000000000000002347167663'), ('X', '0.0000000035232315375628794'), ('R', '0.0000000157230918227519067'), ('J', '0.0000000209400217089290325'), ('seven', '0.0000000053964745331791104'), ('U', '0.0000000065584813146170895'), ('wing', '0.0000000246337982838017194'), ('hist', '0.0000000000000004440892098'), ('vertex', '0.0000000000000000000000000'), ('cube', '0.0000000077641875641271360'), ('cnt', '0.0000000131614309964023322'), ('position', '0.0000000209087867334712902'), ('DC', '0.0000000057820228361236370')]
+Raw 0.3236801560416902590056054 loss 0.0000006370946788856419504 y 0.3236795189470113733636549 u 0.4722332926397076853894018
+Face and one before 0.0000005056575454818408453 after 0.0000000008689942509437344
+Improved loss 0.0000001323061276547448395 y 0.3236800237355626042607658 u 0.4722333701508675178895248
+Projected loss 0.0000000684428483789702624 y 0.3236800875988418800353429 u 0.4722333799571851043355485
+selected axial directions 2802 orbits 1676 ordered matrices 6400 simultaneous {'combinedJ': 1273, 'combinedseven': 49}
+positive axial directions 2440 orbits 1603 ordered matrices 6134 simultaneous {'combinedJ': 1088, 'combinedseven': 29}
+Projected share of target, floor in units of 1e-18 790000670729305684
+Simultaneous rows before and after deduplication 2544 1301
+J {'sources': 6408, 'eta positive': 5277, 'R zero': 221, 'specs': 2458, 'multi-input': 2356, 'shared bin': 2356, 'target aliases': 36, 'source aliases': 196, 'activity-target collision': 928, 'distinct': 1251}
+seven {'sources': 1897, 'eta positive': 1326, 'R zero': 188, 'specs': 86, 'multi-input': 86, 'shared bin': 86, 'target aliases': 14, 'source aliases': 86, 'activity-target collision': 86, 'distinct': 50}
+Rejected duplicate input, negative amplitude, zero price on a reachable path and invalid signed support.
+Stage 4 matched 3853 additional rows.
+Model (44720, 12602, 83207) selected 20952 used 20709 equalities 9932
+Path row incidences 0
+Extra charges [('old', '0.0000000000000462330243350')]
+Grouped charges [('sq', '0.0000000000000006661338147'), ('near', '0.0000000000000002487636911'), ('bridge', '0.0000000000000002256602616'), ('shared', '0.0000000000000000809077447'), ('X', '0.0000000000000005551115123'), ('R', '0.0000000000000002444099364'), ('J', '0.0000000000000002442165553'), ('seven', '0.0000000000000001110223024'), ('U', '0.0000000000000000479616392'), ('wing', '0.0000000000000000000000000'), ('hist', '0.0000000000000002324529457'), ('vertex', '0.0000000000000000000000000'), ('cube', '0.0000000000000000000000000'), ('cnt', '0.0000000000000000718114532'), ('position', '0.0000000000000000188326466'), ('DC', '0.0000000000000000000000000')]
+Raw 0.3240250443659125623163674 loss 0.0000000000000489803088388 y 0.3240250443658635820075286 u 0.4722863486686163018441839
+Face and one before 0.0000000000000462330243350 after -0.0000000000000241666311134
+Improved loss -0.0000000000000214193466096 y 0.3240250443659339816629771 u 0.4722863486686271118336980
+Projected loss -0.0000000000000657678783828 y 0.3240250443659783301947503 u 0.4722863486686339216278707
+selected axial directions 3075 orbits 1676 ordered matrices 6400 simultaneous {'combinedJ': 2288, 'combinedseven': 77, 'twoSource': 400}
+positive axial directions 3071 orbits 1675 ordered matrices 6398 simultaneous {'combinedJ': 2288, 'combinedseven': 77, 'twoSource': 400}
+All 6400 represented with inherited half400 row 51891 or JAxial row 36078.
+Projected share of target, floor in units of 1e-18 790842601042140237
+Simultaneous rows before and after deduplication 1427 737
+J {'sources': 3575, 'eta positive': 2633, 'R zero': 366, 'specs': 1359, 'multi-input': 1300, 'shared bin': 1300, 'target aliases': 30, 'source aliases': 136, 'activity-target collision': 540, 'distinct': 697}
+seven {'sources': 1645, 'eta positive': 1194, 'R zero': 154, 'specs': 68, 'multi-input': 68, 'shared bin': 67, 'target aliases': 12, 'source aliases': 68, 'activity-target collision': 68, 'distinct': 40}
+Rejected duplicate input, negative amplitude, zero price on a reachable path and invalid signed support.
+Stage 5 matched 4722 additional rows.
+Model (44720, 12602, 87929) selected 23584 used 23268 equalities 9935
+Path row incidences 0
+Extra charges [('old', '0.0000000000002149718798784'), ('faces', '0.0000000000000120344007471')]
+Grouped charges [('sq', '0.0000000000000006327815465'), ('near', '0.0000000000000002717698821'), ('bridge', '0.0000000000000006938893903'), ('shared', '0.0000000000000000431778252'), ('X', '0.0000000000000005916041213'), ('R', '0.0000000000000005663710739'), ('J', '0.0000000000000001502884136'), ('seven', '0.0000000000000000324037069'), ('U', '0.0000000000000001638298483'), ('wing', '0.0000000000000000000000000'), ('hist', '0.0000000000000001665334536'), ('vertex', '0.0000000000000000000000000'), ('cube', '0.0000000000000000000000000'), ('cnt', '0.0000000000000000353197431'), ('position', '0.0000000000000000137623366'), ('DC', '0.0000000000000000000000000')]
+Raw 0.3245681670688525533030599 loss 0.0000000000002303680119677 y 0.3245681670686221852910922 u 0.4723697461040762144992062
+Face and one before 0.0000000000002270062806256 after 0.0000000000001744745450547
+Improved loss 0.0000000000001778362763968 y 0.3245681670686747170266631 u 0.4723697461040842808385520
+Projected loss 0.0000000000001418431937293 y 0.3245681670687107101093305 u 0.4723697461040898076389850
+selected axial directions 3376 orbits 1676 ordered matrices 6400 simultaneous {'combinedJ': 2724, 'combinedseven': 103, 'twoSource': 305}
+positive axial directions 3373 orbits 1675 ordered matrices 6398 simultaneous {'combinedJ': 2724, 'combinedseven': 103, 'twoSource': 305}
+Projected share of target, floor in units of 1e-18 792168191697499503
+PASS

@@ -1,0 +1,322 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.83in,bottom=0.88in,left=0.87in,right=0.87in,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,booktabs,xcolor,fontspec,unicode-math,fancyhdr,graphicx}
+\setmainfont{Liberation Serif}
+\setsansfont{IBM Plex Sans}
+\setmonofont{DM Mono}
+\setmathfont{latinmodern-math.otf}
+\definecolor{ink}{HTML}{122B3D}
+\definecolor{teal}{HTML}{006C67}
+\definecolor{cool}{HTML}{4F6475}
+\definecolor{paper}{HTML}{E9F5F1}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}LUNARS \enspace / \enspace MATHEMATICAL PHYSICS}
+\fancyhead[R]{\small\sffamily\color{cool}Wilson SU(3) \quad\textbar\quad 24 December 2026}
+\fancyfoot[L]{\small\sffamily\color{cool}Internal research note \enspace / \enspace Adversarial audit and finite optimization}
+\fancyfoot[R]{\small\sffamily\color{teal}\bfseries\thepage\enspace/\enspace 10}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\noindent\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\fontsize{13}{15}\selectfont\color{teal}#1\par}\vspace{-2pt}}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\vac}{\mathbf 1}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\su}{\mathrm{SU}(3)}
+\newcommand{\be}{\beta}
+\newcommand{\rel}{\mathcal R}
+\newcommand{\sgnplus}[1]{\left[#1\right]_+}
+\newcommand{\mk}{\mathcal B}
+\newcommand{\vt}{\vartheta}
+\raggedbottom
+\begin{document}
+\heading{The weighted path survives review}
+\lead{Result at \(\beta=6\).} Three fresh agents independently checked reflection positivity, the color factor and vacancy counting. The weighted path passed. Reoptimizing with every marginal free raises the earlier Star floor from $0.46833415$ to $\mathbf{0.46985945}$ in the plaquette mean. The target is $0.48544515\ldots$ and remains open.
+
+\sect{What was tested}
+Work on the periodic four-dimensional Wilson \(\mathrm{SU}(3)\) lattice of even side \(L\ge4\). Put \(h=\Re\tr(g)/3\), \(v=e^{\beta h}/\int e^{\beta h}\), \(t=\int hv\), \(\delta=t'/t\), and \(y=(u_L-t)/\delta\), where \(u_L\) is the mean plaquette. The desired inequality is
+\[
+ u_L>t+72t^5t'\quad\Longleftrightarrow\quad y>72t^6=0.40972128200\ldots
+\]
+Representations live on a spatial cut. Write \(q\) for the probability of a nontrivial link and \(Q\) for degree at least two. Fix a marked edge \(e\). The event \(B\) on a spectator square through \(e\) requires two vacant legs and its opposite edge in the adjoint. Write \(b_0,b_F\) for the probabilities of this event together with \(e=0\) or \(e\in\{3,\bar3\}\), respectively.
+
+\callout{\lead{The original inequality and two refinements}
+\[
+ y\ge q+0.9436Q+\max\{0,\ 12.15 b_0-500b_F,\ 15.15 b_0-500b_F,\ 20 b_0-860 b_F\}.
+\]
+The first nonzero term is the original test. The two stronger terms use an additional bound for the middle link. All scalar comparisons have exact checks. The analytic arguments are given below.}
+\sect{Which conclusions carry over}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Test & Interpretation & \(y\)\\
+\midrule
+Previous four inputs & Original conditional lower bound & \(0.4136203284\)\\
+Same inputs & Refined conditional lower bound & \(0.4341369680\)\\
+Mixed spatial law & Passes the specified vacant-source tests & \(0.3912342446\)\\
+Free finite relaxation & Certified interval for its minimum & $(.30821998,.30823531)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The first two rows use \(q=0.36,\ Q=0.02,\ b_0=0.00501353770925,\ b_F=0.0000523323095\). No Wilson marginal has been assigned those values. The last two rows concern distinct relaxations. The mixed law fails the occupied-source inequalities in the last row.
+
+\sect{How much did the weighted path add?}
+With the same Star parameters, count equations and one-link charges, a dual without the 252 path rows gives $y>0.29835070$. A feasible point with all of them has $y<0.29835310$. Thus their gain here is under $0.0000024$. The final joint dual uses none of these rows or their budgets. Its improvement comes from keeping representation and multi-square information.
+\sect{Scope of the optimization}
+The joint certificate reaches over $75.22\%$ of the desired correction. A rational point at $y\simeq0.314$ still passes the enlarged system and two complete sets of matrix tests at the resolutions on page 9. This limits those tests alone. The arithmetic is replayable. The transfer and reflection arguments are mathematical proofs proposed for review, with no claim of formal verification or priority.
+\newpage
+\heading{Three attacks on the path proof}
+\sect{1 \quad Reflection on the periodic lattice}
+Use \(v=\sum_R d_R\lambda_R\chi_R\), with \(d_R\) dimension, and \(\lambda_0=1,\lambda_3=t\). On the time cut, let \(K\) be product convolution by \(v\), \(M\) the spatial Wilson weight, and \(P\) gauge averaging. Then \(H=M^{1/2}(M^{1/2}KPM^{1/2})^{L-1}M^{1/2}\) satisfies \(PH=HP=H\). For \(X=H^{1/2}K^{1/2}/\sqrt{\tr(KH)}\), a diagonal sector function has mean \(\E D=\tr(X^*XD)\). Differentiating a normalized temporal face yields \(y=\E g_R\) with \(g_R=\lambda'_R/(\delta\lambda_R)\).
+
+On a different square \(i\) through the same edge, list the links cyclically as \(e,a,c,b\). Take \(D=\ind_{\{e=0,B\}}z_{acb}\), with \(B\) the spectator test and \(z\) as below. For \(\phi=\sqrt2\,\Re\tr(U_i)=\sqrt{18}\, h(U_i)\) put \(T=K^{-1/2}M_\phi K^{1/2}D\). Only the four changed factors require inversion. With the finite cutoff, the relevant fusion spaces are finite.
+
+Restore \(P\) in the trace. Reflection across the two planes bisecting the marked direction has disjoint crossing-link endpoints even when \(L=4\), so those links may be gauge fixed to identity. Other crossing plaquettes pair reflected variables by \(C(gh^{-1})\), a positive kernel when the character coefficients are nonnegative. The insertion replaces \(v\) on \(i\) by \((h-t)v\), whose multipliers are \(\lambda'_R\ge0\). A conjugate pair of leg weights may be signed. The positive decomposition of \(z\) below therefore gives
+\[
+ \Re\tr(X^*XT)\ \ge\ \sqrt{18}\,t\,\E D. \tag{1}
+\]
+
+\sect{2 \quad Color normalization}
+Let \(r_R=\max_{\pi,J}\lambda_R/\lambda_J\) and \(m_R=\max_\pi\sum_{J\subset\pi\otimes R}d_J\lambda_R/(3d_R\lambda_J)\), with \(\pi=3,\bar3\) and \(J\subset\pi\otimes R\). Safe upper bounds suffice. For \(U f(g)=\pi(g)f(g)\), right translation gives \(U^*R_hU=\pi(h)R_h\). Hence the square of \(A=K_\ell^{-1/2}UK_\ell^{1/2}\) is \(A^*A=\sum_J(\lambda_R/\lambda_J)\Pi_J\) on input \(R\). Its normalized color trace is bounded by \(m_R\) by Schur's lemma.
+
+The orthonormal entries \(\sqrt3\,\pi_{uv}(g_e)\) on a vacant mark start the chain with the unit vector \(\sum_u |u,u\rangle/\sqrt3\). Its untouched reference permits the first color trace even for entangled links. The next two factors cost at most \(r_c,r_a\), and the mark costs \(1/t\). Reversing the word and taking the dual interchanges the legs. The two orientations in $\phi$ each have coefficient $1/\sqrt2$ and orthogonal marked outputs. Distinct squares can have overlapping outputs.
+
+\sect{3 \quad Vacancy counting}
+For any nonnegative link cost \(f\), let \(V\) count the vacant edges of \(i\). After dropping \(B\) only from a nonnegative cost term, symmetry gives
+\[
+ \E\!\left[\ind_{e=0}\frac{\sum_{\ell\in i} f_\ell}{V}\right]
+ =\tfrac14\E\!\left[\ind_{V>0}\sum_{\ell\in i}f_\ell\right]\le\E f.
+\]
+The fraction at \(V=0\) is defined as zero. Disjoint spectator events with the same charging square may be summed before this step. Overlapping events require separate bounds.
+\newpage
+\heading{A sharper cost for two successive links}
+The original proof uses \(T^*T\le D^2L/t\), where \(L=r_c(r_a m_b+r_b m_a)/2\). The index on a scalar denotes the corresponding link's representation. One can reduce this cost without assuming that intertwiners on neighboring links are independent.
+
+\sect{Trace over the starting color}
+After bounding the last link \(a\) by \(r_a\), the remaining operator on the two links, in one orientation, is
+\[
+ B_{bc}=\tfrac13\tr_{\rm color}(A_b^*A_c^*A_c A_b).
+\]
+It preserves the \(c\) sector by the single-link calculation. It also preserves the \(b\) sector, since a right translation of \(b\) conjugates the expression inside the color trace by a constant color matrix. Work on these blocks. The original bound is \(B_{bc}\le m_b r_c\).
+
+For the second estimate commute \(K_b^{-1}\) through \(A_c^*A_c\) and bound \(\lambda_b K_b^{-1}\) by \(r_b\) on the fusion image of \(U_b\). The resulting partial trace of \(U_b^*(A_c^*A_c)U_b\) equals the partial trace of \(A_c^*A_c\), pointwise in \(b\), by unitarity. This proves \(B_{bc}\le r_b m_c\). No projection onto a middle-link sector is inserted into the full three-link norm.
+
+\sect{The same reflection works}
+With \(s_x(c)=\min(m_x/r_x,m_c/r_c)\), take
+\[
+ L=\tfrac12 r_a r_b r_c\big(s_a(c)+s_b(c)\big),\qquad
+ z=L^{-1}=\frac2{r_c}\int_0^\infty
+ \frac{\exp[-s_a(c)x]}{r_a}\frac{\exp[-s_b(c)x]}{r_b}\,dx.
+\]
+Set \(z=0\) outside the cutoff. For each \(c\) the integrand factors into matching reflected halves. In the original version take \(s_x=m_x/r_x\). From (1), the support of \(XT^*\) on \(e\in\{3,\bar3\},B\), and \(\|XT^*\|_{\rm HS}^2\le\E D/t\), one obtains
+\[
+ b_F\ \ge\ \E[\ind_{\{e=0,B\}}p_{acb}],\qquad p_{acb}=18t^3z_{acb}. \tag{2}
+\]
+\sect{Scalar verification}
+Put \(f_R=g_R-\ind_{d\ge1}-0.9436\ind_{d\ge2}\), where \(d=p+q\) for Dynkin label \((p,q)\). For each row, the checker verifies \(C p_{acb}+(f_a+f_b+f_c)/V\ge G\) with \(e=0\). Page 2 converts this to the gain \(G b_0-C b_F\).
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Price & Cutoff & \(C\) & Finite minimum & Certified \(G\)\\
+\midrule
+Original &37&500&12.207595&12.15\\
+Improved &46&500&15.154066&15.15\\
+Improved &59&860&20.047458&20.00\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For an excluded label the walk length is at least its degree and \(V\le3\). The independent Weyl determinant check uses exact dominance reductions. The original tensor walk also checks all 27,508,200 triples directly.
+\newpage
+\heading{What changes when the mark is occupied}
+For a directed fundamental insertion use the cyclic word \(e,a,c,b\). Let \(\mu(R,S,A,B)\) denote its probability in the order \((e,c,a,b)\), optionally intersected with a fixed condition on the other three parallel opposite links. All four labels use the cyclic orientation. A reversed link carries the dual representation.
+
+\sect{Directed reflection positivity}
+At six the unnormalized weight is \(\exp(\chi_3+\chi_{\bar3})=\sum_R A_R\chi_R\). Write \(w_{kl}\) for the multiplicity of \(R\) in \(3^{\otimes k}\otimes\bar3^{\otimes l}\) divided by \(k!l!\). The coefficient of \((\chi_3-3t)v\) has the sign of \(\sum(k-3t)w_{kl}\). For \(d\ge4\), pair \(k=0,1\) with \(k+2\) and replace \(l\) by \(l-1\). Since \(3\otimes3\) contains \(\bar3\),
+\[
+ w_{k+2,l-1}\ge\frac{l}{(k+1)(k+2)}w_{kl}.
+\]
+The two ratios are at least \(2\) and \(1/2\) in the respective cases. The inequalities \(2(2-3t)>3t\) and \((3-3t)/2>3t-1\) cover the deficits without overlap. Small degrees are checked by fusion. At the trivial label equality holds. The dual follows by conjugation.
+
+\sect{Resolve the two parallel outputs}
+Take input \(e=R,c=S,a=b=0\), with \(\pi=3\), and define \(v_{RJ}=d_J\lambda_R/(3d_R\lambda_J)\) for \(J\subset3\otimes R\). Projecting the two parallel outputs onto \(J,K\), the squared norm on this input is \(v_{RJ}v_{SK}/t^2\). Indeed, integrating the two vacant legs produces two independent Kronecker contractions, each with factor \(1/3\). The sums of squared projected matrix-entry maps on the two remaining links are \(d_J/d_R\) and \(d_K/d_S\) by Schur's lemma. The two vacant output multipliers cost \(t^{-2}\).
+
+The directed analogue of (1) gives a lower bound \(3t\) times input mass. Apply Cauchy--Schwarz separately to each projected block and sum. The result is
+\[
+ 3t^2\sqrt{\mu(R,S,0,0)}\ \le\
+ \sum_{J,K}\sqrt{v_{RJ}v_{SK}\,\mu(J,K,3,3)}. \tag{3}
+\]
+For \(S=0\) cancel \(v_{0,3}=1/t\) and divide by the square root of nonzero input mass. The normalized channel sum must reach \(3t^{5/2}>0.34815256\).
+
+\sect{A concrete failure}
+The spatial model on page 5 gives the following values. Each test fails separately.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\(R\) & \(J\) outputs & Input mass & Channel sum, upper bound\\
+\midrule
+\(3\)&\(\bar3,6\)&0.0434251585&0.181273\\
+\(\bar3\)&\(1,8\)&0.0434251585&0.118595\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The code compares squared rational upper bounds to a lower bound on \(9t^5\). The test is sensitive to which representation carries the probability, even if the total activity is unchanged.
+\newpage
+\heading{How far vacant inputs can go}
+\sect{A spatial probability law below the target}
+Assign two independent variables to each spatial square, independently across squares. The first, $s\in\mathbb Z/3$, has weights $(1,0.065,0.065)$. The second, $H$, has the Dynkin labels and relative weights below. Normalize each list separately.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Label & $(0,0)$ & $(2,0),(0,2)$ & $(1,1)$ & $(3,0),(0,3)$ & $(2,1),(1,2)$ \\
+\midrule
+Per label & 1 & .00075 & .0031 & .000001 & .000012\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At an oriented edge, sum the four incident $H$ componentwise, dualizing negative incidences. Add $(0,0),(1,0)$ or $(0,1)$ according as the signed sum of the four $s$ values is $0,1$ or $2$ modulo three. Reversing the edge conjugates the result. Direct convolution gives
+\[
+ q=0.36598631039\ldots,\quad Q=0.01829196524\ldots,\quad
+ 0.39123424458<\E g_R<0.39123424460 .
+\]
+\sect{Why a large set of local tests accepts it}
+A vacant mark forces all incident $H$ to vanish. On the chosen square shift $s$ by one unit of the desired sign. The mark becomes $3$ or $\bar3$ and each other label follows an allowed fusion step, including the wrap from residue two to zero. The ratio of image to input weight is at least $.065$, and at least one if the initial residue of that square is nonzero. For a higher insertion $T$ in the table set its $H$ to $T$, up to duality. The increase on each edge is the highest-weight summand. Both moves are injective on the underlying face variables and keep all exterior labels fixed.
+
+For a directed insertion $T$ define $r,m$ as on page 2 for that direction, replacing $3$ by $d_T$ and counting multiplicities. Every other input edge on the square has degree at most ten. Let $r_*,m_*$ be minima over this input range and its two orientations. The script checks that the insertion price
+\[
+ d_T^2\lambda_T^3/(r_*m_*^2)
+\]
+is below the corresponding weight ratio. This dominates the two-link and original path prices, including the two independent color traces when $c$ is vacant.
+
+For the unrestricted-leg rotation tests fix the face variables crossing the marked axial plane. They determine the parallel spectators. The two leg labels now come from independent sums on three faces, with fixed offsets. Put $u_T(R)=\sum_{J\subset T\otimes R} A_J/A_R$ with multiplicity. The checker bounds $d_T^2\lambda_T(\E[u_T/d_T])^2/(r_*(\E m)^2)$ by the same available ratio, taking the worst orientations and offsets at each fixed central residue. Cauchy--Schwarz then combines the conditioned estimates. This verifies only the indicated vacant-input comparisons.
+
+\callout{\lead{What the example decides.} A spatial law can pass these support and rotation tests below the target. Equation (3) rules it out by using an occupied input. No gauge-field realization, Gauss constraint or compliance with all Star tests is asserted for this law.}
+\newpage
+\heading{Rotating a square with two free legs}
+Write $D$ for the source condition and $\E_D f=\E[\ind_D f]$. In this section $D$ fixes only the two parallel edges and possibly some other parallel labels in the same slab. All expectations are unnormalized. For a directed fundamental define
+\[
+ u_\pi(R)=\sum_{J\subset\pi\otimes R} A_J/A_R,\qquad
+ u_*(R)=\min_{\pi=3,\bar3}u_\pi(R),\qquad Z_R=(m_R^2+r_R^2)/2 .
+\]
+Here $r,m$ without a direction maximize over the two signs. A target probability below includes the unchanged spectator condition.
+
+\sect{Two parallel vacancies}
+In the pairing $\tr(HM_{\chi_3}KD)/\tr(KH)$ exchange the marked direction and time. Every projected time face is parallel to this coordinate plane and remains a projected face. Reversal of their common convention is removed by simultaneous charge conjugation. The inserted face is now the temporal face on one leg, say $a$. Its Wilson multiplier with the character included, divided by its old multiplier, is $u_\pi(R_a)$ for one sign, by the character product rule. If $D$ is conjugation invariant, the average of the two signs gives $3(t+\delta g_a)$.
+
+For $e=c=0$ the norm costs $m_am_b/t^2$ at most. Indeed the two vacant links give independent color contractions. Bound the product by the average of the two squares and use leg exchange symmetry. Completing the square with any $s\ge0$ gives
+\[
+ \Prob(3,3)\ge9t^2\E_D[2s\,u_*(R_a)/3-s^2m_a^2]. \tag{4}
+\]
+For conjugation-invariant $D$ one may use $t+\delta g_a$ in place of $u_*/3$. The code uses both forms. The rotated expression cannot simply be reused when a spectator also fixes leg labels.
+
+For clarity, after expanding the directed character, integrating the vacant mark and opposite link supplies $\delta$ contractions with coefficient $1/9$. Each of the two remaining color sums is then a full trace of $A^*A$ with cost $3m$ at most. The vacant multipliers supply $t^{-2}$. Thus there is no ninefold norm penalty.
+\sect{One parallel vacancy}
+With one parallel edge $R\ne0$ and the other vacant let $P_J$ be the target probability of $J$ at the former and $3$ at the latter. In Cauchy--Schwarz use weights $\lambda_R/\lambda_J$ on these target probabilities. The reciprocal weights on the squared norms cancel the inverse multiplier on the occupied edge. Its middle color operation is now unitary. The other two links cost at most $(m_ar_b+m_br_a)/2$, whose expectation is bounded by $\E_D Z_a$. Thus
+\[
+ \sum_{J\subset 3\otimes R}(\lambda_R/\lambda_J)P_J
+ \ge t\,\E_D[2s u_*(R_a)-s^2 Z_a]. \tag{5}
+\]
+For $R=3,\bar3$ one can also keep a single output. The projected pairing is at least $(d_J/d_R)\E_D[1/r_a]$, as shown on page 7. Its norm is bounded by the same sum of squared norms. Applying the preceding weighted estimate to just that pairing gives
+\[
+ P_J\ge t (d_J/d_R)^2(\lambda_J/\lambda_R)
+       \E_D[2s/r_a-s^2 Z_a]. \tag{6}
+\]
+For a negative right side one may use zero. This convention allows a lower bound on the positive prefactor in (5) or (6) even for a signed bracket.
+\newpage
+\heading{Projection and infinite-label checks}
+\sect{The pairing in (6)}
+Base the two loops at the occupied edge $g$. In the pairing the output projection acts on $\chi_3(gB)\chi_R(gA)$, with the other matrices independent of $g$. Orthogonality of isotypic sectors inserts $\Pi_J$ in the tensor trace. This commutes with the common gauge action. Fix the crossing links as on page 2. The two factors now couple reflected tangential links, each in the order $xy^{-1}$, choosing the initial side consistently. The $R$ factor is its original positive projected crossing kernel, with its matrix indices still open.
+
+The other matrix kernel is $v(xy^{-1})\pi(xy^{-1})$. Its operator is $U K U^*$ with $U$ multiplication by $\pi(x)$. On scalar sector $S$ it dominates $\lambda_S I/r_S$. Indeed $U^*$ takes that sector to the allowed dual fusion outputs and the coupled right action diagonalizes the result, as on page 2. Tensoring with the positive $R$ kernel and contracting with $\Pi_J$ preserves the inequality. Since $\tr_{\rm color}\Pi_J=(d_J/d_R)I_R$, the replacement gives the claimed factor times the rotated expectation of $1/r_a$. All remaining kernels are positive across this reflection.
+
+\sect{Directed weights and higher circulations}
+For $\pi=3$ use just its own $m^+,r^+$ in cyclic orientations. Reversing the word and dualizing both the edge variables and the representation leaves these numbers unchanged at each physical link. The two upper bounds for the same squared map commute with one another. Their geometric mean is also an upper bound. To see this, add $\epsilon I$, invert, average the inverse upper bounds and invert again. The resulting harmonic mean is at most the geometric mean. Take $\epsilon\downarrow0$. With $W=\sqrt{m^+r^+}$ the directed version of (2) therefore has price $9t^3/(W_aW_b r_c^+)$. Its inverse-cost weight factors across the two legs. Reflected conjugation compensates the reversed cyclic edge. The test restricts both legs to the same set and counts only compatible fusion outputs.
+
+Starting with all four links vacant gives per-orientation mass at least $d_T^2\lambda_T^6$ times input for $T=3,6,8$. For $6$ use both signs together and conjugation symmetry. In the notation on page 4 the relative coefficient of $\chi_6+\chi_{\bar6}$ times the weight is the mean of $k(k-1)+l(l-1)-k-l$, at least $d^2/2-2d$ for $d\ge5$. For $8$, use $\chi_8=\chi_3\chi_{\bar3}-1$. Each directed ratio is at least $3t$ and the larger is at least $d/2$. Multiplication by a character preserves coefficient order, giving at least $3td/2-1$. Smaller labels are checked separately.
+
+\sect{A uniform truncation estimate}
+Write $A_R=\sum W_n(R)/n!$ with mean index $\nu_R$. Then $g_R=(\nu_R-6t)/(6\delta)$. Each fusion neighbor satisfies $W_{n+1}(J)\ge W_n(R)$, so Jensen and $d_J\le3d_R$ give $r_R\le3(\nu_R+1)$. Replacing a single face by its projected kernel and using $|\chi_R|\le d_R$ gives $\Prob(R)\le d_R^2\lambda_R\Prob(0)$. Consequently
+\[
+ \E[r_R^2\ind_{d\ge35}]\le 9\sum_{n\ge35}(n+1)^2 6^n/n! <3\cdot10^{-9}.
+\]
+This also justifies the unrestricted-leg norm estimates by truncation and convergence in squared norm. More explicitly, truncate both leg inputs before estimating the norm. The discarded squared norm is bounded by a constant times $\E[(r_a^2+r_b^2)\ind_{\max(d_a,d_b)>M}]$, which tends to zero. The pairing converges by Cauchy--Schwarz.
+\newpage
+\heading{Coupling the four squares}
+A wing is the three-link path $a,c,b$ outside the mark. Use the alphabet $0,3,\bar3,6,\bar6,8,\star$, with $\star$ denoting every degree at least three. Keep $\mu(e,c,a,b;k)$ where $k$ counts vacant opposite links on the other three wings. Symmetry exchanges the two legs and simultaneously conjugates all labels. Full square symmetry is imposed only after summing over $k$.
+
+\sect{Two count distributions}
+With the mark vacant split the seven Star classes into eight. In order they are an empty wing, a sole fundamental on a leg or opposite, two active with $c$ vacant or a leg vacant, all active, and a sole higher label on a leg or opposite. For each count vector $g$ of sum four let $P_g$ include vacancy of the mark. There are 330 such masses. Let $n(g)$ count wings in classes $1,2,4,7$, exactly those with $c=0$. For a class $j$ with vacancy flag $v_j$ require
+\[
+ 4\Prob(e=0,\text{class }j,k)=\sum_{g:n(g)=k+v_j}g_j P_g.
+\]
+Also keep the histogram $H_{e,g}$ of the four opposite labels in classes $0,3,\bar3,\text{higher}$, grouped by the same four classes for $e$. Each of the 35 histograms per mark is coupled by the analogous equation. No independence or arbitrary permutation symmetry of the four wings is used. The counts average over the four distinguished positions.
+
+\sect{Putting a price on a specified neighbor}
+For parallel spectators alone, (4) at $s=.075$ gives $\Prob(3,3,B)\ge .0512\Prob(0,0,B)-10^{-9}$. The integrand including $9t^2$ exceeds $.0512$ through degree 20. Above that the checker sums the possible deficit with the single-face bound on page 7. For $g_0>0$, $h=g-\mathbf e_0+\mathbf e_3$, this yields
+\[
+ h_3H_{3,h}\ge .0512\,g_0H_{0,g}-4\cdot10^{-9}.
+\]
+Indeed specify the histogram of the other three edges, then sum over the four choices. For a distinguished spectator with opposite label $j\notin\{0,3\}$, let $P_{e,j,k}$ sum over both legs. For $0\le k\le2$ the analogous count gives
+\[
+ (3-k) P_{3,j,k}\ge .0512(k+1)P_{0,j,k+1}-3\cdot10^{-9}.
+\]
+There are $k+1$ eligible input vacancies and at most $3-k$ possible outputs per spectator.
+
+When both spectator legs are fixed vacant use the unrotated two-color-trace estimate. Restrict both inserted legs to degree at most two. The price $9t^4/(m_a^+m_b^+)$ exceeds $.0449$. In the last display impose spectator leg vacancy on both sides, replace $.0512$ by $.0449$ and replace the error by $3(.0449)\Prob(e=c=0,\ a\text{ or }b=\star,k)$ on the inserted wing. This union bound drops the spectator tag after excluding a high input. It works for $j=3$ as well, with the same count of possible outputs.
+\newpage
+\heading{A test that needs several wings}
+\sect{What one square misses}
+Fix $e,c,k$ and form the seven by seven matrix $G_{ab}=\mu(e,c,a,b;k)$. The same axial reflection as on page 2 gives $G\succeq0$. For any real vector $v$ put the leg kernel with coefficients $v_a$ on one side and the reflected conjugate on the other. Conjugation cancels the cyclic reversal. The fixed parallel kernels are positive operators even when their densities change sign. Summing over allowed parallel labels preserves positivity.
+
+The finite optimization uses selected integer directions, including directions suggested by negative eigenvalues in successive numerical solutions. A stronger test checks every direction of every $G$ by exact leading principal minors. There are $7^2\cdot4=196$ matrices.
+
+\sect{A separating inequality}
+On a vacant mark fix which opposite links are vacant. On one half give a vacant leg weight $s$ if its opposite is vacant, weight $r$ otherwise. Give each occupied leg weight one. Use the product over the four legs and reflect. Summing over choices with $n$ vacant opposites gives
+\[
+ \boxed{\sum_{g:n(g)=n}P_g\ s^{2g_1+g_2+g_7}\ r^{2(g_3+g_8)+g_5}\ge0} . \tag{7}
+\]
+Indices refer to the eight classes on page 8, starting at one. The exponents count vacant legs on both halves. This proof needs no distribution of a sole occupied leg between left and right. The checker also allows an arbitrary real weight on occupied legs in each group, by homogeneity and continuity.
+
+\callout{\lead{An exact rejection.} Before the final family of 712 product tests, a rational point at $y\simeq0.311$ passed every earlier row and all 196 positive-definiteness checks. For $n=3$, $s=-3/4$, $r=1$, its value in (7) lies strictly between $-0.0104310$ and $-0.0104309$. The failure is detectable in the vacant-mark counts alone.}
+\sect{A stronger replacement witness}
+A second rational point passes the enlarged system and all 196 matrices. It even admits the following extension of its vacant-mark counts at binary leg resolution. Fix the first $n$ opposites vacant. Within the two opposite-status groups place the prescribed numbers of wings having zero, one or two occupied legs uniformly. For a wing with one occupied leg choose its side by an independent fair coin. These choices are only for constructing a witness.
+
+The resulting array of the left and right four-bit leg patterns is $16\times16$. For each $n=0,\ldots,4$ all leading principal minors are strictly positive. In particular the point passes (7) for every real $s,r$ and every real half-function on these binary patterns. This auxiliary extension need only realize the stated binary projection of the counts. It gives no simultaneous construction for all signed labels or for adjacent marks.
+\newpage
+\heading{What the certificates establish}
+\sect{The free optimization}
+All 50 checksums and the complete prior Star replay passed, including the invalid-input controls. The new program evaluates the Star parameter lists in the anchor file and the last point witness at six. It retains the eight equalities and obtains all 210 old masses by merging the two sole-higher cases. The old seven-edge vacancy moment is $\sum_g g_1(g_1-1)P_g/12$. The fundamental-mark metric also uses the actual two-fundamental adjacent and opposite masses in Star (6). The retained circulation bound uses several trial amplitudes. We add Star (4) at the marked position for each $k$ since its proof permits the fixed parallel spectator projection. The Star archive in the package gives the definitions and proofs of those inherited rows.
+
+In (3) square the sum using positive product weights $p_Jp_K$ with each list summing to one. This gives linear inequalities with coefficients $v_{RJ}v_{SK}/(p_Jp_K)$. In the path tests, sum positive parts only over disjoint classes of the same spectator. Each group has its own budget $y-q-.9436Q$. The code also tests one leg pair in a wing with other specified wings entirely vacant or with nonvacant opposites. These are positive reflected products summed over ordered choices.
+
+\sect{Rounding and certificate replay}
+Use lower charges $0,1,1,2.0921,2.0921,1.9436,2.9921$ and denote their mean by $E$. For degrees 3 through 34 the code bounds the bracket in the conjugation-invariant (4) by zero from below. It charges at most $0.5(y-E)$ and $0.1(y-E)$ in (5) and (6), respectively, in addition to the top-bin penalties in the code. Each row uses its own bound. The tail on page 7 costs less than $10^{-9}$ per row. All decimal inputs are used as rationals.
+
+The normalized linear program has 3,457 nonnegative coordinates, 689 homogeneous equality rows and 14,080 inequality rows, plus normalization. The checker sums integer multiples of the selected rows. It subtracts the maximum positive residual per unit of normalized square mass and the positive residuals on bounded auxiliary coordinates. For a lower bound below one it suffices to consider $y\le1$, so every path auxiliary is at most 10,000 in code units. Separately, an integer vector divided by its total mass verifies the upper endpoint.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Assignment & $y$ & $q$ & $Q$ & $b_0$ & $b_F$\\\midrule
+Finite feasible & .30823530 & .292429 & .014400 & .004120 & .000883\\
+Stronger feasible & .31400000 & .294785 & .016627 & .003989 & .000609\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\callout{\lead{Decision.} The finite dual gives $u_L(6)>0.46985945$ under the operator arguments. The target is $0.485445154978\ldots$. Next require one signed law for the four parallel neighbors and both sets of legs, with matching distributions at adjacent marked links. Separate positive matrices leave these consistency requirements open.}
+\end{document}

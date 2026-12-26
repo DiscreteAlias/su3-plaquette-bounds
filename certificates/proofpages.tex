@@ -1,0 +1,70 @@
+\pg{short}{A two-input inequality}
+Fix the exterior histograms. Let $p_{ij}$ be the probability of the two parallel labels $(i,j)$ with both legs vacant. Let $P_{IJ}$ use labels $(I,J)$ with both legs positive. All events retain the same exterior. Here $0$ denotes the trivial representation and the letter $H$ merges the higher labels.
+
+\callout{\lead{A test requiring no cap gain.} For every exterior pair at $\beta=6$,
+\[
+ \boxed{p_{0+}+p_{0-}\ \le\ 20\bigl(P_{+,0}+P_{+,-}+P_{+,H}\bigr).}
+\]
+The two inputs can both use the higher output. Its probability appears only once.}
+
+\sect{A short derivation}
+Inserting the positive fundamental on a mark gives
+\[
+ 0\mapsto 3,\qquad 3\mapsto\bar3\oplus6,\qquad
+ \bar3\mapsto 1\oplus8 .
+\]
+In the last display $1$ denotes the trivial representation. The fine images of the two inputs are disjoint. The higher contributions $P_{+,6}$ and $P_{+,8}$ therefore sum to at most $P_{+,H}$. With $w_{iI}=d_I\lambda_i/(3d_i\lambda_I)$, write $W_s$ for the sum of the products of the two mark weights over the fine image of $s$.
+For each input apply the projected trial on page 5 with amplitude $9/100$, unit prices and zero gain. Its output mass is at least $K_sp_s$, where
+\[
+ K_s=6t^2(9/100)-(9/100)^2W_s,\qquad
+ K_{0+}>0.050300742718,\quad K_{0-}>0.051134571754 .
+\]
+Each coefficient exceeds $1/20$. Adding the two fine estimates before grouping the higher labels proves the claim. Neither orthogonality at a shared fine output nor a signed cap improvement is needed here.
+
+\sect{A strict separation of the earlier model}
+The round 2 witness has
+\[
+ y_B=\frac{6026561715050772205182198379}{17999999999999998084250000000}
+     =0.33480898416948\ldots .
+\]
+It passes 75,881 inequalities, the three full matrix families of round 2 and 10,016 continuous comparisons. These comprise 8,352 individual directed or paired channel tests and 1,664 support tests with vacant marks. The ordered input labels range over $0,+,-$ in the histogram law and the first six classes in the finer law. Each comparison covers all parameters of the earlier two-class formula.
+
+Nevertheless 11 of the 400 short tests fail. At $g=(2,0,1,0)$ and $h=(2,0,0,1)$ the left side minus the right side is exactly
+\[
+ \frac{17104287168633672}{71999999999999992337}=0.000237559544\ldots .
+\]
+This exhibits information lost by allowing the two separate comparisons to use the full higher mass independently.
+
+\pg{projection}{One probability for each output}
+\sect{Trial vectors}
+Expand $v=\sum_i d_i\lambda_i\chi_i$ with $d_i=\dim i$ and $\lambda_3=\lambda_{\bar3}=t$. On the temporal cut let $K$ be the product convolution and $H_0$ the positive operator from the rest of the torus, including the endpoint gauge averages. Put $B=H_0^{1/2}K^{1/2}/\sqrt{\tr(H_0K)}$. For an event projector $E$, its probability equals $\|BE\|_{\hs}^2$.
+
+For each distinct ordered pair of \emph{exact} inputs $s=(i,j)$, let $E_s$ require both legs vacant. Take the same fixed exterior throughout. Let $N$ multiply by the conjugate trace of the cyclic spatial square. Then $N^*$ creates two positive legs. For each reachable fine output $f=(I,J)$ with these legs let $F_f$ be its projector. Define
+\[
+ Y_{sf}=\sqrt{\frac{\lambda_i\lambda_j}{t^2\lambda_I\lambda_J}}\,BE_s N F_f,
+ \qquad
+ W_{sf}=w_{iI}w_{jJ},\qquad p_s=\|BE_s\|_{\hs}^2 .
+\]
+Cycling the convolution square root through the trace converts each output eigenvalue to the input eigenvalue. Summing $F_f$ restores the insertion. Comparing crossing coefficients on the upper cap using page 6 gives
+\[
+ \sum_f\Re\langle B,Y_{sf}\rangle_{\hs}\ge3t(p_s+G_s),
+ \qquad
+ \|Y_{sf}\|_{\hs}^2=p_sW_{sf}/t^2 .
+\]
+The pairing bound is for the sum. Every output of $s$ must therefore use the same amplitude.
+
+\sect{Why terms at the same fine output are orthogonal}
+Different outputs are orthogonal by the right projections. For the same output, cycling the trace places $E_s N F_f N^*E_{s'}$ together, before any assumption on $B^*B$. Each initially vacant leg contracts two fundamental entries with Haar factor $1/3$. The marks then separate. The first factor, with $M$ denoting multiplication, is
+\[
+ \sum_{a,b}P_i M_{\overline{U_{ab}}}P_I M_{U_{ab}}P_{i'} .
+\]
+It intertwines both translations and hence vanishes if $i\ne i'$. On the matching block its trace is $d_i d_I$ by the two Clebsch--Gordan isometries, giving scalar $d_I/d_i$. The other mark gives $d_J/d_j$ or zero. This proves the norm and eliminates all cross terms between distinct inputs, even at an identical fine output.
+
+\sect{Simultaneous comparison}
+Group the fine outputs into disjoint ordered bins $Q$. Set $W_{sQ}=\sum_{f\subset Q}W_{sf}$ and $P_Q=\|BQ\|_{\hs}^2$. Expand $\sum_Q c_Q\|BQ-(t/c_Q)\sum_{s,f\subset Q}h_s Y_{sf}\|_{\hs}^2\ge0$. For $h_s\ge0$ and positive prices this gives
+\[
+ \boxed{\sum_Q c_QP_Q\ \ge\
+ 6t^2\sum_s h_s(p_s+G_s)
+ -\sum_s h_s^2p_s\sum_Q W_{sQ}/c_Q .}
+\]
+An unreachable output may be omitted. Disjoint events with equal probabilities keep both prices. The coarse histogram law and its projections are tested separately.

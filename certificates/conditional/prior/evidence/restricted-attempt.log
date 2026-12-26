@@ -1,0 +1,9 @@
+With no path cuts 0.32034805209146056 0.47172174011085655
+worst violations Counter({'JAxial': 216, 'gainJ': 165, 'RAxial': 89, 'JSeam': 67, 'gainseven': 65, 'sevenAxial': 54, 'fixedMinor': 53, 'USeam': 45, 'XAxial': 35, 'sevenSeam': 28, 'RSeam': 26, 'XSeam': 12, 'UAxial': 5})
+source 0.335 equality error 2.117230002429693e-15 fail 860
+The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+Traceback (most recent call last):
+  File "calc/localtest.py", line 28, in <module>
+    if out is None:raise ValueError('Need next data')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Need next data

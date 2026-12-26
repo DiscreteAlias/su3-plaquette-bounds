@@ -1,0 +1,13 @@
+Orientation generators, transverse positions and torus seams pass.
+t is strictly between .422531739649 and .422531739650.
+strict gain lower bounds (1, 0) .2965948 .3634087
+strict gain lower bounds (0, 1) .4302226 .3634087
+strict gain lower bounds (2, 0) .5943384 .7603161
+strict gain lower bounds (0, 2) .9262937 .7603161
+strict gain lower bounds (1, 1) .7063459 .7063459
+class gains through degree 11, paired = False 0.29659487444295973 0.5943384874807143
+strict gain lower bound for degree at least three 8833221/10000000
+class gains through degree 11, paired = True 0.3634087679550375 0.706345952009338
+strict gain lower bound for degree at least three 5436843/5000000
+Low degrees and all inequalities for the tail pass.
+Examples pass. Second strengthened bound = 419/1680000

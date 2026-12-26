@@ -1,0 +1,44 @@
+Joint
+Caps verified: 3457 coordinates, 3 mass tables, 722 square representatives, 226 summed orbits
+Weights 756 raw >= 0.3082199953042184525 loss <= 0.0000000102240538271
+  y >= 0.3082199850801646255 u >= 0.4698594543304 coverage >= 0.7522674525694
+  one maximum per mass table gives y >= 0.3082199850801669311
+  finite feasible 1232941200803447040/4000000000000029001
+Joint, path ablation
+Caps verified: 3457 coordinates, 3 mass tables, 722 square representatives, 226 summed orbits
+Weights 292 raw >= 0.2983507065243843903 loss <= 0.0000000000000071006
+  y >= 0.2983507065243772897 u >= 0.4683440094462 coverage >= 0.7281796665814
+  one maximum per mass table gives y >= 0.2983507065243775538
+Adjacent
+Caps verified: 7586 coordinates, 9 mass tables, 722 square representatives, 226 summed orbits
+Weights 2291 raw >= 0.3144263493604032566 loss <= 0.0000000070337091028
+  y >= 0.3144263423266941538 u >= 0.4708124512780 coverage >= 0.7674152067112
+  one maximum per mass table gives y >= 0.3144263427516458655
+  finite feasible 22639645034553908736/71999999999995718845 strong 19295179053749151744/47999999999999993831
+Signed, initial
+Caps verified: 39934 coordinates, 14 mass tables, 722 square representatives, 226 summed orbits
+Weights 24676 raw >= 0.3155138667500023141 loss <= 0.0000000187634282383
+  y >= 0.3155138479865740759 u >= 0.4709794396632 coverage >= 0.7700694639042
+  one maximum per mass table gives y >= 0.3155138481409735959
+  residual costs by family (approx.) [('U', '1.66537e-10'), ('mu', '2.09374e-11'), ('old', '1.85669e-08'), ('sl', '9.08095e-12')]
+  old and path support {'path': 28, 'pathmargin': 3, 'old.filter': 1, 'old.rot': 1, 'starMetric': 2}
+  no path terms or caps, y >= 0.3155138470224272592 u >= 0.470979439515156 coverage >= 0.770069461551067
+  zeroed weights ('starMetric',) unrefined y >= -2.742468766353
+  zeroed weights ('old.filter', 'old.rot', 'starMetric') unrefined y >= -2.224757948753
+  zeroed weights ('rotate', 'sec', 'projection') unrefined y >= -0.898001168809
+  zeroed weights ('energy',) unrefined y >= 0.315513847985
+  zeroed weights ('directed',) unrefined y >= 0.306299977019
+  finite feasible 15148319911861005312/48000000000000066719
+Signed, sweep
+Weights 25685 raw >= 0.3155165824793380591 loss <= 0.0000000219623006205
+  y >= 0.3155165605170374386 u >= 0.4709798561769 coverage >= 0.7700760843327
+  one maximum per mass table gives y >= 0.3155165626794148467
+  residual costs by family (approx.) [('U', '2.27547e-09'), ('mu', '9.84513e-11'), ('old', '1.93833e-08'), ('sl', '2.05128e-10')]
+  old and path support {'path': 28, 'pathmargin': 1, 'old.filter': 1, 'old.rot': 1, 'starMetric': 2}
+  no path terms or caps, y >= 0.3155165603950069317 u >= 0.470979856158234 coverage >= 0.770076084034933
+  zeroed weights ('starMetric',) unrefined y >= -2.740726059976
+  zeroed weights ('old.filter', 'old.rot', 'starMetric') unrefined y >= -2.223321675216
+  zeroed weights ('rotate', 'sec', 'projection') unrefined y >= -0.898137344036
+  zeroed weights ('energy',) unrefined y >= 0.315516560516
+  zeroed weights ('directed',) unrefined y >= 0.306323057771
+PASS

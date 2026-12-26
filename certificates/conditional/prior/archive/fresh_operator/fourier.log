@@ -1,0 +1,20 @@
+t,m,n 0.4225317396499835 0.13596172736339107 0.16225979947993818
+directed fundamental, symmetric pair and adjoint crossing bounds pass
+filter blocks 1716 nontrivial gaps 0.011156699034243938 ((0, 1), (0, 2)) 0.07918604508563469 ((0, 1), (0, 2), 1, Fraction(3, 2))
+rotated gain lower 0.051213450257463884 uniform error upper 7.02171446190254e-11
+one fundamental > 0.05121516 lower ~ 0.05121516025107134
+two fundamentals > 0.10243032 lower ~ 0.10243032050214268
+one symmetric > 0.00022740 lower ~ 0.00022740632620210982
+one adjoint > 0.00116800 lower ~ 0.0011680073713543908
+all higher > 0.00162280 lower ~ 0.0016228200237586104
+both vacancies, one sign > 0.0449 lower ~ 0.0449229953894446
+single sign reversal > .0404 lower ~ 0.040403402825625136
+single sign higher > .0673 lower ~ 0.06737693680659304
+single sign singlet > .0318 lower ~ 0.031874057444847795
+Young source > .27 lower ~ 0.27156863801659675
+signed split source > .121 lower ~ 0.12121020847687541
+two vacancies root source > .2868 lower ~ 0.28686651700363014
+Young reversal < 5.9 upper ~ 5.891684314550193
+Young higher < .59 upper ~ 0.5814902354619418
+signed split higher < 3.108 upper ~ 3.107725591928262
+PASS at beta=6

@@ -1,0 +1,5 @@
+Conditional 16 by 16 matrices 34 after transverse symmetries and charge conjugation
+Same binary, count, histogram, marked-wing and local flag marginals as uniform product.
+Exact reflected form on all-plus opposites -1/32 for both models. Negative as designed.
+Compact signed product rows 91
+Positional fixed sign rows 344

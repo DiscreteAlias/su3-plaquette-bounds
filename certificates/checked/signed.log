@@ -1,0 +1,7 @@
+rank 10003 fill 199875
+min 5.1499397000000023e-11 y 0.35500000000000015 bad Counter()
+Rebuilding shares on the projected rational point
+alloc 1 J failed 0 cuts 0 min ratio 1.0000010522582807
+alloc 1 seven failed 0 cuts 0 min ratio 1.0000000105147315
+All directed prices, amplitudes and common-R signed supports pass. 4176 inputs 7184 budgets 12304 terms 3850 using signed majorant. Margin 0.000000000000021671
+All new checks passed

@@ -1,0 +1,44 @@
+\input{preamble.tex}
+\begin{document}
+\pdfbookmark[1]{Result at coupling six}{result}
+{\sffamily\small\bfseries\color{teal}RESEARCH NOTE \quad / \quad 26 DECEMBER 2026}
+\heading{All conditional reflections at coupling six}
+\callout{\lead{Four-dimensional Wilson $\mathrm{SU}(3)$.} On an isotropic periodic hypercube of even side $L\ge4$, the reflection and transfer arguments with the exact fifth certificate give
+\[
+  \boxed{u_L(6)>0.47236974610408}\qquad
+  \boxed{y>0.32456816706871}.
+\]
+This establishes more than \textbf{79.21681\%} of the proposed increase above the single-plaquette average. The full bound remains open.}
+\sect{Normalization and target}
+Count each unoriented face once and use probability Haar measure. Let $u_L$ denote the expectation of $h$ on a specified face. Write
+\[
+ h(U)=\Re\tr(U)/3,\quad c=\int e^{\beta h}\,dU,\quad v=e^{\beta h}/c,\quad
+ t=(\log c)',\quad \delta=t'/t,\quad y=(u_L-t)/\delta .
+\]
+At $\beta=6$, $t=0.422531739649\ldots$ and $\delta=0.153551738928\ldots$. The goal $u_L\ge t+72t^5t'$ is equivalent to $y\ge72t^6$. All physical marginals were free in the lower-bound searches.
+
+\sect{Five rounds of exact bounds}
+Each row retains all earlier linear inequalities. The table counts generated inequalities and gives lower bounds rounded down. Every round includes tests from every four-label conditional matrix orbit.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Model & Tests & Lower $y$ & Lower $u_L$\\\midrule
+Earlier proof, original accounting & 69,454 & .3229626184 & .4721232113\\
+Same proof, sharper accounting & 69,454 & .3229631159 & .4721232877\\
+1 \quad Occupied marks & 73,659 & .3230522710 & .4721369776\\
+2 \quad Additional directions & 75,881 & .3231651974 & .4721543176\\
+3 \quad Shared outputs & 79,354 & .3236800875 & .4722333799\\
+4 \quad Further tests and two inputs & 83,207 & .3240250443 & .4722863486\\
+5 \quad Seven-label reflections & 87,929 & \textbf{.3245681670} & \textbf{.4723697461}\\\midrule
+Proposed target & & .4097212820\ldots & .4854451549\ldots\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\sect{Why the earlier tests fall short}
+The old point fails 1,986 matrices. The round 2 point at $y=0.3348089841\ldots$ survives all 6,400 full matrices and every earlier continuous channel test specified on page 4. But two input events can feed the same output. Charging that output only once produces a short inequality that rejects this point. Even the enlarged system admits the point $y_D=0.3467041770\ldots$ on page 9.
+\vfill
+\note{The arithmetic is exact conditional on the analytic premises. The files include the earlier proof chain, three independent AI reviews, witnesses and verification code. No claim of optimality, physical upper bound or priority is made.}
+\input{analysis.tex}
+\input{proofpages.tex}
+\input{finalpages.tex}
+\end{document}

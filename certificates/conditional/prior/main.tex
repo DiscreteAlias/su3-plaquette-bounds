@@ -1,0 +1,221 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.86in,bottom=.88in,left=.87in,right=.87in,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fontspec,unicode-math,fancyhdr,graphicx,tikz}
+\setmainfont{Liberation Serif}
+\setsansfont{IBM Plex Sans}
+\setmonofont{DM Mono}
+\setmathfont{latinmodern-math.otf}
+\definecolor{ink}{HTML}{122B3D}
+\definecolor{teal}{HTML}{006C67}
+\definecolor{cool}{HTML}{4F6475}
+\definecolor{paper}{HTML}{E9F5F1}
+\definecolor{orange}{HTML}{A64724}
+\usepackage[unicode,colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Conditional cube bounds for the SU(3) Wilson plaquette},pdfauthor={Lunars Research}}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}LUNARS \enspace / \enspace MATHEMATICAL PHYSICS}
+\fancyhead[R]{\small\sffamily\color{cool}Wilson SU(3) \quad\textbar\quad Four dimensions}
+\fancyfoot[L]{\small\sffamily\color{cool}Internal research note \enspace / \enspace Cube reflections at coupling six}
+\fancyfoot[R]{\small\sffamily\color{teal}\bfseries\thepage\enspace/\enspace 6}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{13}{15}\selectfont\color{teal}#1\par}\vspace{-2pt}}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{#1}\heading{#2}}
+\newcommand{\note}[1]{\par{\small\color{cool}#1\par}}
+\renewcommand{\arraystretch}{1.21}
+\linespread{1.07}
+\raggedbottom
+\begin{document}
+{\sffamily\small\bfseries\color{teal}INTERNAL VERIFICATION \quad / \quad 26 DECEMBER 2026}
+\heading{What the cube proves at $\beta=6$}
+\callout{The cube inequality survived the reflection, sign and vacancy checks. A conditional version, combined with the earlier signed system, gives
+\[
+ \boxed{\displaystyle u_L(6)>0.47172174.}
+\]
+The proposed threshold is $0.485445154978\ldots$. A rational point with $y<0.335$ passes all 51,113 linear tests, all 34 four-wing matrices and 34 more signed cube matrices.}
+
+\sect{Model and normalization}
+Use the Wilson action on an isotropic periodic four-dimensional hypercube, even side $L\ge4$, with gauge group $\mathrm{SU}(3)$. Each unoriented plaquette carries one factor. With probability Haar measure, put
+\[
+ h(U)=\Re\tr(U)/3,\quad c=\int e^{\beta h},\quad v=e^{\beta h}/c,\quad
+ t=(\log c)',\quad \delta=t'/t,\quad y=(u_L-t)/\delta .
+\]
+Here $u_L$ is the mean of $h$ on a specified plaquette. At six, $t=0.422531739649\ldots$ and $\delta=0.153551738928\ldots$. The proposed inequality asks for $y\ge72t^6$.
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Calculation & Lower bound for $y$ & Lower bound for $u_L$\\\midrule
+Earlier audited signed system & $0.31551656$ & $0.47097985$\\
+Cube, position law and four-wing reflections & $0.31703406$ & $0.47121287$\\
+Signed faces and conditional channels & $0.31963707$ & $0.47161256$\\
+With linked leg events & $0.31994192$ & $0.47165937$\\
+With further conditional tests & $\mathbf{0.32034805}$ & $\mathbf{0.47172174}$\\\midrule
+Proposed threshold & $0.40972128\ldots$ & $0.48544515\ldots$\\\bottomrule
+\end{tabular*}
+
+\sect{How much moved}
+The strongest certificate covers over $78.1868\%$ of the desired increase above $t$. It closes about $5.13\%$ of the gap from the supplied audit and leaves about $0.013723$ in $u_L$. These results concern one coupling. The previously studied interval is unchanged.
+
+\sect{What the obstruction means}
+A necessary condition for the Wilson law can also hold for an artificial distribution. A feasible distribution below target rules out a proof using just the specified relaxation. It gives no upper bound on $u_L$ and no physical counterexample. The witnesses on pages 3 and 6 establish this limitation even for full matrices.
+\vfill
+\note{Exact arithmetic verifies the reported lower bounds and the stated feasible witnesses. The operator arguments are mathematical proofs subject to review. This note makes no priority claim or claim of a computed exact optimum.}
+\pg{ref}{Three reflections of the same six faces}
+\sect{Why the signs work}
+Write $V=1$ for a vacancy and $A=v-1$ for activity. A replacement removes the entire original weight. Integrals below are divided by the intact partition function. The character expansion of $v$ has nonnegative coefficients by tensor multiplicities, with trivial coefficient one. Thus $A$ defines a positive convolution kernel even though its value can be negative.
+
+Reflect in the planes $x=\tfrac12,L/2+\tfrac12$. Their crossing bonds have endpoints on four distinct layers even at $L=4$. Condition on these transporters and gauge each to identity at one endpoint. Product Haar measure is invariant. Each crossing factor becomes a sum of kernels
+$\chi_R(UW^{-1})=\sum_{ij}R_{ij}(U)\overline{R_{ij}(W)}$ or its dual. Products are positive kernels. Matched half-functions on the two interiors give a positive quadratic form. Each new reflection starts from the original integral.
+
+\sect{The multiplicities}
+Fix one opposite pair vacant. Let each other pair have $i$ or $j$ active faces, counted for \emph{one specified arrangement}. Cube symmetry gives
+\[
+ (T_{ij})_{i,j=0}^2=\begin{pmatrix}r&x&z\\x&c_1&b\\z&b&d\end{pmatrix},\qquad
+ M_i=\begin{pmatrix}T_{i0}&T_{i1}\\T_{i1}&T_{i2}\end{pmatrix}\succeq0 .
+\]
+For $M_i$, exchange the last face pair. The four other faces cross the reflection. Exchanging the permanently vacant pair separately gives entrywise nonnegativity. Expand both intact caps. The masses of no, one specified and two opposite active sides, and of a specified active cap over four vacancies, are
+\[
+ p=r+2x+z,\qquad S=x+2c_1+b,\qquad O=z+2b+d,\qquad D=x+z.
+\]
+Thus $S=s/4$ and $O=o/2$ for the corresponding total masses $s,o$. The archived auxiliary called \texttt{z} is $D$, distinct from the entry $z$ in this display.
+
+\sect{An extra determinant}
+The determinants give $D^2\le pz$, $c_1^2\le xb$, $(z+b)^2\le zO$. For $0<k<1$,
+\[
+ kS\le x+\frac{k b}{1-k}\le D+\frac{k\sqrt{zO}-z}{1-k}
+ \le D+\frac{k^2 O}{4(1-k)} .
+\]
+Optimizing gives $D\ge(\sqrt{S+O/4}-\sqrt{O/4})^2$, including the endpoint limits. Keeping $-\lambda z$ in the last square completion and using $z\ge2uD-u^2p$ strengthens this to
+\[
+ (1-2\lambda u)D\ge kS-\lambda u^2 p-
+ \frac{k^2O}{4(1-k)(1-\lambda(1-k))}
+\]
+for $u\ge0$, $0\le\lambda<1/(1-k)$. The searches use $2\lambda u<1$.
+\pg{arm}{The four-wing obstruction}
+\sect{Transfer and color}
+Let $K$ be convolution by the product of temporal weights, $M$ multiplication by the spatial weights and $P$ the gauge average. Write $v=\sum_R d_R\lambda_R\chi_R$. Isolate one crossing layer and define
+\[
+ H=P M^{1/2}(M^{1/2}KM^{1/2})^{L-1}M^{1/2}P,\qquad
+ X=H^{1/2}K^{1/2}/\sqrt{\tr(HK)} .
+\] The probability of a diagonal label event $E$ is $\|XE\|_{\rm HS}^2$. Differentiating one face gives $y=\E[\lambda'_R/(\delta\lambda_R)]$.
+
+For a square $i$ through a marked edge let $E_i$ require all four labels vacant and $\phi_i=\sqrt2\,\Re\tr(U_i)$. The trial $XE_i M_{\phi_i}$ has squared norm $p$. Haar orthogonality gives two sets of nine equal Schmidt coefficients $1/\sqrt{18}$ across the mark. The contraction of two different trials therefore costs at most $1/18$ times the common support bound. There are twelve ordered pairs.
+
+Let $f_c$ be the mass of the all-$+$ or all-$-$ cyclic words, $q_F$ the mass of a fundamental or dual mark and $G$ the mass of a vacant mark with three coherent fundamental signs on its square. Put $w=18t^6,\ \rho=\delta/t$. The square and four-trial tests are
+\[
+ B_\ell=w\{(2\ell-\ell^2)p+2\ell\rho D\},\qquad
+ f_c\ge B_\ell,\quad q_F\ge4B_\ell-\tfrac23 w\ell^2 G,\qquad 0\le\ell\le2 .
+\]
+The factor $t^2$ from the four changed eigenvalues multiplies the cap insertion. Its lower bound uses $(h-t)v-\delta A$ as a positive crossing kernel. The detailed proof is in the transfer review.
+
+\sect{The matrices}
+For a vacant mark fix the four ordered opposite labels $\mathbf c$ in $\{0,+,-,H_2\}^4$, with $H_2$ all degrees at least two. Let $\alpha,\gamma$ be the four occupancy bits at either end. The entries
+\[
+ G_{\mathbf c}(\alpha,\gamma)=
+ \Prb(e=0,\ \mathbf c,\ \alpha,\ \gamma)
+\]
+use unnormalized masses. Reflection through the mark leaves all five parallel labels as positive crossing kernels. The two bit patterns are mirror partners. All 256 choices reduce to 34 matrices of order 16. A further split of a sole active leg retains its fundamental or higher status in the positional law.
+
+\sect{A decisive point}
+The rational objective
+\[
+ y=\frac{32640000000000006144}{95999999999999980373}
+     <0.340000000001
+\]
+passes every original matrix, even after subtracting $10^{-7}I$. The checker verifies all 544 leading pivots. It also verifies every real trial scale above and all six binary cube matrices. The point fails 276 of the new directed rows on page 5.
+\pg{signed}{Retain all three opposite pairs}
+\sect{An independent short certificate}
+Each opposite pair carries $0,1$ or $2$ active faces. Sort the three counts and list the ten distinct integrals in lexicographic order as $(r,x,z,c_1,b,d,e,g,h_1,j)$. The first six match page 2. Holding two pair counts fixed gives six matrices, written as upper triangles
+\[
+ (r,x,z),\ (x,c_1,b),\ (z,b,d),\ (c_1,e,g),\ (b,g,h_1),\ (d,h_1,j).
+\]
+Here $(a,b,c)$ denotes $\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)\succeq0$. Only $e$ can be signed. The masses of a specified adjacent pair, a specified triple, and all four sides active are
+\[
+ J=c_1+2e+g,\quad B=b+2g+h_1,\quad F=d+2h_1+j .
+\]
+Hence $1=p+4S+2O+4J+4B+F$ and the active probability is $q=S+O+2J+3B+F$. Combining these forms with the unsigned square trials gives $q>0.20454518$, hence $u_L(6)>0.453940007728$. The separate certificate in \texttt{cube\_certificate.py} checks each rational coefficient. The point on page 3 extends to this tensor with $D=.03948,\ z=.0045,\ b=.00704,\ g=.004$.
+
+\sect{Four signed classes}
+Orient the six faces outwards. Each crossing carries $0,+,-$ or $H_2$. The reflection between an interior pair reverses its induced orientation. This supplies the complex conjugation needed to pair the same label on the two faces. Global link conjugation makes all these integrals real and restores all signs together under orientation-reversing cube symmetries.
+
+There are ten unordered label pairs. Sorting three such pairs and identifying simultaneous conjugates leaves 126 coordinates. A fixed pair of pairs gives a $4\times4$ positive semidefinite matrix on the last two faces, with 34 inequivalent choices. Summing over both remaining labels in order recovers a four-face marginal in the signed square law. There are 34 marginal equations and one equation identifying $D$.
+
+\sect{Which entries can be signed}
+An equal opposite pair gives a diagonal entry between zero and one. To see the upper bound, retain that equal pair and sum another pair out. All summands have a diagonal sign and the marginal is at most one. The other entries have absolute value at most one by two-by-two positivity. The 32 entries with no equal pair are stored as $(1+T)/2$.
+
+For a cap of degree at least two, the character calculation gives $\lambda'_R/\lambda_R\ge1.9436\,\delta$. If $D_H$ is the higher part of $D$, the lower bound on the retained cap improves to $tp+\delta(D+.9436D_H)$. The 43 strengthened circulation and weighted-star rows use this change only in the empty-square pairing.
+\pg{channel}{A fifth-face gain in each channel}
+\sect{Which data survive rotation}
+Write $x$ for the marked axis and $\tau$ for the transfer axis. Prescribe the labels $i,j$ on the two parallel $x\tau$ faces and the two exterior triples of parallel labels. The archive keeps either two four-class histograms (\texttt{J}) or two vacancy counts with a seven-class central word (\texttt{seven}). Fix these data throughout this page and retain unnormalized masses.
+
+All eight parallel faces cross either midpoint reflection. Interchanging $x$ and $\tau$ reverses all their orientations. Global conjugation restores every label. Thus the other two pairs still have a symmetric count table with the three positive forms of page 2. The middle off-diagonal $c_1$ may be signed. The proof only uses its upper bound. Write $p$ for the mass with both legs vacant, $S,O$ for one specified or both active, and $D$ for that source with a specified active cap. We have
+\[
+ D\ge kS-\frac{k^2O}{4(1-k)},\qquad 0\le k<1.
+\]
+The weight may vary from event to event. No exterior leg flag enters this argument.
+
+\sect{A directed positive kernel}
+Put $a=.2965,\ C=3t(1+a)$. The kernel $(\chi_3-C)v+3ta$ has zero vacuum coefficient. At six let $m_R(k,l)$ count copies of $R$ in $3^{\otimes k}\otimes\bar3^{\otimes l}$. For a nontrivial $R$, the coefficient times the positive normalization is
+\[
+ \sum_{k,l\ge0}(k-C)\,\frac{m_R(k,l)}{k!\,l!}.
+\]
+For Dynkin degree at least ten only $k=0,1$ can cost mass. Map each to $(k+2,l-1)$ using $\bar3\subset3\otimes3$. Multiplicities cannot decrease. The two image classes are disjoint and the factorial weight ratios are at least $5,9/6$, respectively. Thus $5(2-C)>C$ and $(9/6)(3-C)>C-1$ suffice. For degrees one through nine an independent Weyl calculation gives a minimum ratio above $1.64355746$, whereas $C<1.64343721$. Reflection in $x$ gives a directed insertion of at least $3t(p+aD)$.
+
+\sect{Separate the outputs}
+For $R'\subset 3\otimes R$ put $w_{RR'}=d_{R'}\lambda_R/(3d_R\lambda_{R'})$. The two vacant Haar integrations each give $1/3$ and the color trace on a projected input gives $d_{R'}/d_R$. The squared norm cost per output is $p\,w_{ii'}w_{jj'}/t^2$. Using Cauchy--Schwarz separately on the targets $P_{i'j'}$ with two positive legs gives
+\[
+ 3t^2(p+aD)\le\sum_{i',j'}\sqrt{p\,w_{ii'}w_{jj'}P_{i'j'}} .
+\]
+For $i=j=0$ this gives $P_{11}\ge9t^6[(2\ell-\ell^2)p+2\ell a D]$ for $0\le\ell\le2$. Otherwise use $2\sqrt{p\,wP}\le vp+wP/v$ with positive weights $v$. Round the gain down on the nonnegative $D$ before substitution, then round each final coefficient up in a row with lower bound zero.
+\pg{evidence}{What the certificates settle}
+\sect{All earlier variables remained free}
+Each square column measures an ordered event. The 4,422 new orbit masses satisfy 1,003 equations joining counts, histograms, individual wings and binary patterns. We retain 224 cube rows and 344 sign tests.
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & Variables & Equations & Linear tests & Certified $y$ floor\\\midrule
+Audited input & 39,934 & 11,442 & 44,633 & .31551656\\
+Four wings & 44,356 & 12,445 & 45,584 & .31703406\\
+Conditional channels & 44,482 & 12,480 & 48,373 & .31963707\\
+Linked legs & 44,482 & 12,600 & 49,211 & .31994192\\
+Further directions & 44,482 & 12,600 & 51,113 & .32034805\\\bottomrule
+\end{tabular*}
+\note{Counts omit normalization and individual nonnegativity. The four-wing run uses 320 integer directions, the next two runs use 310, and the last uses 384. Full matrices imply all these directions.}
+
+\sect{How two points near 0.335 fail}
+The conditional-channel witness passes all 68 matrices after subtracting $10^{-8}I$, yet it assigns incompatible masses to one event in the positional law and the two-sided leg law. The per-wing discrepancy reaches $0.000360578178\ldots$. Equating both projections adds 120 equations. Of those and 838 further tests, it fails 96 equations and 364 inequalities.
+
+A different point passes the linked tests, with $y=8040000000000000000/23999999999999972599$. Fix the two parallel labels to be vacant and the exterior histograms to be $(1,0,2,0)$ and $(2,0,1,0)$ in the order $(0,+,-,H_2)$. Reflection with coefficients $(1,-2)$ on the vacant and active leg requires
+\[
+ p-4S+4O\ge0,\qquad\text{but the linked point gives }-0.000109052739\ldots .
+\]
+It fails 52 ordered binary minors. Of the 1,902 additional directions, 860 reject this point.
+
+\sect{A third point survives}
+A fresh completion passes all 51,113 linear tests and both full families of reflection matrices. For the model in the last row with both complete matrix families imposed, the certificate pair gives
+\[
+ \boxed{.32034805 < \inf y_{\rm final}
+ \le \frac{8040000000000000000}{24000000000000000883}<.335.}
+\]
+The lower certificate uses integer directions. The feasible point passes all 680 leading pivots after subtracting $10^{-9}I$ from each of the 34 matrices of each size. This tests every direction in these matrices, including those the numerical solver never sampled.
+
+\sect{What the solver contributes}
+The solver returned uncertain status. Exact arithmetic on 20,866 multipliers gives $0.32034938402\ldots$ less a residual charge below $0.000001332$. The certificate uses no weighted path rows.
+\vfill
+\callout{\lead{Next test.} Keep both marks vacant and use histograms $(0,1,2,0)$ and $(3,0,0,0)$. The final point gives $p-2S+O=-0.0000511351\ldots$ instead of the required nonnegative value. It fails 50 such conditional minor tests.}
+\end{document}

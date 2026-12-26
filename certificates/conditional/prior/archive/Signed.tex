@@ -1,0 +1,283 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.83in,bottom=0.88in,left=0.87in,right=0.87in,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,booktabs,xcolor,fontspec,unicode-math,fancyhdr,graphicx}
+\setmainfont{Liberation Serif}
+\setsansfont{IBM Plex Sans}
+\setmonofont{DM Mono}
+\setmathfont{latinmodern-math.otf}
+\definecolor{ink}{HTML}{122B3D}
+\definecolor{teal}{HTML}{006C67}
+\definecolor{cool}{HTML}{4F6475}
+\definecolor{paper}{HTML}{E9F5F1}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}LUNARS \enspace / \enspace MATHEMATICAL PHYSICS}
+\fancyhead[R]{\small\sffamily\color{cool}Wilson SU(3) \quad\textbar\quad 24 December 2026}
+\fancyfoot[L]{\small\sffamily\color{cool}Internal research note \enspace / \enspace A common law on a shared square}
+\fancyfoot[R]{\small\sffamily\color{teal}\bfseries\thepage\enspace/\enspace 7}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\noindent\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\fontsize{13}{15}\selectfont\color{teal}#1\par}\vspace{-2pt}}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\vac}{\mathbf 1}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\su}{\mathrm{SU}(3)}
+\newcommand{\be}{\beta}
+\newcommand{\rel}{\mathcal R}
+\newcommand{\sgnplus}[1]{\left[#1\right]_+}
+\newcommand{\mk}{\mathcal B}
+\newcommand{\vt}{\vartheta}
+\raggedbottom
+\begin{document}
+\heading{A common law on a shared square}
+\lead{Wilson SU(3) at $\beta=6$.} The corrected adjacent-edge argument survived three independent reviews. The rational assignment at $y=0.401982896953\ldots$ passes the entire stated battery of earlier tests. A new inequality on just five of its probabilities rules out any consistent assignment of the two fundamental signs on the shared square.
+
+\callout{\lead{The new lower bound.} For the four-dimensional periodic lattice of even side $L\ge4$, the transfer argument and the exact dual give
+\[
+      \mathbf{y>0.31551656}\,,\qquad \mathbf{u_L(6)>0.47097985}.
+\]
+This accounts for over 77.007\% of the proposed correction. The full inequality at six remains open.}
+
+\sect{Which quantity is bounded?}
+Use normalized Haar measure. Put $h(g)=\Re\tr(g)/3$, $v(g)=e^{\beta h(g)}/\int e^{\beta h}$, $t=\int hv$, $\delta=t'/t$ and $y=(u_L-t)/\delta$, where $u_L$ is the mean plaquette and the derivative is with respect to $\beta$. Here $t=0.422531739649\ldots$ and $\delta=0.153551738928\ldots$. The proposed bound is
+\[
+ u_L>t+72t^5t'=0.485445154978\ldots
+ \quad\Longleftrightarrow\quad y>72t^6=0.409721282008\ldots .
+\]
+\begin{center}\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Quantity & Value in units of $y$\\\midrule
+Previous certified lower bound & $>0.31442634$\\
+Previous near-minimum assignment & $0.314439514368\ldots$\\
+Previous assignment passing all listed matrix and root tests & $0.401982896953\ldots$\\
+Shared-square program, first floor & $>0.31551384$\\
+Feasible assignment before the last round & $<0.31559$\\
+After testing all failed two-by-two minors & $>0.31551656$\\
+\bottomrule
+\end{tabular*}\end{center}
+\sect{Where the remaining gap lies}
+The new program makes five descriptions of the shared square agree. It uses actual two-sided probabilities in the new reflection tests. A rational point brackets the first program's minimum. It fails 1,066 additional two-by-two tests. The final certificate adds all their separating directions. The earlier point supplies no upper bound for the enlarged program or for the physical plaquette.
+\sect{The common square, viewed along its marks}
+\begin{minipage}[c]{.43\linewidth}
+\centering\setlength{\unitlength}{1pt}
+\begin{picture}(186,107)
+ \color{cool!55}\linethickness{0.6pt}
+ \put(27,53){\rule{132pt}{.65pt}}
+ \put(71,22){\rule{.65pt}{62pt}}\put(115,22){\rule{.65pt}{62pt}}
+ \color{teal!65}\multiput(93,7)(0,6){16}{\rule{.65pt}{3.25pt}}
+ \color{ink}
+ \put(71,53){\makebox(0,0){\Large$\bullet$}}\put(115,53){\makebox(0,0){\Large$\bullet$}}
+ \put(53,59){\makebox(14,10){$e$}}\put(119,59){\makebox(14,10){$c$}}
+ \color{teal}
+ \put(27,53){\makebox(0,0){$\bullet$}}\put(159,53){\makebox(0,0){$\bullet$}}
+ \put(71,22){\makebox(0,0){$\bullet$}}\put(115,22){\makebox(0,0){$\bullet$}}
+ \put(71,84){\makebox(0,0){$\bullet$}}\put(115,84){\makebox(0,0){$\bullet$}}
+ \put(61,90){\makebox(20,10){$u_1$}}\put(105,90){\makebox(20,10){$v_1$}}
+ \put(61,5){\makebox(20,10){$u_3$}}\put(105,5){\makebox(20,10){$v_3$}}
+ \put(4,48){\makebox(20,10){$u_2$}}\put(162,48){\makebox(20,10){$v_2$}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}
+\small Each dot is a parallel link seen end-on. The two dark marks share a square. Each has three other parallel neighbors. Reflection across the dashed line exchanges the marks and sends $u_i$ to $v_i$. When the two triples have equal vacancy counts, the two signs of a single occupied leg must balance at opposite fundamental marks. Page 3 gives the exact test.
+\end{minipage}
+
+\newpage
+\heading{What the independent checks established}
+\sect{Geometry and the corrected incidence equation}
+Orient the central square cyclically as $e,a,c,b$. In probability tables use the order $(e,c,a,b)$. With $p$ the origin, the edges are $p\to p+x$, $p+x+y\to p+y$, $p+x\to p+x+y$, and $p+y\to p$. Interchanging the axes at $p$ reverses all four directions and gives the occupancy map
+\[
+ (m,C,A,B,r)\longmapsto (B,A,C,m,r),
+\]
+where $r$ counts the occupied links along the remaining spatial axis at $p$. The first review independently rebuilt all 1,685 adjacent-edge equations. On a translated and symmetrized single square carrying the $6$, the event $(1,0,0,0,1)$ and the corrected image each occur 64 times. The discarded image occurs zero times, on both side lengths 4 and 6. The same review reconstructed 1,523 allowed vertex orbits, including the stated tail relaxation.
+
+\sect{Operators and coefficient bounds}
+Write $v=\sum_R d_R\lambda_R\chi_R$ and let $K$ be product convolution, $P$ the gauge average and $M$ the positive spatial weight. With
+\[
+  H=M^{1/2}(M^{1/2}KPM^{1/2})^{L-1}M^{1/2},
+  \qquad \Prob(D)=\frac{\tr(HKD)}{\tr(HK)},
+\]
+the commuting representation projectors give a probability law. Gauge invariance requires a singlet at every vertex. Differentiating one normalized temporal weight gives $y=\E[\lambda_R'/(\delta\lambda_R)]$. The inherited bounds on this charge and the analytic transfer construction are detailed in \emph{Joint} and \emph{Adjacent} in the archive.
+
+The second review examined both bond reflections, the site reflection, the color contractions, exterior conditioning and the four-channel filter. A separate Weyl alternant computation checked 1,716 nontrivial filter blocks through degree 33 and the large-degree estimates. It recovered the lower comparisons used on page 6. No sign or multiplicity error was found in the adjacent-edge additions.
+
+\sect{The rational obstruction}
+The third review decoded the older assignment and recomputed every slack. Its value is
+\[
+ y=\frac{19295179053749151744}{47999999999999993831}.
+\]
+All 7,586 entries and 31,358 inequality slacks are positive. The 2,374 homogeneous equalities hold. All 305 matrix instances remain positive definite after subtracting $10^{-20}I$ in probability units. The list contains one exact repeat. All 422 root comparisons pass, with smallest certified squared ratio above $1.00104482$. The reviewers used the prior proof chain for the inherited analytic premises. The arithmetic checks do not formalize those premises.
+\newpage
+\heading{Five probabilities disprove an extension}
+\sect{The two signs must balance on the diagonal}
+Write $0$ for vacancy, $+$ for the fundamental, $-$ for its dual and $H_2$ for all labels of Dynkin degree at least two. Put $e$ along $x$ at $y=0$ and $c$ along $-x$ at $y=1$. Let $K,K'$ count vacancies in the other three parallel neighbors of $e,c$ respectively. The earlier tables include
+\[
+ \begin{aligned}
+ \mu(e,c,a,b;k)&=\Prob(e,c,a,b,K=k),\\
+ \nu(e,c,\mathrm{one},k,l)&=\Prob(e,c,\text{exactly one leg occupied},K=k,K'=l).
+ \end{aligned}
+\]
+Here each mark and leg appearing as a probability argument specifies its label. Any common law with lattice and charge symmetries satisfies
+\[
+ \boxed{\displaystyle
+ 2|\mu(+,-,0,+;k)-\mu(+,-,0,-;k)|
+ \ \le\ \sum_{l\ne k}\nu(+,-,\mathrm{one},k,l).} \tag{1}
+\]
+
+\lead{Proof.} Give a single occupied leg score $+1$ or $-1$ according to its fundamental sign. All other events, including a sole higher leg, score zero. Restrict to $(e,c)=(+,-)$ and $K=k$. The absolute unnormalized mean score is the left side by leg exchange. Reflection in the plane at transverse coordinate $1/2$ exchanges the marks and counts and reverses cyclic orientations. The marks return to $(+,-)$ after reversal. The legs change sign. Thus the score on $K'=k$ integrates to zero. Its remaining absolute mean is at most the one-leg mass with $K'\ne k$. This proves (1) using just symmetry and probability.
+
+Equivalently, let $X$ denote the coarse joint mass of all four square labels and both counts. The signed contribution before taking the absolute value is
+\[
+ 2\sum_l \big[X(+,-,0,+,k,l)-X(+,-,0,-,k,l)\big].
+\]
+The two terms at $l=k$ are equal. At $l\ne k$ both placements of the occupied leg are available, which accounts for the factor two without any assumption on the direction of the other occupied links.
+\sect{Evaluation at $k=2$}
+\begin{center}\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Earlier assignment & Required imbalance & Available mass\\\midrule
+All listed tests & $0.000481364220$ & $0.000155114191$\\
+Near minimum & $0.001109137964$ & $0.000000002400$\\
+\bottomrule
+\end{tabular*}\end{center}
+The exact excess for the first assignment is $15660001395838628/47999999999999993831$. This excludes its coordinates even before any new reflection inequality. It leaves open other assignments having the same objective.
+
+\callout{\lead{Independent algebraic check.} A second certificate combines 611 of the 752 new equations for the coarsest signed table. All coefficients of the unknown masses are nonnegative. Substituting the old assignment leaves a positive constant $0.001962209616\ldots$ in an expression required to vanish.}
+\newpage
+\heading{Five further tests of the old point}
+\sect{1 \quad Both vacancy counts in a single reflection}
+Fix $e=c=0$ and $K=K'=2$. Let $A,B,C$ be the joint masses for zero, one and two active legs respectively. The bond reflection bisecting $e$ gives a positive semidefinite matrix with diagonal $A,C$ and cross entry $B/2$. The two leg positions are equiprobable. Testing the weights $(1,-3)$ gives
+\[
+ A-3B+9C\ge0,\qquad
+ \text{old value}=\frac{-560049594906279960}{47999999999999993831}.
+\]
+Of the 256 ordered choices of the two coarse marks and two vacancy counts, 12 fail the binary determinant test.
+
+\sect{2 \quad A site reflection sees collinear signs}
+Let $r,s$ be the labels on the two outward links of one axis at a vertex. Reflect through the site perpendicular to that axis. Conjugation pairs $r$ with $\bar s$. For the function $f(+)=1$, $f(-)=-1$, zero otherwise, positivity gives $\E[f(r)f(\bar s)]\ge0$. The old expectation is $-0.043549669965\ldots$. More generally the matrix with entries $\Prob(r=i,\bar s=j)$ stays positive semidefinite if any subset of transverse links is required vacant. Plane weights are then positive or equal to one. This proof would need modification for a fixed nonvacant plane label.
+
+\sect{3 \quad Turning a higher label at a vertex}
+Let $B_*$ require a vacant mark, exactly one occupied leg among its eight legs, that leg higher, and its own opposite vacant. Other opposites are free. Let $V$ count vertices with precisely two occupied outward links on distinct axes, both higher. At the occupied endpoint the unobserved collinear link is forced by the singlet to carry the dual. At a vertex of type $V$ exactly two of the six possible outward marks realize a vacant mark with one incident higher transverse leg and the other three transverse links vacant. Summing over the two endpoints gives $B_*\le2V/3$. The old sides are $0.005134716$ and $0.000830774$. The fundamental version follows in the same way.
+
+\sect{4 \quad A quarter turn of the parallel links}
+For the positions $u,v$ on page 5, a quarter turn takes the pair $u_2,v_3$ to $u_3,v_1$. Their joint occupancies must agree. The old probabilities are $0.131764350$ and $0.148388151$.
+
+\sect{5 \quad Conditioning on the remaining sign}
+Fix $e=-,c=+,K=2$. Let $A_j,B_j$ specify legs $00,++$ respectively and a single other occupied parallel neighbor of type $j$. Test the leg matrix with $(\alpha_j,-1)$ on labels $0,+$, where $(\alpha_{H_2},\alpha_-,\alpha_+)=(2,1/6,6)$. Summing after division by $\alpha_j$ gives
+\[
+ 12\mu(-,+,0,+;2)\le 12A_{H_2}+3B_{H_2}+A_-+36B_-+36A_++B_+ .
+\]
+The excess after division by 12 is $0.000057991168\ldots$.
+\newpage
+\heading{How the shared probability law is built}
+\sect{The 22 spatial links}
+The common square has four links. Each mark has three other wings, each containing a parallel opposite and two legs. In transverse coordinates $(y,z)$ the six opposites have occupancy bits
+\[
+ u:\ (0,1),\,(-1,0),\,(0,-1),\qquad
+ v:\ (1,1),\,(2,0),\,(1,-1).
+\]
+Orient the first triple along $-x$ and the second along $+x$. Let $g,h$ be their histograms in order $(0,+,-,H_2)$, with vacancy counts $k,l$. Write $d,d'$ for the indicators that all six exterior legs on the respective side are vacant. The two nine-link exteriors are disjoint even at $L=4$.
+
+\sect{A common refinement}
+The four classes on page 3 are called coarse. Write $F=\{+,-\}$. The seven classes are $0,+,-,6,\bar 6,8,\star$, with $\star$ of degree at least three. A signed label indicates which fundamental or conjugate representation is present. Every mass is nonnegative.
+\begin{center}\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+Table & Square & Exterior pair & Agrees with & Columns\\\midrule
+$X$ & Coarse & $k,l$ & $\mu$ grouped, $\nu$ & 760\\
+$Y$ & Seven & $k,l$ & $X$, full $\mu$ & 6,028\\
+$J$ & Coarse & $g,h$ & $X$, signed histogram law & 16,424\\
+$R$ & Coarse & $u,v$ & $X$, position law, wings & 1,872\\
+$U$ & Coarse & $(u,d),(v,d')$ & $R$, wings with flags & 7,264\\
+\bottomrule
+\end{tabular*}\end{center}
+A column gives the probability of one specified event in its symmetry orbit. Exchange the legs, exchange the two marked sides, dualize all labels or reverse both transverse triples. Spatial reflections combined as needed with global conjugation give these symmetries. Each marginal is obtained by summing over the original ordered data, with all multiplicities retained. The older wing variables $W$ instead give orbit totals, distributed uniformly among the distinct images.
+
+For each fixed coarse square word $w$ the two descriptions of its surrounding parallel links obey
+\[
+ X(w,k,l)=\sum_{g_0=k,\ h_0=l}J(w,g,h)=\sum_{|u|=3-k,\ |v|=3-l}R(w,u,v).
+\]
+\sect{Why these tables have a simultaneous realization}
+Sample $X$. Given this atom, draw the refinements $Y,J,R$ from their conditional distributions. Draw $U$ given $R$. Assign the nonzero labels in $g,h$ uniformly to the occupied slots in $u,v$. Their counts agree by construction. On each side draw the remaining six leg bits using $W$ conditional on the mark class $(0,F,H_2)$, the three common wing bits, that side's three opposite bits and its flag. Use the reflected frame on the second side. The marginal equations supply exactly these conditioning masses. Null atoms need no choice. Independence at the branching steps is one way to construct a coupling. It imposes no independence on the physical law.
+
+This proves existence for the stated projections. Exterior legs retain occupancy, and exterior signed labels are grouped. The other auxiliary count, cube and vertex laws meet their specified marginals. A global lattice extension and a joint positive matrix in every direction remain stronger requirements.
+\newpage
+\heading{Testing actual reflected probabilities}
+\sect{Two directions of reflection}
+For any of the five tables $P$ let $s,t_0$ denote its two exterior indices. The two bond tests have entries
+\[
+ \begin{aligned}
+ G^{ab}_{(i,s),(j,t_0)}&=P(i,j,a,b,s,t_0),\\
+ B^{ij,s,t_0}_{ab}&=P(i,j,a,b,s,t_0).
+ \end{aligned}
+\]
+In $G$ the legs are fixed and the two sides are paired. Its dimensions for $X,Y,J,R,U$ are $16,28,80,32,64$. In $B$ the marks and exteriors are fixed and the legs are paired. For $U$ use $B$ only with $d=d'=1$.
+
+To see positivity, a temporal face projected onto label $T$ carries weight $d_T\lambda_T\chi_T$. In a bond cut fix the crossing links to the identity by gauge invariance. Their endpoint pairs are disjoint. A crossing kernel is positive by
+\[
+ \chi_T(hg^{-1})=\sum_{i,j} D_T(h)_{ij}\overline{D_T(g)_{ij}}.
+\]
+Nonnegative sums of these kernels remain positive. Labels away from the plane are inserted by dividing the projected face weight by $v$. The two half-functions are paired by reflection and complex conjugation. Cyclic reversal cancels the dualization. Thus $G$ permits both values of each exterior flag as half-events. For $B$ the all-vacant legs give a product of reflected vacancy indicators. An arbitrary complementary flag would require its own argument. The new quadratic forms use the same joint entries throughout.
+
+\sect{Insertions that leave the exterior unchanged}
+Here $w_{ij}=d_j\lambda_i/(3d_i\lambda_j)$ for $j\subset 3\otimes i$. With two opposite vacancies, applying the projected character insertion of \emph{Joint} (3) at fixed exterior gives
+\[
+ 3t^2\sqrt{P(i,j,0,0)}
+ \ \le\ \sum_{p,q}\sqrt{w_{ip}w_{jq}P(p,q,+,+)}.
+\]
+The two vacant Haar integrations each give $1/3$. The trace over a full projected color index on input $i$ gives $d_p/d_i$. This produces the displayed normalization. Equal input legs with vacant marks give the corresponding leg tests. Each linear test squares by Cauchy--Schwarz with positive weights summing to one. Each target may be enlarged to its bin. The checker rounds gains down and costs up.
+
+Parallel exterior conditions sum positive crossing kernels. Vacant exterior legs on both sides are a matched reflected event unchanged by the trial. These facts permit the corresponding earlier filter and loop comparisons here. From four vacancies the per-sign fundamental gain is $.05121516$ and the combined higher gain is $.00162280$. For a sole positive input of mass $S$ at the first mark let $T=P(-,+,+,+)$, $Z=P(0,-,-,-)$, $D_6=P(6,+,+,+)$ and $D_8=P(8,-,-,-)$. With $D=D_6+D_8$, the fixed-sign filter gives
+\[
+ T+3D+1.5Z\ge .2900S,\qquad 5.9T+.59D\ge .27S .
+\]
+A two-channel comparison also gives $T+3.108D_6\ge .121S$. Enlarging $6,8$ separately to $H_2$ keeps their targets disjoint by the signs on the three other links. The inherited $.0512$ comparison with free legs and $10^{-9}$ additive allowance uses only parallel conditions. We omit it for the exterior leg flags.
+\newpage
+\heading{What the finite certificates settle}
+\sect{First program and exact bracket}
+All marginals were free. The program includes 39,934 nonnegative variables, 11,442 homogeneous equalities, normalization and 43,620 inequalities. The 31,358 original inequalities are all retained. New equations include equality of occupancy moments through order six for translated, rotated or reflected subsets of the eight parallel links. Periodic control configurations on sides 4 and 6 passed 10,753 incidence equations, of which 9,068 are new here.
+
+\begin{center}\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Certificate calculation & Value\\\midrule
+Raw dual value & $0.315513866750\ldots$\\
+Residual charge, rounded up & $<1.877\times10^{-8}$\\
+Certified lower end & $>0.31551384$\\
+Rational feasible value & $0.315589998163\ldots$\\
+Width of bracket for the LP minimum & $<0.00007616$\\
+\bottomrule
+\end{tabular*}\end{center}
+The dual uses 24,676 nonzero multipliers. Add equality rows with signed weights and inequality rows with nonnegative weights to a multiple of normalization. Subtract the objective coefficient. Bound positive residuals on square coordinates by the maximum per unit of normalization. For $y\le1$, all other coordinates are at most one by probability or energy bounds except the path auxiliaries, capped by their budgets at 10,000 in code units. Charging these residuals proves the floor. The case $y>1$ is immediate. The arithmetic uses exact integers and fractions.
+
+\sect{An explicit test missing at the feasible point}
+The upper certificate is for the finite list of directions. To see the distinction, consider the leg matrix $B$ at $e=c=0$ with both exterior histograms equal to $(2,0,1,0)$ in order $(0,+,-,H_2)$. Its $+,0$ submatrix is
+\[
+   \begin{pmatrix} 0.00161410346&0.00972485187\\0.00972485187&0.05838160682\end{pmatrix}
+   \qquad \det\approx -3.38790519\times10^{-7} .
+\]
+The entries are rounded. The integer test $(6,-1)$ gives exactly
+\[
+ 36B_{++}-12B_{+0}+B_{00}=-\frac{20053553253102009}{96000000000000133438}<0 .
+\]
+The same point fails 1,066 two-by-two minors across the generated blocks, counting instances. A vector $(b,-a)$ separates a failing block with entries $a,b,c$ because its form is $a(ac-b^2)$ and all entries of this assignment are positive.
+
+\callout{\lead{Final round.} The 1,066 directions add 1,013 distinct rows, for 44,633 inequalities. The new dual has 25,685 nonzero multipliers. Its raw value $0.315516582479\ldots$ loses less than $2.197\times10^{-8}$, giving $\mathbf{y>0.31551656}$. This improves the first floor by $0.00000271\ldots$. No upper certificate for this enlarged system is claimed.}
+
+\lead{Next test.} Check feasibility just below $72t^6$ with complete reflection blocks and simultaneous root comparisons. The remaining gap in $y$ is approximately $0.094205$.
+ 
+\small\textsf{Reproduction.} Extract the companion archive and run \texttt{python3 -B check.py} with Python 3.10 or later. No optimizer is needed for verification.
+\end{document}

@@ -1,0 +1,43 @@
+System 44356 12445 45203 blocks 34
+Linear 12600 51113 binding 0 minimum coordinate 7200000000000
+Mass 1440000000000000052980000 y 8040000000000000000/24000000000000000883 gap to 0.335 59161/4800000000000000176600
+Square normalization 2888 columns, 9604 ordered atoms
+Continuous scalar checks and independent one-plaquette series passed
+Signed cube 4096 assignments, 34 representatives, 256 shifted matrices and square marginals passed
+Four wings 4422 orbits, 104976 words, 256 shifted matrices passed
+U projections, all 288 raw cells passed
+Example (0, 1, 2, 0) (3, 0, 0, 0) p, S, O numerators 189093163823154720000 227966483709119520000 193205242909086300000 slack -1227242678099967/24000000000000000883
+Histogram failures (binary,full) Counter({(False, True): 228, (False, False): 122, (True, True): 50}) classes Counter({(False, True): 67, (False, False): 38, (True, True): 14})
+Orders of first negative principal minor Counter({2: 243, 0: 122, 3: 35})
+Fixed-marginal improvement at zero-based inequality 12717 sec scale 25000 new y numerator 12059992264300138611253227033
+Linear 12600 51113 binding 1 minimum coordinate 180000000000000000
+Mass 36000000000000001324500000000 y 4019997421433379537084409011/12000000000000000441500000000 gap to 0.335 2578566620610818090989/12000000000000000441500000000
+PASS
+System 44356 12445 45203 blocks 34
+Additional rows by kind Counter({'gainJ': 384, 'JAxial': 340, 'RAxial': 167, 'fixedMinor': 157, 'gainseven': 155, 'JSeam': 129, 'sevenAxial': 108, 'USeam': 103, 'arm': 74, 'XAxial': 69, 'sevenSeam': 60, 'RSeam': 57, 'slice': 39, 'UAxial': 34, 'XSeam': 25, 'fixedJ': 1})
+Checked 15 table budgets, 126 signed caps, old coordinates and energy.
+Verified 1,003 positional links, 288 U cells yielding 120 ordered equations, 34+34 blocks, 35 face links and 43 cap gains.
+Verified t, delta, 1.9436 derivative multiplier, directed threshold, and upper-rounded channel costs.
+Reconstructed all conditional rows, including {'J': 3617, 'seven': 1328} before deduplication. Checked 1,902 final additions in order, 860 separating.
+Weight support: 9,975 equations including 56 new U equations, 10,891 positive tests including 1,447 final additions. No path incidences.
+Raw 0.3203493840286095184488 paid 0.0000013319371489904005 y 0.3203480520914605280483 u 0.4717217401108565265393
+One maximum per table: y 0.3203491130491637659424 u 0.4717219030227567878801
+Dropping old.rate and using original charges: y 0.3203480520908478991363 u 0.4717217401107624563046
+PASS
+Schur mixed moments, total order 60
+lambda (1, 0) 0.42253173964998 0.42253173964998 single trial 0.05121516025107
+lambda (2, 0) 0.13596172736339 0.13596172736339 single trial 0.00022740632620
+lambda (1, 1) 0.16225979947993 0.16225979947993 single trial 0.00116800737135
+Outward label gains ((1, 0),) 0.29659487 0.43022266 0.59433848 0.92629374 0.70634595 0.88332215
+Grouped F,H 0.29659487 0.59433848
+Outward label gains ((1, 0), (0, 1)) 0.36340876 0.36340876 0.76031611 0.76031611 0.70634595 1.08736869
+Grouped F,H 0.36340876 0.70634595
+Outward label gains ((2, 0),) 0.59433848 0.92629374 1.48345338 3.00118767 1.91550096 2.61110768
+Grouped F,H 0.59433848 1.48345338
+Outward label gains ((2, 0), (0, 2)) 0.76031611 0.76031611 2.24232053 2.24232053 1.91550096 3.79244165
+Grouped F,H 0.76031611 1.91550096
+Outward label gains ((1, 1),) 0.70634595 0.70634595 1.91550096 1.91550096 1.76671852 3.31189822
+Grouped F,H 0.70634595 1.76671852
+PASS finite degrees 1..21, all tail inequalities, and directed, paired, derivative comparisons
+PASS 119 conditional cap orbits, both aggregate equations, all ordered projections and all 400 signed matrices.
+PASS 4000 support triples and 8352 synthetic rows covering every directed and paired event with distinct trial weights.

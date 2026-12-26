@@ -1,0 +1,23 @@
+Independent orbit, vertex decompositions and marginal checks passed for both points.
+Weyl series order 66 t, delta, 72 t^6, u threshold 0.4225317396499835 0.15355173892809917 0.4097212820085707 0.48544515497824964
+Root tests {'parallel': 144, 'legs': 20, 'histogram': 180, 'paired': 78}
+parallel minimum lower squared ratio (display) 1.0010448243979209 at (0, 2, 3)
+legs minimum lower squared ratio (display) 1.004546284211217 at (2, 2)
+histogram minimum lower squared ratio (display) 1.0150564128446928 at (0, 0, (3, 0, 0, 0))
+paired minimum lower squared ratio (display) 1.0053157969133557 at (0, 0, 3, 3)
+Matrices PD even after subtracting 1e-20 I {'leg': 116, 'count': 126, 'signed': 12, 'paired': 4, 'position': 3, 'wings': 18, 'cube': 6, 'site': 3, 'plane': 11, 'half': 6}
+Non-arrow exact duplicates 1 row-multiset classes 280
+Minimum rational Schur slack after shift (display) 0.001061980331238678
+All 128 site masks also PD, min shifted LDL pivot (display) 0.00018523235337465234
+LP ordered columns and rows 7586 2374 31358
+y = 19295179053749151744/47999999999999993831 (display) 0.4019828969531074 q, Q 0.3374557674158122 0.053893732232234766
+zero coordinates 0 zero inequality slacks 0
+y = 22639645034553908736/71999999999995718845 (display) 0.314439514368823 q, Q 0.2963416359845357 0.01450633316499816
+zero coordinates 0 zero inequality slacks 0
+Dual nonzero multipliers 2291 residual charge (display) 7.033709102761095e-09
+Lower y, u, share (display) 0.31442634232669414 0.47081245127904914 0.767415206711466
+Dual nonzero multipliers 756 residual charge (display) 1.0224053827079445e-08
+y = 1232941200803447040/4000000000000029001 (display) 0.30823530020085954 q, Q 0.2924287666285684 0.014400468704805852
+zero coordinates 0 zero inequality slacks 0
+Previous Joint interval (display) 0.3082199850801646 0.30823530020085954
+PASS

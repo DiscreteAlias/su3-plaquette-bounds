@@ -1,0 +1,7 @@
+Independent spectral constants (degree walks n<=62). t in 5281646745624793352071/12500000000000000000000 422531739649983468165681/1000000000000000000000000 rho upper 36340876795503750936133/100000000000000000000000
+J occupied case extensions (0 directed, 1 mean). Totals {0: 3200, 1: 3200} violations {0: 394, 1: 426}
+Example J 0 (1, 1, (0, 2, 0, 1), (0, 3, 0, 0)) R= 1 normalized support exceeding output budget by > 141611741/500000000000
+Example J 1 (1, 1, (0, 2, 0, 1), (0, 3, 0, 0)) R= 1 normalized support exceeding output budget by > 136302261/500000000000
+seven occupied case extensions (0 directed, 1 mean). Totals {0: 560, 1: 560} violations {1: 146, 0: 124}
+Example seven 1 (1, 2, 2, 2) R= 1/3 normalized support exceeding output budget by > 15732307/500000000000
+Example seven 0 (2, 4, 0, 0) R= 1 normalized support exceeding output budget by > 17295627/500000000000

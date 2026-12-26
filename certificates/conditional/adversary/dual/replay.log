@@ -1,0 +1,11 @@
+System 44356 12445 45203 blocks 34
+Additional rows by kind Counter({'gainJ': 384, 'JAxial': 340, 'RAxial': 167, 'fixedMinor': 157, 'gainseven': 155, 'JSeam': 129, 'sevenAxial': 108, 'USeam': 103, 'arm': 74, 'XAxial': 69, 'sevenSeam': 60, 'RSeam': 57, 'slice': 39, 'UAxial': 34, 'XSeam': 25, 'fixedJ': 1})
+Checked 15 table budgets, 126 signed caps, old coordinates and energy.
+Verified 1,003 positional links, 288 U cells yielding 120 ordered equations, 34+34 blocks, 35 face links and 43 cap gains.
+Verified t, delta, 1.9436 derivative multiplier, directed threshold, and upper-rounded channel costs.
+Reconstructed all conditional rows, including {'J': 3617, 'seven': 1328} before deduplication. Checked 1,902 final additions in order, 860 separating.
+Weight support: 9,975 equations including 56 new U equations, 10,891 positive tests including 1,447 final additions. No path incidences.
+Raw 0.3203493840286095184488 paid 0.0000013319371489904005 y 0.3203480520914605280483 u 0.4717217401108565265393
+One maximum per table: y 0.3203491130491637659424 u 0.4717219030227567878801
+Dropping old.rate and using original charges: y 0.3203480520908478991363 u 0.4717217401107624563046
+PASS

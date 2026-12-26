@@ -1,0 +1,73 @@
+\pg{census}{The replacement point under attack}
+Three separate AI reviews examined the local proof, the earlier lower bound and the replacement point. The arithmetic checks reuse the inherited row generators. The point reviewer reconstructed the ordered matrices before consulting the archived census.
+
+\sect{What passed}
+In the earlier 55,960-row model, tightening only the objective gives
+\[
+ y_0=\frac{401999928531080705644085549}{1199999999999999176100000000}
+     =0.33499994044256\ldots .
+\]
+All 12,602 homogeneous equations and all 55,960 inequalities pass. Both full 34-matrix families and all 400 vacant-input matrices pass. Independent polynomial bounds using Bernstein coefficients verified the continuous cap supports. All 11 recorded fields of every conditional matrix in the original census agree with the fresh reconstruction.
+
+\sect{What failed}
+The four labels are vacancy $0$, fundamental $+$, dual $-$ and $H$ of Dynkin degree at least two. For each ordered pair of parallel marks $(i,j)$ there are $20^2$ ordered exterior histogram pairs. Counts below are failed positive semidefinite tests.
+\begin{center}
+\begin{minipage}[c]{.46\linewidth}\centering
+\begin{tabular}{@{}crrrr@{}}\toprule
+$i\backslash j$ & $0$ & $+$ & $-$ & $H$ \\\midrule
+$0$ & 0 & 191 & 191 & 158\\
+$+$ & 191 & 118 & 147 & 77\\
+$-$ & 191 & 147 & 118 & 77\\
+$H$ & 158 & 77 & 77 & 68\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{.52\linewidth}
+\small\sffamily
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[teal] (0,0) rectangle (5.03,.43);
+\fill[orange] (5.03,0) rectangle (5.80,.43);
+\fill[cool] (5.8,0) rectangle (6.1,.43);
+\end{tikzpicture}\\[4pt]
+{\color{teal}\textbf{1,638}}\quad first negative minor of order two\\[3pt]
+{\color{orange}\textbf{250}}\quad first negative minor of order three\\[3pt]
+{\color{cool}\textbf{98}}\quad only the full determinant fails
+\end{minipage}
+\end{center}
+Exactly 1,986 of the 6,000 occupied-input matrices fail, across 518 symmetry classes. Merging the active labels catches 867. The single vector $(1,-1,-1,-1)$ catches 586. These are overlapping counts.
+
+\sect{One failure invisible after merging}
+Take $(i,j)=(+,+)$ and histograms $g=(1,1,0,1)$ and $h=(1,1,1,0)$, in the label order above. The vacancy versus activity determinant is positive. Separating the two fundamental signs gives
+\[
+ (0,1,-1,0)M(0,1,-1,0)^{\mathsf T}
+ =-\frac{1591985451227028}{11999999999999991761}<0 .
+\]
+The old point also violates continuous tests with occupied inputs. There are 394 directed failures and 426 paired failures in the histogram law, plus 124 and 146 in the seven-label law.
+
+\pg{reflection}{All 6,400 conditional reflections}
+\sect{Which events can be fixed}
+Use $x$ along each mark, $\tau$ for time and $r$ for the third cube axis. Orient cube faces by the boundary convention. Specify the two parallel $x\tau$ faces and the six exterior neighbors parallel to them. For $g$ and $h$, retain the counts of each label in the two exterior triples. Let
+\[
+ M_{ijgh}(a,b)=\Prb(i,j,a,b,g,h),\qquad a,b\in\{0,+,-,H\},
+\]
+where $a,b$ are the remaining two temporal faces in cyclic orientation. This is an unnormalized joint event on the cut. We never divide by its probability, even when some entries vanish.
+
+The temporal transfer representation makes these entries nonnegative. In the gauge integral a projected face has its indicated sum of characters, including the coefficients. A vacancy replaces the normalized weight by one. Either sign separately gives a positive kernel on a crossing face because
+\[
+ \chi_R(UV^{-1})=\sum_{k,l} R_{kl}(U)\overline{R_{kl}(V)} .
+\]
+Fix the links through both separating planes and gauge them to identity at one end. The endpoint sets are disjoint even for $L=4$. Haar invariance preserves the product measure on the remaining links. Every fixed exterior face crosses either cut used here, one normal to $x$, the other to $\tau$. Each argument begins with the original integral and its own gauge choice.
+
+Reflection of the interior faces reverses the outward orientation. Complex conjugation in the reflection form restores the same label. Summing exterior assignments and leaving the cap pair intact gives $M_{ijgh}\succeq0$ for each ordered event. This permits unequal occupied marks. It does not justify fixing arbitrary transverse leg flags.
+
+\sect{Why only 1,676 distinct tests are needed}
+Exchange of the two marked sides swaps $(i,g)$ with $(j,h)$. Charge conjugation swaps the two fundamental signs in every label and both histograms. For the block this is just a permutation of rows and columns. The checker reconstructs all 102,400 matrix entries and compares every ordered block with its representative.
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Inputs & Ordered blocks & Orbits\\\midrule
+Two vacant marks & 400 & 119\\
+At least one occupied mark & 6,000 & 1,557\\\midrule
+Total & 6,400 & 1,676\\\bottomrule
+\end{tabular*}
+\end{center}
+All 16,424 histogram coordinates occur. The lower proof uses integer quadratic forms. Feasible points must pass the entire matrix test in every block, including the ordered copies.
+

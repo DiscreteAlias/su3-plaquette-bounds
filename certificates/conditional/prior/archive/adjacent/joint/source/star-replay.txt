@@ -1,0 +1,152 @@
+Earlier certificate
+Replaying the previous interval below the new start
+
+=== incidence ===
+L = 4 ordered rows [[12, 0, 0, 0, 0], [116, 16, 72, 36, 0], [242, 0, 656, 312, 64]] and 272 orthogonal unordered pairs
+L = 6 ordered rows [[12, 0, 0, 0, 0], [116, 16, 72, 36, 0], [242, 0, 656, 312, 64]] and 272 orthogonal unordered pairs
+L = 8 ordered rows [[12, 0, 0, 0, 0], [116, 16, 72, 36, 0], [242, 0, 656, 312, 64]] and 272 orthogonal unordered pairs
+All L >= 6 have identical incidence by the coordinate bound in the proof.
+
+=== verify ===
+Original interval through 3, normalized gap > 249600806983/1000000000000
+Original scalar test positive at 3.045, negative at 3.046.
+Through 91/20 : 128 cells, minimum dual slack >= 64921033819/10000000000000 fusion slack >= 1044704204949/625000000000
+Through 23/5 : 135 cells, minimum dual slack >= 6785835987/10000000000000 fusion slack >= 1044704204949/625000000000
+Through 21/4 : 209 cells, minimum dual slack >= 2929621161/10000000000000 fusion slack >= 14577676545397/10000000000000
+Through 6 : 319 cells, minimum dual slack >= 2929621161/10000000000000 fusion slack >= 9904350401541/10000000000000
+At 9/2 dual slack >= 135477674649/5000000000000 target > 3345679070023/10000000000000
+At 23/5 dual slack >= 2587945871/1000000000000 target > 859988137117/2500000000000
+beta=6 absolute active-cost floor 10711/50000 dual gap >= 694674621/2000000000000
+beta=6 lower bound > 455425593163/1000000000000
+beta=6 desired target > 242722577489/500000000000
+
+=== certificate ===
+All 319 supplied interval identities and the beta=6 identity passed.
+Rejected: first interval missing
+Rejected: residual increased by 1e-18
+Rejected: separate endpoint missing
+
+=== controls ===
+222 coefficients agree with signed Laurent recursion.
+beta = 3 u > .20497167
+beta = 9/2 u > .33456790
+beta = 23/5 u > .34399525
+beta = 5 u > .37870042
+beta = 11/2 u > .41934341
+beta = 6 u > .45542559
+At beta=6 the relaxed scalar constraints admit q=1/4, y=3/10 < 72t^6.
+This is a relaxation witness only, not a Wilson-law counterexample.
+
+All checks passed.
+New spectral, geometric and conditional tests
+140 spectral cells, minimum finite nontrivial margin >= 2724929441/62500000000
+L=4: 46 tests, 1152 distinct pair perimeters; center-incompatible by square sharing:
+Unordered bounds and four link positions checked. [('J', 56), ('O', 36), ('S', 12), ('contained', 36), ('seam', 12), ('two', 16)]
+L=6: 46 tests, 3888 distinct pair perimeters; center-incompatible by square sharing:
+Unordered bounds and four link positions checked. [('J', 56), ('O', 36), ('S', 12), ('contained', 36), ('seam', 12), ('two', 16)]
+L=8: 46 tests, 9216 distinct pair perimeters; center-incompatible by square sharing:
+Unordered bounds and four link positions checked. [('J', 56), ('O', 36), ('S', 12), ('contained', 36), ('seam', 12), ('two', 16)]
+All higher mass / vacant square mass > 15377196587/10000000000000
+Single-input coefficient > 246276170709/5000000000000 and additive loss < 335439/10000000000000 minimum kernel margin >= 2068319/1250000000000
+235 cells, 26 through 4.8, minimum slack >= 47175057/1000000000000
+All-high supplement: False y >= 2716730242759/10000000000000 u >= 72538688273/156250000000
+All-high supplement: True y >= 680564266921/2500000000000 u >= 92866494061/200000000000
+Rejected gap
+Rejected negative weight
+Rejected ineffective weights
+Rejected endpoint missing
+Continuous bound at 24/5 > .36316049
+Continuous bound at 5 > .38108459
+Continuous bound at 11/2 > .42441585
+Continuous bound at 6 > .46387484
+Relaxation at six admits y=0.38. Uniform marked RHS intercept <= 7114596096221/10000000000000
+Uniform marked LHS intercept >= 900002065287/1250000000000
+The previous aggregate point is excluded by the charge and split tests.
+Conditional-certificate replay passed.
+Independent earlier audit and channel tests
+140 spectral comparisons minimum 0.043598871056041176 at (Fraction(599, 100), (0, 1), (0, 0))
+6: t,m,n,eta [0.4225317396499835, 0.13596172736339107, 0.16225979947993818, 0.9436678866722614]
+psi bound 3.650984536597262 all-higher 0.0015377196587205932
+weighted gap 1.6546553948602191e-06 at (1, 0) J 0.04925523414193108 D* 1.119278678793357e-08 cost 3.354381457411174e-08
+checked 50
+checked 100
+checked 150
+checked 200
+p6 V2<=b at upper endpoint 0.27975754390679153 3837/640 6 opp:10/100:35/100
+p8 seam k 6.065568509653062 23/5 369/80 mark:40/100:77/100:0:6
+p8 seam product 1.3522068739052899e-05 1719/320 861/160 mark:55/100:65/100:1:3
+first 26 4.717505505392746e-05 26 307/64 24/5
+last 209 5.6014108269854036e-05 41 3093/640 387/80
+point 0 0.2716730242762771 0.46424760494746153
+point 1 0.27222570676936614 0.46433247030535046
+continuous 4.6 0.3439952548468539 0.3439952548468539
+continuous 4.8 0.3631604910397552 0.3631604910397552
+continuous 5 0.381084590806852 0.3827288425705842
+continuous 5.5 0.42441585635626217 0.433237501792724
+continuous 6 0.46387484115141553 0.48544515497824964
+eta from actual inf 0.01697162396647085
+target below 0.029721282008570726
+s - sigma 0.045
+adjacent 0.007325
+o direct 0.198375
+o reverse 0.092975
+integer j 0.42
+bent at flat min 0.17033871037511564
+flat/bent upper 0.16656716417910447
+rotation all 0.0012396779272460937
+bulk all, even with both positive parts 0.0028773306790164355
+p10 direct 0.0166998
+p4 higher 0.06309288
+p4 fully active 0.023746323195138135
+p6 split, ignoring reversal gain 0.0031330442321653076
+p6 wing 0.026529810964724777
+p6 opposite constant 0.017203688114240827
+p6 opposite b slope 0.05000760983820538
+p9 mark constant 0.00854204260825231
+p9 mark tau slope 0.07228542216357203
+p9 mark RHS constant 0.7114596096218339 LHS constant 0.7200016522300862
+p9 mark RHS slope 0.013138502677285642 LHS slope 0.08542392484085767
+B11 square 0.23854274419560575
+p12 old exclusion 0.01712324885737575
+Nontrivial blocks checked: 2379
+Minimum finite excess over c*t > 6113/5000000
+Page-12 tuple violates weighted Young row by more than 0.000953.
+tested 2380 channels through degree 39
+(0, 0) (0, 1) 0.5014043310513138
+(0, 1) (0, 2) 0.5026269451333697
+(0, 2) (0, 3) 0.5160243105521812
+(0, 3) (0, 4) 0.536682341176024
+(0, 4) (0, 5) 0.5620682155225323
+max at p12 obstruction 0.4854605488436909
+linear rows 21.970608522267707 1.8503920509193859
+nontrivial lowest gap 0.011156699034243937 ((0, 1), (1, 1), (-1, 2), (0, 2), Fraction(1, 1)) lower bound 0.5322791779358902
+all labels min 0.5211224789016463 tail 0.5342857142857143
+linear LHS 0.27156863801659675 ft 5.891684314550193 fh 0.5814902354619418
+tuple breach 0.0028536663696711417
+0.27 sigma - 5.9 ft - 0.59 fh 21/10000
+New Fourier tests
+Cells 240 finite blocks 411840 single gap 122518086631/20000000000000 filter gap 42394116072016429439083/600000000000000000000000
+Closed cells [46, 244] y margins >= 4799297/1250000000000 109212549/5000000000000
+beta 5 y >= 354404271551/2500000000000 u >= 3827647940499/10000000000000 target in 478411053213/1250000000000 3827288425707/10000000000000
+beta 11/2 y >= 1090498365867/5000000000000 u >= 4276131406569/10000000000000 target in 2166187508963/5000000000000 4332375017929/10000000000000
+beta 6 y >= 1491432591711/5000000000000 u >= 4683341532401/10000000000000 target in 242722577489/500000000000 606806443723/1250000000000
+Rejected negative multiplier
+Rejected ineffective weights
+Rejected gap
+Rejected star:-1/4:0:0:1:1:1:1:1/2:0:1
+Rejected filter:4:1
+Rejected star:0:0:0:1:1:0:0:1:0:1
+Multinomial masses 210 K <= 2588643402439/10000000000000 star slack >= 55835006329/1250000000000
+Slope margins >= 216433512767/10000000000000 214090891649/5000000000000 814090891649/10000000000000
+Local scalar witness y = 19/50 < 4w. No Wilson realization asserted.
+1296 label words, all 36 opposite-conditioned matrices positive definite
+Actual charge in 3799871895363/10000000000000 759974379073/2000000000000 and fc = 91694332431/2000000000000
+Independent output 6256707543/10000000000000 ceiling 3931375997/5000000000000 required >= 15263307169/10000000000000 factor > 24395110473507/10000000000000
+Second vacancy 1684162895927/10000000000000
+0 vacant spectators, circulation >= 91694332431/2000000000000 required <= 32009475157/1250000000000
+1 vacant spectators, circulation >= 146529410303/10000000000000 required <= 50014804933/5000000000000
+2 vacant spectators, circulation >= 50324605809/10000000000000 required <= 19537033177/5000000000000
+3 vacant spectators, circulation >= 17964749883/10000000000000 required <= 1526330717/1000000000000
+Single-input minimum excess >= 289636479/2000000000000
+Adjoint test fails: need >= 501502221/2500000000000 available <= 104664619/2000000000000 factor > 38332129874827/10000000000000
+All checks passed. Operator arguments are mathematical, not machine-formalized.

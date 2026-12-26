@@ -1,0 +1,17 @@
+Schur mixed moments, total order 60
+lambda (1, 0) 0.42253173964998 0.42253173964998 single trial 0.05121516025107
+lambda (2, 0) 0.13596172736339 0.13596172736339 single trial 0.00022740632620
+lambda (1, 1) 0.16225979947993 0.16225979947993 single trial 0.00116800737135
+Outward label gains ((1, 0),) 0.29659487 0.43022266 0.59433848 0.92629374 0.70634595 0.88332215
+Grouped F,H 0.29659487 0.59433848
+Outward label gains ((1, 0), (0, 1)) 0.36340876 0.36340876 0.76031611 0.76031611 0.70634595 1.08736869
+Grouped F,H 0.36340876 0.70634595
+Outward label gains ((2, 0),) 0.59433848 0.92629374 1.48345338 3.00118767 1.91550096 2.61110768
+Grouped F,H 0.59433848 1.48345338
+Outward label gains ((2, 0), (0, 2)) 0.76031611 0.76031611 2.24232053 2.24232053 1.91550096 3.79244165
+Grouped F,H 0.76031611 1.91550096
+Outward label gains ((1, 1),) 0.70634595 0.70634595 1.91550096 1.91550096 1.76671852 3.31189822
+Grouped F,H 0.70634595 1.76671852
+PASS finite degrees 1..21, all tail inequalities, and directed, paired, derivative comparisons
+PASS 119 conditional cap orbits, both aggregate equations, all ordered projections and all 400 signed matrices.
+PASS 4000 support triples and 8352 synthetic rows covering every directed and paired event with distinct trial weights.

@@ -1,0 +1,27 @@
+Manifest verified.
+Residuals over simplex vertices, rounded down: ['0.19632575070367', '0.19632575070395', '0.19632575070466', '0.29851516660300', '0.30968664511988', '0.19632575070500', '0.19632575070403']
+q lower expression 0.19632575070367 u lower expression 0.45267790006689
+Old scalar control q 49/250 passes all named pre-cube comparisons.
+New linear row at that point: -5057/687500 < 0
+PASS. This is a short-proof floor, not the large-program result.
+Residuals over simplex vertices, rounded down: ['0.19632575070367', '0.19632575070395', '0.19632575070466', '0.29851516660300', '0.30968664511988', '0.19632575070500', '0.19632575070403']
+q lower expression 0.19632575070367 u lower expression 0.45267790006689
+Old scalar control q 49/250 passes all named pre-cube comparisons.
+New linear row at that point: -5057/687500 < 0
+PASS. This is a short-proof floor, not the large-program result.
+224 cube-derived integer rows on 2888 synthetic square columns.
+Both unboosted tests exclude the all-empty control. Coefficient enclosures checked.
+compact raw 1820 orbit columns 1060 nonzeros 8531 rows {'4near': 260, 'cnt': 330, 'hist': 35}
+position raw 104976 orbit columns 4422 nonzeros 97500 rows {'4near': 260, '4side': 1368, 'cnt': 330, 'hist': 35, 'wing': 378}
+Both new event inclusions pass every one of the 1820 multisets.
+Toy example passes all 30 interval tests and the single-wing marginal checks.
+New row gives 1/2 <= 0 which fails. Neither input is claimed to be a Wilson law.
+Conditional 16 by 16 matrices 34 after transverse symmetries and charge conjugation
+Same binary, count, histogram, marked-wing and local flag marginals as uniform product.
+Exact reflected form on all-plus opposites -1/32 for both models. Negative as designed.
+Compact signed product rows 91
+Positional fixed sign rows 344
+compact synthetic test 1060 columns 625 equations 91 cuts. Mass corruption detected.
+position synthetic test 4422 columns 1003 equations 344 cuts. Mass corruption detected.
+Synthetic J symmetry reconstruction gives 16424 columns. No archive or physical point used.
+Matched all five decompressed sparse files. No Wilson optimum has been computed.

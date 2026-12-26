@@ -1,0 +1,8 @@
+upper5
+rank 10003 fill 201075
+min 7.000003700000006e-11 y 0.3550000000000003 bad Counter()
+All 784 seven-class matrices pass at shift 1e-12. 5488 positive pivots.
+alloc 1 J failed 0 cuts 0 min ratio 1.000020717125793
+alloc 1 seven failed 0 cuts 0 min ratio 1.000000066499339
+Simultaneous allocation verifies all positive prices, demand mode 1 inputs 4176 bins 7184 arcs 12304 min margin 0.000000000000454609
+passed all shares

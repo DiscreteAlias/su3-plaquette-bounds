@@ -1,0 +1,5 @@
+compact raw 1820 orbit columns 1060 nonzeros 8531 rows {'4near': 260, 'cnt': 330, 'hist': 35}
+position raw 104976 orbit columns 4422 nonzeros 97500 rows {'4near': 260, '4side': 1368, 'cnt': 330, 'hist': 35, 'wing': 378}
+Both new event inclusions pass every one of the 1820 multisets.
+Toy example passes all 30 interval tests and the single-wing marginal checks.
+New row gives 1/2 <= 0 which fails. Neither input is claimed to be a Wilson law.

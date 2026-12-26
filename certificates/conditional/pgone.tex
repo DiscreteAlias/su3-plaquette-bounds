@@ -1,0 +1,35 @@
+{\sffamily\small\bfseries\color{teal}RESEARCH NOTE \quad / \quad 26 DECEMBER 2026}
+\heading{Four hundred conditional reflections}
+\callout{\lead{Four-dimensional Wilson $\mathrm{SU}(3)$ at $\beta=6$.} The new conditional inequalities and the earlier signed system give the following certified lower bound for the mean plaquette on every even periodic hypercube of side $L\ge4$.
+\[
+ \boxed{u_L(6)>\myU}\qquad\text{Target }u_L(6)\ge0.485445154978\ldots
+\]
+The bound captures \myShare\% of the proposed increase above the single-plaquette average. The full inequality remains open.}
+
+\sect{Normalization}
+Use probability Haar measure and count every unoriented face once. Put
+\[
+ h(U)=\Re\tr(U)/3,\quad c=\int e^{\beta h},\quad v=e^{\beta h}/c,\quad t=(\log c)',\quad
+ \delta=t'/t,\quad y=(u_L-t)/\delta .
+\]
+Here $u_L$ is the expectation of $h$ on any specified plaquette. At six, $t=0.422531739649\ldots$ and $\delta=0.153551738928\ldots$. The target $u_L\ge t+72t^5t'$ is equivalent to $y\ge72t^6$.
+
+\sect{What changed in the optimization}
+All earlier physical marginals were free in the lower-bound searches. The two cap classes raised the variable count from 44,482 to 44,720. Two identities link these classes to the signed cube. The following numbers are rounded down.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Certificate & Linear tests & Lower $y$ & Lower $u_L$\\\midrule
+Previous proof, original accounting & 51,113 & .32034805 & .47172174\\
+Same weights, sharper error bounds & 51,113 & .32034911 & .47172190\\
+Conditional matrices and split caps & 55,960 & .32173213 & .47193426\\
+Further reflection and channel tests & 62,549 & .32257229 & .47206327\\
+Final round & 69,454 & \textbf{\myY} & \textbf{\myU}\\\midrule
+Proposed target & & .40972128\ldots & .48544515\ldots \\\bottomrule
+\end{tabular*}
+\end{center}
+
+\sect{What the point at 0.335 establishes}
+Three independent reviews upheld the earlier arithmetic and the conditional reflection proof. The old point passes every test it was built for. The new conditions reject it. \witnessText
+\vfill
+\note{This is a finite-volume lower certificate conditional on the analytic transfer and reflection arguments. The exact arithmetic certifies the rows and their combinations. No exact optimum, physical upper bound or priority claim is made.}

@@ -1,0 +1,99 @@
+Star archive: all 50 SHA-256 entries agree. Copied Star sources agree.
+
+--- su3_path.py ---
+t and delta, displayed approximately: 0.4225317396499835 0.15355173892809917
+target 0.40972128200 < 72 t^6 < 0.40972128201
+degree >= 38 charge floor: 3655027/100000 >= 3 x 243/20
+380 label orbits, 27508200 path triples passed
+six-label test needs bF >= 0.00017908356697441 vs input 5.23323095e-05
+conditional y lower bound: 33089626273391/80000000000000 = 0.4136203284173875
+conditional plaquette lower bound > 0.48604386
+sufficient bF ceiling with q,Q,b0 fixed: 6.0130402314775e-05
+PASS. No inference about the actual four probabilities.
+
+--- weyl.py ---
+t 0.4225317396499835 delta 0.15355173892809917 small-label p 0.03572416708878881
+max degree 37 rows 380 active 74 triples covered 27508200 tail 3655027/100000
+min across finite set 12.207595387564188 ((6, 0), (0, 0), (8, 0))
+y 0.4136203284173875 u 0.48604386033448477 bF threshold 6.013040231763355e-05
+max degree 46 rows 576 active 92 triples covered 95717376 tail 4631897/100000
+min across finite set 15.154065999003665 ((4, 0), (4, 0), (4, 0))
+y 0.4286609415451375 u 0.4883533726347956 bF threshold 9.021162857313355e-05
+max degree 59 rows 930 active 118 triples covered 402610950 tail 604293/10000
+min across finite set 20.04745815628508 ((11, 0), (11, 0), (0, 0))
+y 0.434136968015 u 0.4891942260216593 bF threshold 8.072264206561543e-05
+Independent scalar checks passed
+
+--- mixed.py ---
+Degree 1 through 6 directed coefficients exceed 4/3 > 3t
+q, Q, y (approximations) 0.36598631039457186 0.018291965245931373 0.39123424458712935
+0.39123424458 < y < 0.39123424460 < 0.409721282 < 72t^6
+(1, 0) path, rotation for zero, nonzero spin (upper bounds, approx.) 0.05143363822207092 0.06334394118989287 0.09429846781188436
+(0, 1) path, rotation for zero, nonzero spin (upper bounds, approx.) 0.05143363822207092 0.06334394118989287 0.09429846781188436
+(2, 0) path, rotation for zero, nonzero spin (upper bounds, approx.) 0.00022740632620213357 0.00034711951095427385 0.0006974046778933522
+(1, 1) path, rotation for zero, nonzero spin (upper bounds, approx.) 0.0011680073713547538 0.0017351822683108413 0.0029534035195534036
+(3, 0) path, rotation for zero, nonzero spin (upper bounds, approx.) 1.856422273145964e-07 3.506508150161122e-07 8.888871697765505e-07
+(2, 1) path, rotation for zero, nonzero spin (upper bounds, approx.) 2.852468290457498e-06 5.1570256909255814e-06 1.1112965552153957e-05
+(0, 2) path, rotation for zero, nonzero spin (upper bounds, approx.) 0.00022740632620213357 0.00034711951095427385 0.0006974046778933522
+(0, 3) path, rotation for zero, nonzero spin (upper bounds, approx.) 1.856422273145964e-07 3.506508150161122e-07 8.888871697765505e-07
+(1, 2) path, rotation for zero, nonzero spin (upper bounds, approx.) 2.852468290457498e-06 5.1570256909255814e-06 1.1112965552153957e-05
+PASS for the specified vacant-source tests only.
+
+--- exclude.py ---
+source (1, 0) mass 0.04342515849479323
+  output (2, 0) mass 1.0406353916742492e-05
+  output (0, 1) mass 0.0032931191048335964
+channel sum at most 0.181272949487014 vs required 0.3481525649436974
+source (0, 1) mass 0.04342515849479323
+  output (1, 1) mass 4.301292952253563e-05
+  output (0, 0) mass 0.004625046185218885
+channel sum at most 0.118594919317804 vs required 0.3481525649436974
+PASS. Each occupied-source row excludes this mixed model.
+
+--- constants.py ---
+Degree 1 through 6 directed coefficients exceed 4/3 > 3t
+PASS. Directed, higher, occupied, rotation, projection and tail bounds.
+
+--- ablation.py ---
+3457 variables, 689 homogeneous equalities, 377 inequalities
+Counter({'path': 252, 'old.star': 25, 'starMetric': 25, 'old.rot': 13, 'old.op': 9, 'old.site': 9, 'old.reject': 7, 'old.adj': 6, 'old.plane': 5, 'old.wing': 5, 'pathmargin': 4, 'old.filter': 4, 'old.split': 3, 'energy': 1, 'zCap': 1, 'oldObjective': 1, 'old.circ': 1, 'old.coh': 1, 'old.hi': 1, 'old.p': 1, 'old.propagate': 1, 'old.rate': 1, 'old.s': 1})
+Feasible y 0.29835309172933705
+q 0.2896015008297059
+Q 0.00927183147099525
+b0 0.0008087931232424031
+bF 2.450803163408444e-05
+Dual y 0.2983507065243773 gap 2.3852049597338227e-06
+PASS. The entire family of path margins adds at most 2.3852049597338227e-06 in the reduced model.
+
+--- verify.py ---
+3457 variables, 689 homogeneous equalities, 14080 inequalities
+Counter({'legPSD': 11320, 'product': 712, 'occupied': 484, 'directed': 352, 'path': 252, 'sec': 200, 'priorPSD': 200, 'jointPSD': 150, 'projection': 96, 'legGram': 62, 'rotate': 28, 'old.star': 25, 'starMetric': 25, 'colourHist': 20, 'circulation': 18, 'tagVac': 18, 'conditionalFilter': 16, 'tag': 15, 'old.rot': 13, 'loop': 12, 'old.op': 9, 'old.site': 9, 'old.reject': 7, 'old.adj': 6, 'old.plane': 5, 'old.wing': 5, 'pathmargin': 4, 'old.filter': 4, 'old.split': 3, 'energy': 1, 'zCap': 1, 'oldObjective': 1, 'old.circ': 1, 'old.coh': 1, 'old.hi': 1, 'old.p': 1, 'old.propagate': 1, 'old.rate': 1, 'old.s': 1})
+Feasible y 0.30823530020085954
+q 0.2924287666285684
+Q 0.014400468704805852
+b0 0.0041204378475653515
+bF 0.0008831181646115216
+Dual y 0.3082199850801646 gap 1.5315120694899704e-05
+Wilson lower limit 0.4698594543314355
+PASS for this specific finite relaxation.
+
+--- positive.py ---
+Stronger feasible y 0.31100000000000005 q, Q 0.2930854449791118 0.01556032672467296
+b0 0.003973998923184549
+bF 0.0006738012110729842
+PASS. All 196 conditioned leg matrices positive definite in the seven-bin model.
+FAILS the new joint product test as expected, signed value -0.010430950998052578
+Stronger feasible y 0.31400000000000006 q, Q 0.294785351897317 0.016626975457147815
+b0 0.003988975973618705
+bF 0.0006086897101378142
+PASS. All 196 conditioned leg matrices positive definite in the seven-bin model.
+PASS. Five 16 by 16 binary four-wing matrices positive definite.
+
+--- controls.py ---
+Rejected sign because of coordinates
+Rejected mass because of ('eq', 0)
+Rejected multiplier because of ('dual', 689)
+Rejected empty because of certificate interval
+Rejected an indefinite matrix with positive diagonal.
+
+All new arithmetic checks passed. The analytic derivations require mathematical review.

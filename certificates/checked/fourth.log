@@ -1,0 +1,196 @@
+Extension 44720 12602 72579 Counter({'splitJ0': 3921, 'conditional6400': 2250, 'splitJ1': 2074, 'DCsupport': 1705, 'half400': 1302, 'JAxial': 1298, 'splitseven0': 829, 'RAxial': 707, 'arm': 659, 'JPair': 648, 'JSeam': 575, 'seamGram': 513, 'splitseven1': 491, 'sevenAxial': 457, 'USeam': 406, 'RPair': 360, 'slice': 347, 'fourGram': 331, 'singleGram': 280, 'XAxial': 275, 'sevenSeam': 244, 'RSeam': 230, 'sevenPair': 193, 'UPair': 183, 'cubeGram': 158, 'UAxial': 147, 'DCmass': 119, 'signedGram': 118, 'JLegPair': 109, 'histSplit': 88, 'RLegPair': 87, 'sevenLegPair': 84, 'XSeam': 67, 'bridgeGram': 35, 'planeGram': 32, 'legSplit': 30, 'jointSplit': 30, 'sharedGram': 25, 'ULegPair': 21, 'siteGram': 17, 'XPair': 10, 'pairSplit': 10, 'XLegPair': 1})
+All new inequalities 73659 Counter({'splitJ0': 2700, 'conditional6400': 2250, 'splitJ1': 1420, 'JAxial': 1298, 'RAxial': 832, 'JPair': 776, 'JSeam': 678, 'seamGram': 589, 'splitseven0': 549, 'sevenAxial': 537, 'arm': 521, 'USeam': 470, 'RPair': 430, 'DCsupport': 415, 'fourGram': 389, 'half400': 377, 'splitseven1': 350, 'singleGram': 323, 'XAxial': 319, 'sevenSeam': 282, 'slice': 268, 'RSeam': 265, 'sevenPair': 224, 'UPair': 202, 'cubeGram': 179, 'UAxial': 174, 'signedGram': 133, 'JLegPair': 123, 'histSplit': 109, 'RLegPair': 103, 'sevenLegPair': 98, 'XSeam': 75, 'bridgeGram': 39, 'planeGram': 36, 'legSplit': 35, 'jointSplit': 34, 'ULegPair': 27, 'sharedGram': 27, 'siteGram': 20, 'XPair': 11, 'pairSplit': 11, 'XLegPair': 1})
+Extension 44720 12602 74878 Counter({'splitJ0': 4319, 'conditional6400': 2535, 'splitJ1': 2280, 'DCsupport': 1783, 'half400': 1302, 'JAxial': 1298, 'splitseven0': 903, 'RAxial': 832, 'JPair': 776, 'arm': 743, 'JSeam': 678, 'seamGram': 589, 'splitseven1': 541, 'sevenAxial': 537, 'USeam': 470, 'RPair': 430, 'slice': 391, 'fourGram': 389, 'singleGram': 323, 'XAxial': 319, 'sevenSeam': 282, 'RSeam': 265, 'sevenPair': 224, 'UPair': 202, 'cubeGram': 179, 'UAxial': 174, 'signedGram': 133, 'JLegPair': 123, 'DCmass': 119, 'histSplit': 109, 'RLegPair': 103, 'sevenLegPair': 98, 'XSeam': 75, 'bridgeGram': 39, 'planeGram': 36, 'legSplit': 35, 'jointSplit': 34, 'ULegPair': 27, 'sharedGram': 27, 'siteGram': 20, 'XPair': 11, 'pairSplit': 11, 'XLegPair': 1})
+All new inequalities 75881 Counter({'splitJ0': 3098, 'conditional6400': 2535, 'splitJ1': 1626, 'JAxial': 1298, 'RAxial': 944, 'JPair': 893, 'JSeam': 774, 'seamGram': 634, 'splitseven0': 623, 'sevenAxial': 607, 'arm': 605, 'USeam': 529, 'DCsupport': 493, 'RPair': 489, 'fourGram': 444, 'splitseven1': 400, 'half400': 377, 'singleGram': 356, 'XAxial': 355, 'sevenSeam': 320, 'slice': 312, 'RSeam': 297, 'sevenPair': 262, 'UPair': 235, 'cubeGram': 203, 'UAxial': 201, 'JLegPair': 150, 'signedGram': 148, 'histSplit': 126, 'RLegPair': 116, 'sevenLegPair': 115, 'XSeam': 84, 'bridgeGram': 44, 'legSplit': 41, 'planeGram': 39, 'jointSplit': 39, 'sharedGram': 30, 'ULegPair': 29, 'siteGram': 23, 'XPair': 13, 'pairSplit': 13, 'XLegPair': 1})
+Extension 44720 12602 77003 Counter({'splitJ0': 4677, 'conditional6400': 2802, 'splitJ1': 2475, 'DCsupport': 1833, 'half400': 1302, 'JAxial': 1298, 'splitseven0': 986, 'RAxial': 944, 'JPair': 893, 'arm': 819, 'JSeam': 774, 'seamGram': 634, 'sevenAxial': 607, 'splitseven1': 594, 'USeam': 529, 'RPair': 489, 'fourGram': 444, 'slice': 431, 'singleGram': 356, 'XAxial': 355, 'sevenSeam': 320, 'RSeam': 297, 'sevenPair': 262, 'UPair': 235, 'cubeGram': 203, 'UAxial': 201, 'JLegPair': 150, 'signedGram': 148, 'histSplit': 126, 'DCmass': 119, 'RLegPair': 116, 'sevenLegPair': 115, 'XSeam': 84, 'bridgeGram': 44, 'legSplit': 41, 'planeGram': 39, 'jointSplit': 39, 'sharedGram': 30, 'ULegPair': 29, 'siteGram': 23, 'XPair': 13, 'pairSplit': 13, 'XLegPair': 1})
+All new inequalities 78032 Counter({'splitJ0': 3456, 'conditional6400': 2802, 'splitJ1': 1821, 'JAxial': 1298, 'RAxial': 1060, 'JPair': 1011, 'JSeam': 860, 'seamGram': 719, 'splitseven0': 706, 'sevenAxial': 682, 'arm': 681, 'USeam': 588, 'RPair': 564, 'DCsupport': 543, 'fourGram': 497, 'splitseven1': 453, 'singleGram': 398, 'XAxial': 394, 'half400': 377, 'sevenSeam': 357, 'slice': 352, 'RSeam': 329, 'sevenPair': 295, 'UPair': 265, 'cubeGram': 228, 'UAxial': 218, 'signedGram': 165, 'JLegPair': 162, 'histSplit': 138, 'sevenLegPair': 130, 'RLegPair': 128, 'XSeam': 91, 'bridgeGram': 48, 'legSplit': 46, 'jointSplit': 43, 'planeGram': 42, 'ULegPair': 35, 'sharedGram': 32, 'siteGram': 25, 'XPair': 16, 'pairSplit': 16, 'XLegPair': 1})
+Signed character bounds and directed prefactor pass.
+screen J 1 0 62 2.400748286729054e-05 5.81916691398979e-05
+screen J 2 0 78 3.857061739318952e-05 0.0003254319954158551
+screen J 2 24 126 9.708021736518795e-05 0.0002938681149132563
+screen J 2 0 78 3.857061739318952e-05 0.000325431995415855
+screen J 2 24 126 9.708021736518795e-05 0.0002938681149132563
+screen J 4 0 90 2.2581191497934527e-05 0.00017926019176973574
+screen J 4 24 154 9.537167258240209e-06 6.90977583218652e-05
+screen seven 36 0 0 -2.8281021694133993e-06 0
+screen seven 36 24 15 5.664205045850536e-07 8.136138769214839e-07
+screen seven 10 0 0 -2.09396160421297e-06 0
+screen seven 10 24 16 7.546914317128721e-06 8.297559853646843e-06
+screen J 1 0 28 1.146236080276945e-05 1.8089910937879675e-05
+screen J 2 0 53 3.520616034042814e-05 0.00010380165119662805
+screen J 2 24 305 5.045765804660162e-05 0.00022410905780056298
+screen J 2 0 53 3.520616034042814e-05 0.00010380165119662804
+screen J 2 24 305 5.045765804660162e-05 0.00022410905780056287
+screen J 4 0 0 -9.569644160195372e-09 0
+screen J 4 24 321 2.2499107578408112e-05 5.7942370784203195e-05
+screen seven 36 0 0 -0.00012686881322996458 0
+screen seven 36 24 15 3.0194008124142847e-05 9.338109260759659e-05
+screen seven 10 0 0 -5.353271700983641e-05 0
+screen seven 10 24 13 2.0577657220360365e-05 5.3520448221875674e-05
+screen J 1 0 10 1.209128815698876e-07 4.667952903401882e-07
+screen J 2 0 4 5.840308086039715e-07 7.881282113534019e-07
+screen J 2 24 223 2.067896176540265e-05 5.004591921898104e-05
+screen J 2 0 4 5.840308086039715e-07 7.881282113534019e-07
+screen J 2 24 223 2.067896176540265e-05 5.0045919218981036e-05
+screen J 4 0 0 -1.0572565633805082e-07 0
+screen J 4 24 243 1.575899391284117e-05 3.870609650857099e-05
+screen seven 36 0 0 -0.00017186783321844563 0
+screen seven 36 24 15 2.84065256140947e-05 9.88836269035244e-05
+screen seven 10 0 0 -9.00317899781437e-05 0
+screen seven 10 24 12 1.529186086016298e-05 5.715806153302966e-05
+Arms 34 violated 27 directions 80 worst -0.0001777502373388076
+Violated other cuts Counter({'M': 786, 'O': 272, 'Q': 269, 'P': 22})
+Extension 44720 12602 80405 Counter({'splitJ0': 4987, 'conditional6400': 3075, 'splitJ1': 2656, 'DCsupport': 1884, 'half400': 1302, 'JAxial': 1298, 'combinedJ': 1273, 'RAxial': 1060, 'splitseven0': 1053, 'JPair': 1011, 'arm': 899, 'JSeam': 860, 'seamGram': 719, 'sevenAxial': 682, 'splitseven1': 640, 'USeam': 588, 'RPair': 564, 'fourGram': 497, 'slice': 474, 'singleGram': 398, 'XAxial': 394, 'sevenSeam': 357, 'RSeam': 329, 'sevenPair': 295, 'UPair': 265, 'cubeGram': 228, 'UAxial': 218, 'signedGram': 165, 'JLegPair': 162, 'histSplit': 138, 'sevenLegPair': 130, 'RLegPair': 128, 'DCmass': 119, 'XSeam': 91, 'combinedseven': 49, 'bridgeGram': 48, 'legSplit': 46, 'jointSplit': 43, 'planeGram': 42, 'ULegPair': 35, 'sharedGram': 32, 'siteGram': 25, 'XPair': 16, 'pairSplit': 16, 'XLegPair': 1})
+All new inequalities 81506 Counter({'splitJ0': 3766, 'conditional6400': 3075, 'splitJ1': 2002, 'JAxial': 1298, 'combinedJ': 1273, 'RAxial': 1178, 'JPair': 1108, 'JSeam': 959, 'seamGram': 813, 'splitseven0': 773, 'sevenAxial': 763, 'arm': 761, 'USeam': 660, 'RPair': 628, 'DCsupport': 594, 'fourGram': 561, 'splitseven1': 499, 'singleGram': 453, 'XAxial': 443, 'sevenSeam': 399, 'slice': 395, 'half400': 377, 'RSeam': 371, 'sevenPair': 322, 'UPair': 293, 'cubeGram': 253, 'UAxial': 242, 'signedGram': 182, 'JLegPair': 179, 'histSplit': 145, 'RLegPair': 144, 'sevenLegPair': 144, 'XSeam': 102, 'bridgeGram': 53, 'legSplit': 51, 'jointSplit': 51, 'combinedseven': 49, 'planeGram': 44, 'ULegPair': 39, 'sharedGram': 39, 'siteGram': 28, 'XPair': 18, 'pairSplit': 18, 'XLegPair': 1})
+stage 4 83207 20952 added Counter({'combinedJ': 1251, 'twoSource': 400, 'splitJ0': 310, 'conditional6400': 273, 'splitJ1': 181, 'RAxial': 118, 'JSeam': 99, 'JPair': 97, 'seamGram': 94, 'sevenAxial': 81, 'arm': 80, 'USeam': 72, 'splitseven0': 67, 'RPair': 64, 'fourGram': 64, 'singleGram': 55, 'DCsupport': 51, 'combinedseven': 50, 'XAxial': 49, 'splitseven1': 46, 'slice': 43, 'RSeam': 42, 'sevenSeam': 42, 'UPair': 28, 'sevenPair': 27, 'cubeGram': 25, 'UAxial': 24, 'JLegPair': 17, 'signedGram': 17, 'RLegPair': 16, 'sevenLegPair': 14, 'XSeam': 11, 'jointSplit': 8, 'sharedGram': 7, 'histSplit': 7, 'bridgeGram': 5, 'legSplit': 5, 'ULegPair': 4, 'siteGram': 3, 'XPair': 2, 'planeGram': 2, 'pairSplit': 2})
+misses better Counter({'combinedJ': 805, 'combinedseven': 31, 'twoSource': 11, 'UPair': 4, 'RAxial': 3, 'sevenLegPair': 2, 'fourGram': 2, 'JSeam': 1, 'UAxial': 1})
+misses full3 Counter({'combinedJ': 360, 'combinedseven': 15, 'RAxial': 3, 'UPair': 2, 'sevenAxial': 1, 'sevenLegPair': 1})
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+WARNING: LP matrix packed vector contains 747 |values| in [4.07115e-15, 1e-12] less than or equal to 1.001e-12: ignored
+Presolving model
+32662 rows, 43765 cols, 952819 nonzeros  0s
+28669 rows, 42163 cols, 799248 nonzeros  2s
+Presolve status: Reduced
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [1e-12, 4e+00]
+  Cost   [1e+03, 1e+03]
+  Bound  [0e+00, 0e+00]
+  RHS    [2e+02, 2e+02]
+Solving LP without presolve, or with basis, or unconstrained
+IPX model has 28669 rows, 42163 columns and 799248 nonzeros
+Input
+    Number of variables:                                42163
+    Number of free variables:                           0
+    Number of constraints:                              28669
+    Number of equality constraints:                     7960
+    Number of matrix entries:                           799248
+    Matrix range:                                       [1e-12, 4e+00]
+    RHS range:                                          [2e+02, 2e+02]
+    Objective range:                                    [1e+03, 1e+03]
+    Bounds range:                                       [0e+00, 0e+00]
+Preprocessing
+    Dualized model:                                     no
+    Number of dense columns:                            0
+    Range of scaling factors:                           [1.00e+00, 1.60e+01]
+IPX version 1.0
+Interior point solve
+ Iter     P.res    D.res            P.obj           D.obj        mu     Time
+   0   6.18e+01 5.83e+02  -9.74348214e+02 -5.63218999e+02  3.60e+04       0s
+   1   4.51e+01 3.93e+02   7.55767814e+03 -1.85374977e+05  3.01e+04       1s
+   2   2.92e+01 3.00e+02   1.20903724e+04 -3.21885190e+05  2.14e+04       2s
+   3   2.12e+01 2.43e+02   1.47069227e+04 -4.67397108e+05  1.72e+04       3s
+   4   1.38e+01 1.85e+02   1.40376558e+04 -6.44020619e+05  1.21e+04       5s
+ Constructing starting basis...
+   5   8.42e+00 5.98e+01   1.13355507e+04 -3.78718923e+06  8.80e+03      10s
+   6   3.13e+00 3.30e+01   6.81459054e+03 -3.85035777e+06  3.43e+03      12s
+   7   1.55e+00 2.80e+01   1.60534497e+04 -3.91694249e+06  1.82e+03      13s
+   8   9.41e-01 2.10e+01   5.95890807e+04 -3.48159058e+06  1.25e+03      15s
+   9   4.30e-01 1.42e+01   5.83450633e+05 -3.18711158e+06  6.19e+02      18s
+  10   2.24e-01 6.74e+00   7.09443794e+05 -2.32732061e+06  3.50e+02      19s
+  11   8.92e-02 2.71e+00   7.88500071e+05 -1.56523695e+06  1.63e+02      21s
+  12   5.78e-02 1.52e+00   7.96958195e+05 -9.76517414e+05  1.06e+02      24s
+  13   2.50e-02 9.77e-01   8.05149259e+05 -7.13677269e+05  5.87e+01      26s
+  14   1.02e-02 5.32e-01   7.91365823e+05 -4.49590567e+05  3.47e+01      29s
+  15   5.05e-03 2.83e-01   7.32992443e+05 -8.10022161e+04  1.97e+01      31s
+  16   3.94e-03 2.24e-01   7.02257159e+05 -2.98089369e+04  1.71e+01      33s
+  17   2.10e-03 1.23e-01   6.33824778e+05  7.51830623e+04  1.19e+01      34s
+  18   1.08e-03 7.19e-02   5.63772671e+05  1.34927770e+05  8.39e+00      37s
+  19   9.13e-04 6.66e-02   5.53998822e+05  1.39163643e+05  7.96e+00      38s
+  20   6.25e-04 4.26e-02   5.09687762e+05  1.79753876e+05  6.18e+00      40s
+  21   3.79e-04 2.68e-02   4.76616906e+05  2.01099507e+05  4.98e+00      41s
+  22   2.86e-04 2.57e-02   4.61224948e+05  2.03408919e+05  4.55e+00      42s
+  23   1.85e-04 1.74e-02   4.29322733e+05  2.26533493e+05  3.52e+00      43s
+  24   1.30e-04 9.50e-03   4.15639522e+05  2.50073387e+05  2.84e+00      45s
+  25   7.41e-05 6.44e-03   3.91448573e+05  2.62755415e+05  2.17e+00      46s
+  26   6.07e-05 4.88e-03   3.89757452e+05  2.68766455e+05  2.02e+00      49s
+  27   3.62e-05 2.73e-03   3.75891259e+05  2.83085849e+05  1.53e+00      50s
+  28   3.02e-05 2.04e-03   3.73312666e+05  2.90023990e+05  1.37e+00      52s
+  29   2.10e-05 1.24e-03   3.64721597e+05  2.97851726e+05  1.09e+00      54s
+  30   1.15e-05 9.40e-04   3.55154054e+05  3.01565378e+05  8.69e-01      56s
+  31   7.91e-06 7.29e-04   3.49348727e+05  3.05315293e+05  7.12e-01      59s
+  32   5.68e-06 6.39e-04   3.47171787e+05  3.06697909e+05  6.52e-01      62s
+  33   4.18e-06 3.84e-04   3.43643015e+05  3.12170493e+05  5.06e-01      64s
+  34   2.74e-06 2.21e-04   3.40688994e+05  3.14893217e+05  4.14e-01      66s
+  35   2.14e-06 1.78e-04   3.38777323e+05  3.15882744e+05  3.67e-01      68s
+  36   1.26e-06 1.11e-04   3.36143401e+05  3.17389375e+05  3.00e-01      71s
+  37   7.37e-07 7.74e-05   3.33982143e+05  3.18476943e+05  2.48e-01      73s
+  38   5.85e-07 5.75e-05   3.33121881e+05  3.19202462e+05  2.22e-01      74s
+  39   3.52e-07 4.86e-05   3.30952700e+05  3.19702660e+05  1.79e-01      76s
+  40   2.49e-07 2.82e-05   3.29984302e+05  3.20837837e+05  1.46e-01      78s
+  41   2.06e-07 2.59e-05   3.29718701e+05  3.20923747e+05  1.40e-01      81s
+  42   1.54e-07 1.57e-05   3.28737669e+05  3.21840501e+05  1.10e-01      83s
+  43   8.36e-08 1.25e-05   3.27590921e+05  3.22088208e+05  8.76e-02      86s
+  44   3.48e-08 5.61e-06   3.26812807e+05  3.22610340e+05  6.69e-02      88s
+  45   1.51e-08 3.38e-06   3.25804252e+05  3.23016317e+05  4.44e-02      91s
+  46   9.95e-09 2.34e-06   3.25497212e+05  3.23228356e+05  3.61e-02      94s
+  47   3.73e-09 1.34e-06   3.25082334e+05  3.23442905e+05  2.61e-02      97s
+  48   1.85e-09 8.41e-07   3.24830644e+05  3.23589009e+05  1.98e-02     101s
+  49   8.95e-10 4.69e-07   3.24629904e+05  3.23720602e+05  1.45e-02     104s
+  50   4.30e-10 2.82e-07   3.24477728e+05  3.23801639e+05  1.08e-02     107s
+  51   3.11e-10 1.94e-07   3.24421574e+05  3.23846724e+05  9.14e-03     112s
+  52   1.22e-10 8.33e-08   3.24275640e+05  3.23919431e+05  5.67e-03     115s
+  53   4.81e-11 5.10e-08   3.24197790e+05  3.23946082e+05  4.00e-03     122s
+  54   3.19e-11 4.44e-08   3.24178806e+05  3.23952165e+05  3.60e-03     129s
+  55   1.53e-11 2.35e-08   3.24128831e+05  3.23978755e+05  2.39e-03     132s
+  56   8.53e-12 1.57e-08   3.24108390e+05  3.23988853e+05  1.90e-03     136s
+  57   6.14e-12 9.53e-09   3.24095347e+05  3.23998693e+05  1.54e-03     140s
+  58   6.69e-12 6.25e-09   3.24075790e+05  3.24004335e+05  1.14e-03     144s
+  59   2.48e-12 2.71e-09   3.24056173e+05  3.24012790e+05  6.90e-04     147s
+  60   3.72e-12 1.68e-09   3.24050306e+05  3.24015837e+05  5.48e-04     155s
+  61   3.43e-12 1.11e-09   3.24040630e+05  3.24018378e+05  3.54e-04     159s
+  62   2.97e-12 8.72e-10   3.24039607e+05  3.24019080e+05  3.26e-04     162s
+  63   1.59e-12 6.71e-10   3.24034130e+05  3.24021343e+05  2.03e-04     166s
+  64   1.08e-12 4.02e-10   3.24032611e+05  3.24021666e+05  1.74e-04     171s
+  65   7.54e-13 2.22e-10   3.24030132e+05  3.24022967e+05  1.14e-04     173s
+  66   5.71e-13 1.54e-10   3.24028535e+05  3.24023749e+05  7.61e-05     176s
+  67   3.67e-13 5.64e-11   3.24027418e+05  3.24024230e+05  5.07e-05     179s
+  68   6.89e-13 1.14e-10   3.24027135e+05  3.24024342e+05  4.44e-05     186s
+  69   4.61e-13 2.98e-11   3.24026707e+05  3.24024542e+05  3.44e-05     190s
+  70   1.33e-12 7.46e-11   3.24025932e+05  3.24024704e+05  1.95e-05     193s
+  71   5.68e-13 1.48e-11   3.24025871e+05  3.24024764e+05  1.76e-05     196s
+  72   2.72e-13 6.07e-11   3.24025715e+05  3.24024852e+05  1.37e-05     199s
+  73   7.63e-13 1.33e-11   3.24025535e+05  3.24024913e+05  9.90e-06     202s
+  74   4.56e-13 1.82e-10   3.24025369e+05  3.24024951e+05  6.65e-06     205s
+  75   2.91e-13 2.12e-11   3.24025347e+05  3.24024964e+05  6.10e-06     207s
+  76   4.07e-13 7.55e-11   3.24025153e+05  3.24024985e+05  2.66e-06     209s
+  77   3.12e-13 1.27e-10   3.24025149e+05  3.24024990e+05  2.54e-06     212s
+  78   4.08e-13 1.60e-10   3.24025122e+05  3.24025013e+05  1.75e-06     214s
+  79   9.09e-13 2.72e-10   3.24025110e+05  3.24025026e+05  1.35e-06     217s
+  80   6.20e-13 3.34e-10   3.24025078e+05  3.24025034e+05  7.01e-07     219s
+  81   8.99e-13 9.61e-11   3.24025061e+05  3.24025038e+05  3.66e-07     222s
+  82   7.27e-13 5.56e-11   3.24025053e+05  3.24025042e+05  1.85e-07     225s
+  83   6.16e-13 1.26e-10   3.24025050e+05  3.24025043e+05  1.26e-07     229s
+  84   3.89e-13 1.83e-10   3.24025046e+05  3.24025043e+05  4.59e-08     232s
+  85   9.65e-13 9.46e-11   3.24025046e+05  3.24025044e+05  3.51e-08     240s
+  86   3.24e-13 2.17e-10   3.24025045e+05  3.24025044e+05  2.16e-08     242s
+  87   1.05e-12 3.15e-11   3.24025045e+05  3.24025044e+05  1.87e-08     246s
+  88   8.35e-13 1.28e-11   3.24025045e+05  3.24025044e+05  1.39e-08     251s
+  89   2.40e-12 2.21e-10   3.24025045e+05  3.24025044e+05  4.69e-09     254s
+  90*  9.84e-13 1.23e-10   3.24025044e+05  3.24025044e+05  1.72e-09     258s
+Summary
+    Runtime:                                            257.70s
+    Status interior point solve:                        imprecise
+    Status crossover:                                   not run
+    objective value:                                    3.24025044e+05
+    interior solution primal residual (abs/rel):        2.23e-08 / 8.90e-11
+    interior solution dual residual (abs/rel):          2.37e-10 / 2.36e-13
+    interior solution objective gap (abs/rel):          1.11e-04 / 3.44e-10
+WARNING: Ipx: IPM       imprecise
+WARNING: Unwelcome IPX status of Unknown: basis is not valid; solution is valid; run_crossover is "off"
+Model status        : Unknown
+IPM       iterations: 90
+Objective value     :  3.2402504448e+05
+Relative P-D gap    :  3.4389733438e-10
+HiGHS run time      :        257.81
+Pure postsolve yields primal and dual solution, but no basis: model status is Unknown
+sub IPM status HighsModelStatus.kUnknown HighsStatus.kWarning
+Solved HighsModelStatus.kUnknown y 0.32402504447734387 min -4.5365873080696616e-13
+proposal 0.32402504447734387
+search rows 20952 explicit directions 3075 orbits 1676 ordered blocks 6400
+dual rows 20709 explicit directions 3071 orbits 1675 ordered blocks 6398
+Exact dual raw,loss 0.32402504436591256 1.6382424512411868e-13 floor y 0.32402504436574875 u 0.47228634866859864 share 0.7908426010415799
+Dual support 30641 Counter({'conditional6400': 3071, 'splitJ0': 2885, 'combinedJ': 2288, 'splitJ1': 1590, 'DCsupport': 1173, 'JAxial': 827, 'JFilter': 734, 'half400': 680, 'JPair': 677, 'gainJ': 607, 'twoSource': 400, 'arm': 398, 'RAxial': 372, 'sevenAxial': 346, 'fourGram': 316, 'splitseven0': 308, 'JSeam': 292, 'JLegPair': 265, 'seamGram': 257, 'slice': 216, 'cubeGram': 174, 'splitseven1': 173, 'sevenSeam': 171, 'sevenPair': 169, 'RPair': 164, 'singleGram': 153, 'JLoop': 143, 'USeam': 124, 'DCmass': 119, 'JHigher': 116, 'XAxial': 113, 'RSeam': 109, 'legPSD': 102, 'sevenLegPair': 96, 'UPair': 88, 'JRotate': 86, 'combinedseven': 77, 'gainseven': 64, 'halfStar': 54, 'UAxial': 50, 'ULeg': 43, 'capGain': 43, 'histSplit': 42, 'sharedGram': 41, 'Walsh': 41, 'fixedMinor': 37, 'wingLoop': 36, 'RLegPair': 36, 'wingFilter': 33, 'signedGram': 32, 'XSeam': 26, 'legSplit': 25, 'XLeg': 23, 'jointSplit': 21, 'RHigher': 20, 'RFilter': 18, 'wingVacant': 14, 'ULegPair': 14, 'siteGram': 9, 'loop': 8, 'nearChannel': 8, 'XHigher': 8, 'RLoop': 8, 'planeGram': 8, 'tagVac': 7, 'across': 6, 'RRotate': 6, 'XPair': 6, 'parallelYoung': 5, 'bridgeGram': 5, 'nearRotate': 4, 'squareYoung': 4, 'ULoop': 4, 'UHigher': 4, 'parallelFilter': 3, 'directed': 2, 'sec': 2, 'siteVertex': 2, 'rotate': 1, 'conditionalFilter': 1, 'tag': 1, 'nearSplit': 1, 'USplit': 1, 'turn': 1, 'pairSplit': 1, 'direct': 1})
+Counts 44720 12602 83207 exact floors y, u and target share 0.32402504436574 0.47228634866859 0.79084260104157
+Budgeted floor y, u, fraction of target increase, residual debit 0.32402504436586358 0.47228634866861630 0.79084260104186017 0.00000000000004898
+new integer bound 0.3240250443658636 1798275946.963984

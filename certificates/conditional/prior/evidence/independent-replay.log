@@ -1,0 +1,162 @@
+Checked hashes archive 120
+Checked hashes adjacent 84
+Checked hashes next 19
+Running fresh/geometry/cube_certificate.py
+Lower enclosures for t, delta, delta_higher: 0.42253173964998 0.15355173892809 0.29845358389722
+Coefficient of c+2e+g: 0.000000004054975
+Other residuals (r x z c b d g h j) rounded down:
+0.000000001020014 0.000000006083730 0.000000003041229 0.000000008351693 0.000000012163188 0.000000003040000 0.000000008105989 0.000000006079471 0.000000001013000
+q > 0.20454518 and u_L(6) > 0.453940007728
+PASS
+Running fresh/conditional/independent.py
+degrees 1 9 minimum at (0, 1) 1.643557463758907 threshold 1.6434372013686107
+degrees 2 11 minimum at (0, 2) 2.020975844118449 threshold 2.02
+All concrete split bounds and coarse bins verified
+Checked 4176 indexed events, packed rows before deduplication Counter({'J': 2893, 'seven': 1038})
+Running calc/verifynew.py
+Directed minimum through degree 9 1.643557463758907 threshold 1.6434372013686107
+Audited expanded baseline y, u 0.3155165605170374 0.4709798561779874
+System 44356 12445 45203 blocks 34
+Exact primal y 0.34000000000000014 positive pivots 544 after shift 1e-07
+Six binary blocks, full R family, all real trial scales PASS
+Minimum binary determinant > 0.00000012398705
+p, S, O, D, f_coh, qF, G 0.34715485333718 0.07339520504540 0.02962124156758 0.03948000000000 0.03856072326254 0.29577428431353 0.01081822984416
+Exact dual raw,loss 0.3170420689036056 8.006692272553261e-06 floor y 0.317034062211333 u 0.4712128712019728 share 0.7737798257809346
+Dual support 16600 Counter({'JFilter': 930, 'JAxial': 820, 'JPair': 386, 'fourGram': 326, 'Walsh': 315, 'arm': 271, 'sevenPair': 258, 'cubeGram': 257, 'sevenAxial': 253, 'RAxial': 243, 'JLoop': 206, 'JLegPair': 198, 'JSeam': 166, 'legPSD': 144, 'histSplit': 126, 'JHigher': 118, 'sevenLegPair': 104, 'JRotate': 103, 'RPair': 97, 'sevenSeam': 96, 'XAxial': 88, 'wingLoop': 86, 'halfStar': 81, 'wingFilter': 73, 'ULeg': 68, 'RSeam': 63, 'jointSplit': 62, 'USeam': 62, 'planeGram': 52, 'retain': 48, 'legSplit': 47, 'UPair': 44, 'XLeg': 40, 'RLegPair': 40, 'siteGram': 33, 'sharedGram': 33, 'nearChannel': 30, 'signedGram': 29, 'RFilter': 25, 'singleGram': 22, 'across': 21, 'RHigher': 21, 'RLoop': 20, 'wingVacant': 17, 'siteVertex': 15, 'UAxial': 14, 'fifth': 13, 'parallelFilter': 12, 'tagVac': 11, 'bridgeChannel': 11, 'UHigher': 11, 'XHigher': 10, 'RRotate': 10, 'XSeam': 10, 'loop': 8, 'seamGram': 8, 'pairSplit': 8, 'wingOccupied': 7, 'XLoop': 7, 'XPair': 7, 'cube': 7, 'conditionalFilter': 6, 'nearRotate': 6, 'ULegPair': 6, 'parallelYoung': 5, 'bridgeGram': 5, 'ULoop': 5, 'directed': 4, 'starMetric': 3, 'UFilter': 3, 'sec': 2, 'colourHist': 2, 'squareYoung': 2, 'USplit': 2, 'direct': 2, 'pathmargin': 1, 'occupied': 1, 'rotate': 1, 'projection': 1, 'old.filter': 1, 'old.rot': 1, 'circulation': 1, 'tag': 1, 'nearSplit': 1, 'turn': 1, 'XRotate': 1})
+Counts 44356 12445 45584 exact floors y, u and target share 0.31703406221133 0.47121287120197 0.77377982578093
+Original arm directions 320 upper y exactly 32640000000000006144/95999999999999980373
+Three corruption controls failed as required.
+New rows by kind Counter({'slice': 1160, 'gainJ': 1080, 'gainseven': 384, 'arm': 310, 'caps': 126, 'retain': 48, 'capGain': 43, 'fifth': 13, 'fixedJ': 6})
+Exact dual raw,loss 0.31963707127384267 2.942538682164916e-13 floor y 0.3196370712735484 u 0.4716125677699216 share 0.7801329472235277
+Dual support 20488 Counter({'gainJ': 1080, 'JFilter': 982, 'JAxial': 969, 'slice': 754, 'fourGram': 501, 'JPair': 442, 'gainseven': 384, 'RAxial': 383, 'Walsh': 344, 'cubeGram': 304, 'arm': 301, 'sevenAxial': 282, 'sevenPair': 275, 'JLegPair': 217, 'JSeam': 215, 'JLoop': 206, 'legPSD': 199, 'histSplit': 146, 'XAxial': 134, 'caps': 126, 'JHigher': 118, 'sevenSeam': 116, 'RPair': 113, 'sevenLegPair': 112, 'JRotate': 103, 'ULeg': 98, 'RSeam': 98, 'singleGram': 96, 'jointSplit': 96, 'halfStar': 84, 'wingLoop': 83, 'wingFilter': 81, 'legSplit': 66, 'XLeg': 66, 'USeam': 65, 'planeGram': 62, 'UPair': 56, 'sharedGram': 54, 'signedGram': 50, 'retain': 48, 'RLegPair': 45, 'capGain': 43, 'nearChannel': 38, 'siteGram': 35, 'bridgeGram': 31, 'RFilter': 29, 'across': 24, 'product': 21, 'parallelFilter': 21, 'RHigher': 21, 'RLoop': 20, 'UAxial': 20, 'UHigher': 19, 'XSeam': 19, 'wingVacant': 17, 'occupied': 15, 'siteVertex': 15, 'seamGram': 13, 'fifth': 13, 'tagVac': 11, 'oppositeSplit': 11, 'bridgeChannel': 11, 'parallelYoung': 11, 'XHigher': 10, 'conditionalFilter': 9, 'ULoop': 9, 'RRotate': 9, 'loop': 8, 'pairSplit': 8, 'wingOccupied': 7, 'XLoop': 7, 'XPair': 7, 'ULegPair': 7, 'cube': 7, 'legGram': 6, 'nearRotate': 6, 'fixedJ': 6, 'squareYoung': 5, 'directed': 4, 'UFilter': 4, 'colourHist': 3, 'USplit': 3, 'sec': 2, 'starMetric': 2, 'tag': 2, 'direct': 2, 'rotate': 1, 'projection': 1, 'old.filter': 1, 'old.rate': 1, 'old.rot': 1, 'circulation': 1, 'priorPSD': 1, 'nearSplit': 1, 'turn': 1, 'XRotate': 1})
+Counts 44482 12480 48373 exact floors y, u and target share 0.31963707127354 0.47161256776992 0.78013294722352
+Earlier arm point fails directed rows 276 out of 1464
+Exact primal y 0.3349999999999999 positive pivots 544 after shift 1e-08
+Extended model feasible y exactly 2680000000000000000/8000000000000002507
+Additional 4 by 4 cube blocks pass after shift 1e-8. Pivots 136
+Unimposed choices J 356 negative. Worst scaled slack -1.8595589566311824e-05 event index 1157 choices [602, 4273, 1091]
+Unimposed choices seven 127 negative. Worst scaled slack -1.2978942034130334e-05 event index 112 choices [551, 2555, 730, 730, 1570]
+Unimposed binary conditional minors 68
+Worst determinant -1.1397967808754406e-07 g,h (1, 0, 2, 0) (3, 0, 0, 0) p,S,O 7.679535881752998e-05 0.0003477393447023639 9.040876783950298e-05
+Additional U projection. Raw cells 288 nonzero 256
+Largest discrepancy on per-wing scale 0.0003605781784428591 ((0, 1, 0, 6), (0, 1, 0), 0) difference 8653876282628621/24000000000000007521
+Exact dual raw,loss 0.31994564378301293 3.719162989543675e-06 floor y 0.3199419246200234 u 0.4716593785313909 share 0.780876997776578
+Dual support 19280 Counter({'gainJ': 1101, 'JFilter': 943, 'JAxial': 877, 'fourGram': 502, 'slice': 486, 'RAxial': 325, 'Walsh': 319, 'JPair': 318, 'cubeGram': 311, 'gainseven': 306, 'arm': 268, 'sevenAxial': 218, 'legPSD': 198, 'JLoop': 194, 'JLegPair': 194, 'JSeam': 185, 'sevenPair': 180, 'caps': 126, 'JHigher': 118, 'sevenSeam': 103, 'JRotate': 102, 'wingFilter': 92, 'histSplit': 92, 'XAxial': 89, 'RSeam': 89, 'halfStar': 84, 'wingLoop': 83, 'RPair': 81, 'singleGram': 80, 'sevenLegPair': 79, 'XLeg': 67, 'ULeg': 63, 'fixedMinor': 62, 'planeGram': 61, 'USeam': 61, 'signedGram': 55, 'sharedGram': 53, 'jointSplit': 49, 'retain': 48, 'capGain': 43, 'UPair': 40, 'siteGram': 36, 'bridgeGram': 35, 'RLegPair': 32, 'RFilter': 31, 'across': 26, 'legSplit': 24, 'XSeam': 22, 'product': 21, 'nearChannel': 21, 'RHigher': 21, 'RLoop': 18, 'wingVacant': 17, 'parallelFilter': 16, 'seamGram': 16, 'occupied': 15, 'siteVertex': 15, 'UAxial': 13, 'fifth': 13, 'tagVac': 11, 'oppositeSplit': 10, 'bridgeChannel': 10, 'parallelYoung': 10, 'XHigher': 10, 'ULoop': 9, 'RRotate': 9, 'loop': 8, 'conditionalFilter': 8, 'UHigher': 8, 'wingOccupied': 7, 'cube': 7, 'directed': 6, 'legGram': 6, 'nearRotate': 6, 'XLoop': 6, 'fixedJ': 6, 'squareYoung': 5, 'colourHist': 4, 'ULegPair': 4, 'sec': 2, 'starMetric': 2, 'XPair': 2, 'pairSplit': 2, 'direct': 2, 'rotate': 1, 'projection': 1, 'old.filter': 1, 'old.rate': 1, 'old.rot': 1, 'circulation': 1, 'tag': 1, 'jointPSD': 1, 'priorPSD': 1, 'nearSplit': 1, 'USplit': 1, 'UFilter': 1, 'turn': 1, 'XRotate': 1})
+Counts 44482 12600 49211 exact floors y, u and target share 0.31994192462002 0.47165937853139 0.78087699777657
+Previous witness fails 96 new equations and 364 new inequalities
+Exact primal y 0.3350000000000004 positive pivots 544 after shift 1e-09
+Linked witness y exactly 8040000000000000000/23999999999999972599
+All 680 pivots positive after subtracting 1e-9 I.
+Linked point also passes continuous scalar tests.
+Unimposed choices J 307 negative. Worst scaled slack -8.48858320719398e-06 event index 1769 choices [760, 2871, 682, 400, 324]
+Unimposed choices seven 114 negative. Worst scaled slack -4.890310507157818e-06 event index 112 choices [539, 3344, 288, 288, 1685]
+Unimposed binary conditional minors 52
+Worst determinant -1.1329450284072935e-08 g,h (1, 0, 2, 0) (2, 0, 1, 0) p,S,O 0.0003755160624262324 0.00015471735245742118 3.357515198124904e-05
+Additional U projection. Raw cells 288 nonzero 0
+Largest discrepancy on per-wing scale 0.0 ((3, 1, 1, 5), (1, 1, 1), 1) difference 0
+PASS integer verification of all stated certificates
+Running next/replay.py
+Manifest verified.
+Residuals over simplex vertices, rounded down: ['0.19632575070367', '0.19632575070395', '0.19632575070466', '0.29851516660300', '0.30968664511988', '0.19632575070500', '0.19632575070403']
+q lower expression 0.19632575070367 u lower expression 0.45267790006689
+Old scalar control q 49/250 passes all named pre-cube comparisons.
+New linear row at that point: -5057/687500 < 0
+PASS. This is a short-proof floor, not the large-program result.
+Residuals over simplex vertices, rounded down: ['0.19632575070367', '0.19632575070395', '0.19632575070466', '0.29851516660300', '0.30968664511988', '0.19632575070500', '0.19632575070403']
+q lower expression 0.19632575070367 u lower expression 0.45267790006689
+Old scalar control q 49/250 passes all named pre-cube comparisons.
+New linear row at that point: -5057/687500 < 0
+PASS. This is a short-proof floor, not the large-program result.
+224 cube-derived integer rows on 2888 synthetic square columns.
+Both unboosted tests exclude the all-empty control. Coefficient enclosures checked.
+compact raw 1820 orbit columns 1060 nonzeros 8531 rows {'4near': 260, 'cnt': 330, 'hist': 35}
+position raw 104976 orbit columns 4422 nonzeros 97500 rows {'4near': 260, '4side': 1368, 'cnt': 330, 'hist': 35, 'wing': 378}
+Both new event inclusions pass every one of the 1820 multisets.
+Toy example passes all 30 interval tests and the single-wing marginal checks.
+New row gives 1/2 <= 0 which fails. Neither input is claimed to be a Wilson law.
+Conditional 16 by 16 matrices 34 after transverse symmetries and charge conjugation
+Same binary, count, histogram, marked-wing and local flag marginals as uniform product.
+Exact reflected form on all-plus opposites -1/32 for both models. Negative as designed.
+Compact signed product rows 91
+Positional fixed sign rows 344
+compact synthetic test 1060 columns 625 equations 91 cuts. Mass corruption detected.
+position synthetic test 4422 columns 1003 equations 344 cuts. Mass corruption detected.
+Synthetic J symmetry reconstruction gives 16424 columns. No archive or physical point used.
+Matched all five decompressed sparse files. No Wilson optimum has been computed.
+Running fresh/geometry/geometry_checks.py
+L=4: 6144 reflected plaquette checks on four axes, 128 crossed bonds per axis.
+L=6: 31104 reflected plaquette checks on four axes, 432 crossed bonds per axis.
+L=8: 98304 reflected plaquette checks on four axes, 1024 crossed bonds per axis.
+2 colors: 10 cube coordinates, 6 PSD slices, 1 potentially signed coordinates.
+3 colors: 56 cube coordinates, 21 PSD slices, 10 potentially signed coordinates.
+4 colors with conjugation: 126 coordinates, 34 PSD slices, 32 potentially signed.
+7 colors with conjugation: 2130 coordinates, 226 PSD slices, 923 potentially signed.
+All 48 oriented cube symmetries and cyclic side conventions passed.
+Determinant identities, sharp cases and rational separation passed.
+PASS
+Running fresh/transfer/check_transfer.py next
+geometry, face expansions, and 18 paired trace indices passed
+nu(0,0) 2.535190437899900808
+nu(1,0) 3.456500871468495792
+nu(1,1) 4.325911941283276739
+nu(2,0) 4.462736589451517617
+nu(2,1) 5.291877162790539140
+nu(3,0) 5.511901009857604749
+t 0.422531739649983468
+delta 0.153551738928099163
+w 0.102430320502142681
+rho 0.363408767955037509
+y* 0.409721282008570726
+u* 0.485445154978249613
+vertex floors 0.19632575070367 0.19632575070395 0.19632575070466 0.29851516660300 0.30968664511988 0.19632575070500 0.19632575070403
+short proof 0.196325750703679970 0.452677900066898015
+control q 49/250 C -5057/687500
+source order-60 sums, tails, enclosures, and vertex floors matched
+9604 columns, 224 distinct primitive rows matched code
+2888 columns, 224 distinct primitive rows matched code
+PASS
+Running fresh/blocks/audit.py --compare next --sparse next/sparse --archive archive
+Burnside counts checked for all four quotients.
+L=4: disjoint seams, four arm pairs reflected, 13 star links and 10 J links distinct.
+L=6: disjoint seams, four arm pairs reflected, 13 star links and 10 J links distinct.
+L=8: disjoint seams, four arm pairs reflected, 13 star links and 10 J links distinct.
+Complex kernel checks passed for equal and opposite signed crossings.
+compact column count 1060 orbit sizes {1: 300, 2: 760} projection nonzeros {'4near': 5750, 'cnt': 1060, 'hist': 1721}
+position column count 4422 orbit sizes {1: 4, 2: 16, 4: 87, 8: 474, 16: 1382, 32: 2459} projection nonzeros {'4near': 25115, '4side': 56340, 'cnt': 4422, 'hist': 7201, 'wing': 4422}
+Validated 65,536 ordered matrix cells, including all 8,704 representative cells.
+Verified 91 compact and 344 positional primitive signed rows.
+All exported projection, matrix and signed-row coefficients match the reconstruction.
+All exported projection, matrix and signed-row coefficients match the reconstruction.
+Archive: 39,934 keys, 102,400 ordered J atoms, 378 W orbits, 330 counts, 35 histograms verified.
+Archived integer point satisfies the old equalities and inequalities.
+New inclusion numerators [-404997683253244944000, 5036313190359169008000] common denominator 72000000000000100078500
+Normalized slacks -0.005624967822961727 0.06994879431054392
+Bridge compact: 625 equations and 91 inequalities match symbolically.
+Bridge position: 625 equations and 344 inequalities match symbolically.
+Bridge position: 1003 equations and 344 inequalities match symbolically.
+All requested checks passed.
+Running fresh/blocks/examples.py
+All 30 interval tests pass. Incompatible compact data give 1/2 <= 0
+compact column count 1060 orbit sizes {1: 300, 2: 760} projection nonzeros {'4near': 5750, 'cnt': 1060, 'hist': 1721}
+position column count 4422 orbit sizes {1: 4, 2: 16, 4: 87, 8: 474, 16: 1382, 32: 2459} projection nonzeros {'4near': 25115, '4side': 56340, 'cnt': 4422, 'hist': 7201, 'wing': 4422}
+Validated 65,536 ordered matrix cells, including all 8,704 representative cells.
+Verified 91 compact and 344 positional primitive signed rows.
+Original toy: -1/32 for ++++. Its joint 4side projection differs in 64 cells.
+Hidden perturbation: all five projection families, compact columns, 344 + 91 rows agree.
+New two-coordinate test for ++++ = -1/4096
+Split example: all 34 blocks PSD. Upper estimate for the refined quadratic is -1/16
+Cube separation in units of 1/61: aggregated feasible D = 1/5 but conditioning on 0000 forces D >= 3/8
+All exact local separations verified.
+Running fresh/blocks/extras.py archive
+compact column count 1060 orbit sizes {1: 300, 2: 760} projection nonzeros {'4near': 5750, 'cnt': 1060, 'hist': 1721}
+position column count 4422 orbit sizes {1: 4, 2: 16, 4: 87, 8: 474, 16: 1382, 32: 2459} projection nonzeros {'4near': 25115, '4side': 56340, 'cnt': 4422, 'hist': 7201, 'wing': 4422}
+Validated 65,536 ordered matrix cells, including all 8,704 representative cells.
+Verified 91 compact and 344 positional primitive signed rows.
+Extra PSD pair rows 34 and split rows 144
+Archive J diagnostics with grid step 1/100. Aggregate p, S, O: 0.3354094099928081 0.08820089589593745 0.026580495936802947
+D lower tests evaluated at the old point: common weight 0.05127300952550016 separate weights 0.0519477250233906
+Conditional minus common (exact) 342753673075683103542731683131625387729187/507997332427270325795663996145869918627520600
+Ordered J groups violating the required 2 by 2 binary minor: 212
+These diagnostics do not establish a new optimum.
+U adapter: 120 distinct rows from 288 ordered cells. Nonuniform product and corruption checks passed.
+PASS for the selected arithmetic checks. Analytical arguments are reviewed separately.

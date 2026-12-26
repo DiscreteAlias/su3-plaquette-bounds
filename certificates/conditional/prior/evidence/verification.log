@@ -1,0 +1,78 @@
+Checked hashes build 207
+Checked hashes archive 120
+Checked hashes adjacent 84
+Checked hashes next 19
+Running fresh/geometry/cube_certificate.py
+Lower enclosures for t, delta, delta_higher: 0.42253173964998 0.15355173892809 0.29845358389722
+Coefficient of c+2e+g: 0.000000004054975
+Other residuals (r x z c b d g h j) rounded down:
+0.000000001020014 0.000000006083730 0.000000003041229 0.000000008351693 0.000000012163188 0.000000003040000 0.000000008105989 0.000000006079471 0.000000001013000
+q > 0.20454518 and u_L(6) > 0.453940007728
+PASS
+Running fresh/conditional/independent.py
+degrees 1 9 minimum at (0, 1) 1.643557463758907 threshold 1.6434372013686107
+degrees 2 11 minimum at (0, 2) 2.020975844118449 threshold 2.02
+All concrete split bounds and coarse bins verified
+Checked 4176 indexed events, packed rows before deduplication Counter({'J': 3617, 'seven': 1328})
+Running calc/verifynew.py
+Directed minimum through degree 9 1.643557463758907 threshold 1.6434372013686107
+Audited expanded baseline y, u 0.3155165605170374 0.4709798561779874
+System 44356 12445 45203 blocks 34
+Exact primal y 0.34000000000000014 positive pivots 544 after shift 1e-07
+Six binary blocks, full R family, all real trial scales PASS
+Minimum binary determinant > 0.00000012398705
+p, S, O, D, f_coh, qF, G 0.34715485333718 0.07339520504540 0.02962124156758 0.03948000000000 0.03856072326254 0.29577428431353 0.01081822984416
+Exact dual raw,loss 0.3170420689036056 8.006692272553261e-06 floor y 0.317034062211333 u 0.4712128712019728 share 0.7737798257809346
+Dual support 16600 Counter({'JFilter': 930, 'JAxial': 820, 'JPair': 386, 'fourGram': 326, 'Walsh': 315, 'arm': 271, 'sevenPair': 258, 'cubeGram': 257, 'sevenAxial': 253, 'RAxial': 243, 'JLoop': 206, 'JLegPair': 198, 'JSeam': 166, 'legPSD': 144, 'histSplit': 126, 'JHigher': 118, 'sevenLegPair': 104, 'JRotate': 103, 'RPair': 97, 'sevenSeam': 96, 'XAxial': 88, 'wingLoop': 86, 'halfStar': 81, 'wingFilter': 73, 'ULeg': 68, 'RSeam': 63, 'jointSplit': 62, 'USeam': 62, 'planeGram': 52, 'retain': 48, 'legSplit': 47, 'UPair': 44, 'XLeg': 40, 'RLegPair': 40, 'siteGram': 33, 'sharedGram': 33, 'nearChannel': 30, 'signedGram': 29, 'RFilter': 25, 'singleGram': 22, 'across': 21, 'RHigher': 21, 'RLoop': 20, 'wingVacant': 17, 'siteVertex': 15, 'UAxial': 14, 'fifth': 13, 'parallelFilter': 12, 'tagVac': 11, 'bridgeChannel': 11, 'UHigher': 11, 'XHigher': 10, 'RRotate': 10, 'XSeam': 10, 'loop': 8, 'seamGram': 8, 'pairSplit': 8, 'wingOccupied': 7, 'XLoop': 7, 'XPair': 7, 'cube': 7, 'conditionalFilter': 6, 'nearRotate': 6, 'ULegPair': 6, 'parallelYoung': 5, 'bridgeGram': 5, 'ULoop': 5, 'directed': 4, 'starMetric': 3, 'UFilter': 3, 'sec': 2, 'colourHist': 2, 'squareYoung': 2, 'USplit': 2, 'direct': 2, 'pathmargin': 1, 'occupied': 1, 'rotate': 1, 'projection': 1, 'old.filter': 1, 'old.rot': 1, 'circulation': 1, 'tag': 1, 'nearSplit': 1, 'turn': 1, 'XRotate': 1})
+Counts 44356 12445 45584 exact floors y, u and target share 0.31703406221133 0.47121287120197 0.77377982578093
+Original arm directions 320 upper y exactly 32640000000000006144/95999999999999980373
+Three corruption controls failed as required.
+New rows by kind Counter({'slice': 1160, 'gainJ': 1080, 'gainseven': 384, 'arm': 310, 'caps': 126, 'retain': 48, 'capGain': 43, 'fifth': 13, 'fixedJ': 6})
+Signed tensor replayed from 4096 words. Checked 34 slices, 35 projections and 43 cap gains.
+Exact dual raw,loss 0.31963707127384267 2.942538682164916e-13 floor y 0.3196370712735484 u 0.4716125677699216 share 0.7801329472235277
+Dual support 20488 Counter({'gainJ': 1080, 'JFilter': 982, 'JAxial': 969, 'slice': 754, 'fourGram': 501, 'JPair': 442, 'gainseven': 384, 'RAxial': 383, 'Walsh': 344, 'cubeGram': 304, 'arm': 301, 'sevenAxial': 282, 'sevenPair': 275, 'JLegPair': 217, 'JSeam': 215, 'JLoop': 206, 'legPSD': 199, 'histSplit': 146, 'XAxial': 134, 'caps': 126, 'JHigher': 118, 'sevenSeam': 116, 'RPair': 113, 'sevenLegPair': 112, 'JRotate': 103, 'ULeg': 98, 'RSeam': 98, 'singleGram': 96, 'jointSplit': 96, 'halfStar': 84, 'wingLoop': 83, 'wingFilter': 81, 'legSplit': 66, 'XLeg': 66, 'USeam': 65, 'planeGram': 62, 'UPair': 56, 'sharedGram': 54, 'signedGram': 50, 'retain': 48, 'RLegPair': 45, 'capGain': 43, 'nearChannel': 38, 'siteGram': 35, 'bridgeGram': 31, 'RFilter': 29, 'across': 24, 'product': 21, 'parallelFilter': 21, 'RHigher': 21, 'RLoop': 20, 'UAxial': 20, 'UHigher': 19, 'XSeam': 19, 'wingVacant': 17, 'occupied': 15, 'siteVertex': 15, 'seamGram': 13, 'fifth': 13, 'tagVac': 11, 'oppositeSplit': 11, 'bridgeChannel': 11, 'parallelYoung': 11, 'XHigher': 10, 'conditionalFilter': 9, 'ULoop': 9, 'RRotate': 9, 'loop': 8, 'pairSplit': 8, 'wingOccupied': 7, 'XLoop': 7, 'XPair': 7, 'ULegPair': 7, 'cube': 7, 'legGram': 6, 'nearRotate': 6, 'fixedJ': 6, 'squareYoung': 5, 'directed': 4, 'UFilter': 4, 'colourHist': 3, 'USplit': 3, 'sec': 2, 'starMetric': 2, 'tag': 2, 'direct': 2, 'rotate': 1, 'projection': 1, 'old.filter': 1, 'old.rate': 1, 'old.rot': 1, 'circulation': 1, 'priorPSD': 1, 'nearSplit': 1, 'turn': 1, 'XRotate': 1})
+Counts 44482 12480 48373 exact floors y, u and target share 0.31963707127354 0.47161256776992 0.78013294722352
+Earlier arm point fails directed rows 276 out of 1464
+Exact primal y 0.3349999999999999 positive pivots 544 after shift 1e-08
+Extended model feasible y exactly 2680000000000000000/8000000000000002507
+Additional 4 by 4 cube blocks pass after shift 1e-8. Pivots 136
+Unimposed choices J 356 negative. Worst scaled slack -1.8595589566311824e-05 event index 1157 choices [602, 4273, 1091]
+Unimposed choices seven 127 negative. Worst scaled slack -1.2978942034130334e-05 event index 112 choices [551, 2555, 730, 730, 1570]
+Unimposed binary conditional minors 68
+Worst determinant -1.1397967808754406e-07 g,h (1, 0, 2, 0) (3, 0, 0, 0) p,S,O 7.679535881752998e-05 0.0003477393447023639 9.040876783950298e-05
+Additional U projection. Raw cells 288 nonzero 256
+Largest discrepancy on per-wing scale 0.0003605781784428591 ((0, 1, 0, 6), (0, 1, 0), 0) difference 8653876282628621/24000000000000007521
+Exact dual raw,loss 0.31994564378301293 3.719162989543675e-06 floor y 0.3199419246200234 u 0.4716593785313909 share 0.780876997776578
+Dual support 19280 Counter({'gainJ': 1101, 'JFilter': 943, 'JAxial': 877, 'fourGram': 502, 'slice': 486, 'RAxial': 325, 'Walsh': 319, 'JPair': 318, 'cubeGram': 311, 'gainseven': 306, 'arm': 268, 'sevenAxial': 218, 'legPSD': 198, 'JLoop': 194, 'JLegPair': 194, 'JSeam': 185, 'sevenPair': 180, 'caps': 126, 'JHigher': 118, 'sevenSeam': 103, 'JRotate': 102, 'wingFilter': 92, 'histSplit': 92, 'XAxial': 89, 'RSeam': 89, 'halfStar': 84, 'wingLoop': 83, 'RPair': 81, 'singleGram': 80, 'sevenLegPair': 79, 'XLeg': 67, 'ULeg': 63, 'fixedMinor': 62, 'planeGram': 61, 'USeam': 61, 'signedGram': 55, 'sharedGram': 53, 'jointSplit': 49, 'retain': 48, 'capGain': 43, 'UPair': 40, 'siteGram': 36, 'bridgeGram': 35, 'RLegPair': 32, 'RFilter': 31, 'across': 26, 'legSplit': 24, 'XSeam': 22, 'product': 21, 'nearChannel': 21, 'RHigher': 21, 'RLoop': 18, 'wingVacant': 17, 'parallelFilter': 16, 'seamGram': 16, 'occupied': 15, 'siteVertex': 15, 'UAxial': 13, 'fifth': 13, 'tagVac': 11, 'oppositeSplit': 10, 'bridgeChannel': 10, 'parallelYoung': 10, 'XHigher': 10, 'ULoop': 9, 'RRotate': 9, 'loop': 8, 'conditionalFilter': 8, 'UHigher': 8, 'wingOccupied': 7, 'cube': 7, 'directed': 6, 'legGram': 6, 'nearRotate': 6, 'XLoop': 6, 'fixedJ': 6, 'squareYoung': 5, 'colourHist': 4, 'ULegPair': 4, 'sec': 2, 'starMetric': 2, 'XPair': 2, 'pairSplit': 2, 'direct': 2, 'rotate': 1, 'projection': 1, 'old.filter': 1, 'old.rate': 1, 'old.rot': 1, 'circulation': 1, 'tag': 1, 'jointPSD': 1, 'priorPSD': 1, 'nearSplit': 1, 'USplit': 1, 'UFilter': 1, 'turn': 1, 'XRotate': 1})
+Counts 44482 12600 49211 exact floors y, u and target share 0.31994192462002 0.47165937853139 0.78087699777657
+Previous witness fails 96 new equations and 364 new inequalities
+Exact primal y 0.3350000000000004 positive pivots 544 after shift 1e-09
+Linked witness y exactly 8040000000000000000/23999999999999972599
+All 680 pivots positive after subtracting 1e-9 I.
+Linked point also passes continuous scalar tests.
+Unimposed choices J 307 negative. Worst scaled slack -8.48858320719398e-06 event index 1769 choices [760, 2871, 682, 400, 324]
+Unimposed choices seven 114 negative. Worst scaled slack -4.890310507157818e-06 event index 112 choices [539, 3344, 288, 288, 1685]
+Unimposed binary conditional minors 52
+Worst determinant -1.1329450284072935e-08 g,h (1, 0, 2, 0) (2, 0, 1, 0) p,S,O 0.0003755160624262324 0.00015471735245742118 3.357515198124904e-05
+Additional U projection. Raw cells 288 nonzero 0
+Largest discrepancy on per-wing scale 0.0 ((3, 1, 1, 5), (1, 1, 1), 1) difference 0
+Linked witness fails the next (1,-2) direction (1, 0, 2, 0) (2, 0, 1, 0) value -2617265747482944/23999999999999972599 decimal -0.00010905273947845613
+Additional rows by kind Counter({'gainJ': 384, 'JAxial': 340, 'RAxial': 167, 'fixedMinor': 157, 'gainseven': 155, 'JSeam': 129, 'sevenAxial': 108, 'USeam': 103, 'arm': 74, 'XAxial': 69, 'sevenSeam': 60, 'RSeam': 57, 'slice': 39, 'UAxial': 34, 'XSeam': 25, 'fixedJ': 1})
+Exact dual raw,loss 0.3203493840286095 1.3319371489904005e-06 floor y 0.32034805209146056 u 0.47172174011085655 share 0.7818682264221739
+Dual support 20866 Counter({'gainJ': 1454, 'JAxial': 1155, 'JFilter': 913, 'slice': 623, 'fourGram': 523, 'RAxial': 452, 'gainseven': 413, 'arm': 354, 'cubeGram': 313, 'Walsh': 310, 'JSeam': 302, 'sevenAxial': 292, 'JPair': 281, 'legPSD': 209, 'JLoop': 193, 'JLegPair': 191, 'USeam': 165, 'sevenSeam': 154, 'XAxial': 149, 'RSeam': 148, 'sevenPair': 140, 'caps': 126, 'JHigher': 118, 'JRotate': 103, 'fixedMinor': 102, 'histSplit': 99, 'wingFilter': 93, 'halfStar': 89, 'singleGram': 88, 'wingLoop': 86, 'RPair': 79, 'sevenLegPair': 67, 'planeGram': 62, 'XLeg': 61, 'jointSplit': 60, 'signedGram': 55, 'sharedGram': 53, 'ULeg': 53, 'retain': 48, 'XSeam': 45, 'capGain': 43, 'UAxial': 41, 'RLegPair': 38, 'bridgeGram': 37, 'UPair': 37, 'siteGram': 35, 'RFilter': 30, 'legSplit': 27, 'nearChannel': 24, 'across': 23, 'product': 22, 'RHigher': 21, 'occupied': 19, 'seamGram': 18, 'wingVacant': 17, 'parallelFilter': 16, 'RLoop': 16, 'siteVertex': 15, 'oppositeSplit': 13, 'fifth': 13, 'tagVac': 11, 'ULoop': 11, 'XHigher': 10, 'RRotate': 9, 'loop': 8, 'conditionalFilter': 8, 'UHigher': 8, 'legGram': 7, 'wingOccupied': 7, 'parallelYoung': 7, 'cube': 7, 'fixedJ': 7, 'directed': 6, 'nearRotate': 6, 'bridgeChannel': 6, 'squareYoung': 5, 'XLoop': 5, 'colourHist': 4, 'ULegPair': 4, 'pairSplit': 4, 'XPair': 3, 'sec': 2, 'starMetric': 2, 'UFilter': 2, 'USplit': 2, 'direct': 2, 'rotate': 1, 'projection': 1, 'old.filter': 1, 'old.rate': 1, 'old.rot': 1, 'circulation': 1, 'tag': 1, 'jointPSD': 1, 'priorPSD': 1, 'nearSplit': 1, 'turn': 1, 'XRotate': 1})
+Counts 44482 12600 51113 exact floors y, u and target share 0.32034805209146 0.47172174011085 0.78186822642217
+Linear rows rejecting the linked point among the 1902 additions 860 Counter({'JAxial': 216, 'gainJ': 165, 'RAxial': 89, 'JSeam': 67, 'gainseven': 65, 'sevenAxial': 54, 'fixedMinor': 53, 'USeam': 45, 'XAxial': 35, 'sevenSeam': 28, 'RSeam': 26, 'XSeam': 12, 'UAxial': 5})
+The final dual is independent of every weighted path row and all 84 path auxiliaries.
+Exact primal y 0.33499999999999996 positive pivots 544 after shift 1e-09
+Final witness y exactly 8040000000000000000/24000000000000000883
+All 680 leading pivots pass on the final system after shift 1e-9.
+Final point passes the continuous scalar tests.
+Unimposed choices J 294 negative. Worst scaled slack -9.515883398651466e-06 event index 1875 choices [842, 15728, 3574, 2897, 1241]
+Unimposed choices seven 128 negative. Worst scaled slack -2.9451910126658736e-06 event index 112 choices [525, 3178, 565, 565, 1519]
+Unimposed binary conditional minors 50
+Worst determinant -7.44354120650077e-09 g,h (0, 1, 2, 0) (3, 0, 0, 0) p,S,O 0.000131314697099413 0.000158310058131333 0.00013417030757575436
+Additional U projection. Raw cells 288 nonzero 0
+Largest discrepancy on per-wing scale 0.0 ((3, 1, 1, 5), (1, 1, 1), 1) difference 0
+Further point fails extra (1,-1) direction, exact slack -1227242678099967/24000000000000000883
+PASS integer verification of all stated certificates
+PASS for the selected arithmetic checks. Analytical arguments are reviewed separately.

@@ -1,0 +1,111 @@
+step 0 rows 30720
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+WARNING: LP matrix packed vector contains 1448 |values| in [2.5e-13, 1e-12] less than or equal to 1.001e-12: ignored
+Presolving model
+42037 rows, 43715 cols, 1418267 nonzeros  0s
+37039 rows, 42851 cols, 1238122 nonzeros  1s
+Presolve status: Reduced
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+Coefficient ranges:
+  Matrix [1e-12, 4e+00]
+  Cost   [0e+00, 0e+00]
+  Bound  [8e-08, 3e+02]
+  RHS    [3e-09, 3e+02]
+Solving LP without presolve, or with basis, or unconstrained
+IPX model has 37039 rows, 42851 columns and 1238122 nonzeros
+Input
+    Number of variables:                                42851
+    Number of free variables:                           0
+    Number of constraints:                              37039
+    Number of equality constraints:                     8538
+    Number of matrix entries:                           1238122
+    Matrix range:                                       [1e-12, 4e+00]
+    RHS range:                                          [3e-09, 3e+02]
+    Objective range:                                    [0e+00, 0e+00]
+    Bounds range:                                       [8e-08, 3e+02]
+Preprocessing
+    Dualized model:                                     no
+    Number of dense columns:                            0
+    Range of scaling factors:                           [1.00e+00, 6.55e+04]
+IPX version 1.0
+Interior point solve
+ Iter     P.res    D.res            P.obj           D.obj        mu     Time
+   0   8.97e+01 2.57e+02   0.00000000e+00 -8.86015651e+04  1.35e+02       0s
+ Constructing starting basis...
+   1   8.12e+01 2.27e+02   0.00000000e+00 -1.79949744e+06  1.34e+02      12s
+   2   7.38e+01 2.23e+02   0.00000000e+00 -2.36506983e+06  1.29e+02      18s
+   3   6.54e+01 1.47e+02   0.00000000e+00 -8.37801218e+06  1.55e+02      23s
+   4   5.67e+01 8.91e+01   0.00000000e+00 -1.73800017e+07  2.08e+02      28s
+   5   3.98e+01 4.51e+01   0.00000000e+00 -2.40755288e+07  2.88e+02      34s
+   6   2.01e+01 2.40e+01   0.00000000e+00 -1.78848533e+07  2.48e+02      39s
+   7   8.15e+00 6.75e+00   0.00000000e+00 -5.90435876e+06  9.85e+01      45s
+   8   6.20e+00 4.90e+00   0.00000000e+00 -4.33770155e+06  8.28e+01      50s
+   9   3.56e+00 3.71e+00   0.00000000e+00 -3.32012178e+06  6.39e+01      53s
+  10   2.42e+00 2.60e+00   0.00000000e+00 -2.35340737e+06  4.76e+01      57s
+  11   2.09e+00 2.30e+00   0.00000000e+00 -2.09375418e+06  4.39e+01      60s
+  12   1.17e+00 1.38e+00   0.00000000e+00 -1.28551368e+06  2.86e+01      64s
+  13   8.68e-01 1.08e+00   0.00000000e+00 -1.02620334e+06  2.42e+01      67s
+  14   4.86e-01 7.68e-01   0.00000000e+00 -7.45307161e+05  1.68e+01      69s
+  15   3.17e-01 2.94e-01   0.00000000e+00 -3.22834678e+05  1.08e+01      72s
+  16   2.11e-01 2.16e-01   0.00000000e+00 -2.52277558e+05  8.55e+00      76s
+  17   1.69e-01 1.62e-01   0.00000000e+00 -2.00587959e+05  7.39e+00      79s
+  18   8.72e-02 1.22e-01   0.00000000e+00 -1.58480200e+05  4.77e+00      82s
+  19   5.64e-02 7.46e-02   0.00000000e+00 -1.08181825e+05  3.45e+00      84s
+  20   3.58e-02 5.41e-02   0.00000000e+00 -8.53701455e+04  2.59e+00      88s
+  21   2.71e-02 4.12e-02   0.00000000e+00 -6.90942350e+04  2.11e+00      92s
+  22   1.87e-02 3.42e-02   0.00000000e+00 -6.10994323e+04  1.74e+00      97s
+  23   1.42e-02 2.79e-02   0.00000000e+00 -5.21057578e+04  1.47e+00     101s
+  24   9.89e-03 1.96e-02   0.00000000e+00 -4.05037581e+04  1.18e+00     104s
+  25   9.49e-03 1.94e-02   0.00000000e+00 -4.05497119e+04  1.16e+00     109s
+  26   7.89e-03 1.17e-02   0.00000000e+00 -2.89643259e+04  9.86e-01     112s
+  27   6.89e-03 9.22e-03   0.00000000e+00 -2.60839380e+04  9.35e-01     115s
+  28   4.29e-03 5.52e-03   0.00000000e+00 -1.85123454e+04  6.32e-01     118s
+  29   2.94e-03 2.80e-03   0.00000000e+00 -1.41349430e+04  5.08e-01     122s
+  30   1.71e-03 1.55e-03   0.00000000e+00 -1.10433745e+04  3.59e-01     125s
+  31   8.89e-04 7.50e-04   0.00000000e+00 -8.62846660e+03  2.46e-01     128s
+  32   5.65e-04 5.82e-04   0.00000000e+00 -7.58900889e+03  1.89e-01     132s
+  33   3.03e-04 3.62e-04   0.00000000e+00 -6.39490296e+03  1.39e-01     135s
+  34   2.23e-04 2.04e-04   0.00000000e+00 -4.48753713e+03  9.94e-02     139s
+  35   1.33e-04 1.56e-04   0.00000000e+00 -3.83131853e+03  7.53e-02     142s
+  36   6.82e-05 7.31e-05   0.00000000e+00 -3.08917634e+03  5.61e-02     145s
+  37   2.86e-05 4.50e-05   0.00000000e+00 -2.44206588e+03  3.95e-02     151s
+  38   1.20e-05 3.07e-05   0.00000000e+00 -1.94577063e+03  2.93e-02     155s
+  39   4.89e-06 1.85e-05   0.00000000e+00 -1.47046602e+03  2.14e-02     160s
+  40   5.00e-12 9.89e-06   0.00000000e+00 -1.02546846e+03  1.44e-02     164s
+  41   3.93e-13 1.63e-06   0.00000000e+00 -1.71907521e+02  2.41e-03     168s
+  42   3.77e-13 2.72e-07   0.00000000e+00 -3.19527548e+01  4.48e-04     171s
+  43   4.12e-13 3.24e-08   0.00000000e+00 -4.71265238e+00  6.60e-05     173s
+  44   4.47e-13 9.51e-09   0.00000000e+00 -1.42828803e+00  2.00e-05     176s
+  45   3.53e-13 1.18e-09   0.00000000e+00 -2.17517856e-01  3.05e-06     178s
+  46   5.05e-13 1.35e-10   0.00000000e+00 -3.78984887e-02  5.31e-07     182s
+  47   3.81e-13 3.72e-11   0.00000000e+00 -1.05793203e-02  1.48e-07     184s
+  48   2.69e-13 8.86e-12   0.00000000e+00 -2.72179073e-03  3.81e-08     185s
+  49   4.92e-13 5.23e-12   0.00000000e+00 -1.74172653e-03  2.44e-08     187s
+  50   6.93e-13 9.50e-13   0.00000000e+00 -3.69089895e-04  5.17e-09     189s
+  51   3.41e-13 1.17e-13   0.00000000e+00 -8.50377704e-05  1.19e-09     192s
+  52   3.78e-13 3.65e-14   0.00000000e+00 -2.76192485e-05  3.87e-10     194s
+  53   5.24e-13 7.45e-15   0.00000000e+00 -6.74637391e-06  9.46e-11     196s
+  54   3.97e-13 1.13e-15   0.00000000e+00 -1.56613152e-06  2.20e-11     198s
+  55*  7.28e-13 3.18e-16   0.00000000e+00 -4.57836821e-07  6.49e-12     203s
+Summary
+    Runtime:                                            203.01s
+    Status interior point solve:                        optimal
+    Status crossover:                                   not run
+    objective value:                                    0.00000000e+00
+    interior solution primal residual (abs/rel):        6.96e-13 / 2.07e-15
+    interior solution dual residual (abs/rel):          5.65e-10 / 5.65e-10
+    interior solution objective gap (abs/rel):          4.63e-07 / 4.63e-07
+Ipx: IPM       optimal
+WARNING: LP solver residuals: primal = 2.5721e-06; dual = 4.46518e-05 yield num/max/sum primal (69/2.5721e-06/0.000103168) and dual (13143/4.46518e-05/0.00404902) corrections
+WARNING: Unwelcome IPX status of Unknown: basis is not valid; solution is valid; run_crossover is "off"
+Model status        : Unknown
+IPM       iterations: 55
+Objective value     :  0.0000000000e+00
+Relative P-D gap    :  1.7709565970e-05
+HiGHS run time      :        203.14
+Pure postsolve yields primal and dual solution, but no basis: model status is Unknown
+sub IPM status HighsModelStatus.kUnknown HighsStatus.kWarning
+Solved HighsModelStatus.kUnknown y 0.335 min 8.000000000000001e-11
+Unmet ordered rows 6 min -8.74101521846084e-07 Counter({'legPSD': 4, 'JSeam': 2})
+Arms 34 violated 0 directions 0 worst 4.435535409991688e-08
+Slice directions 11 worst -6.100945275359443e-05

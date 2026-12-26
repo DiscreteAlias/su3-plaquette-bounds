@@ -1,0 +1,114 @@
+\pg{audit}{Which reflections exclude the old point?}
+Three separate reviews examined the operator argument, the lower certificate and the feasible point. The arithmetic checks started with the archived rows and multipliers. The point check independently expanded 9,604 square events, 104,976 positional words and 4,096 signed cube assignments. It recovered all 288 ordered projection cells.
+\[
+ y_0=\frac{8040000000000000000}{24000000000000000883}<0.335.
+\]
+All 12,600 equations and 51,113 inequalities pass. The 34 four-wing matrices of order 16 and the 34 signed cube slices of order four remain positive definite after subtracting $10^{-9}I$. Lowering just the objective until the first linear row becomes tight gives $y=0.334999785119\ldots$.
+
+\sect{The 400 new tests on that same point}
+Fix both parallel faces vacant. A histogram counts the three exterior faces in order $0,+,-,H$. For example, 0120 means one fundamental and two duals. Rows index the first histogram and columns the second. The dividing lines separate the possible vacancy counts.
+
+\begin{center}
+\begin{minipage}[c]{.663\linewidth}
+\input{grid.tex}
+\end{minipage}\hfill
+\begin{minipage}[c]{.308\linewidth}
+\small\sffamily\raggedright
+{\color{orange}\rule{10pt}{10pt}}\hspace{5pt}\textbf{50 fail both}\\[2pt]
+Even the vacancy and activity determinant is negative.\\[13pt]
+{\color{teal}\rule{10pt}{10pt}}\hspace{5pt}\textbf{228 fail signed only}\\[2pt]
+Merging the three active classes hides the failure.\\[13pt]
+{\color{pale}\rule{10pt}{10pt}}\hspace{5pt}\textbf{122 pass both}\\[2pt]
+All principal minors are nonnegative.\\[13pt]
+\color{cool}The 278 failures involve 81 symmetry classes. For 35 ordered pairs the first negative principal minor has order three.
+\end{minipage}
+\end{center}
+\sect{A direct separating vector}
+At $g=0120,\ h=3000$ the test on vacancy minus activity equals
+\[
+ p-2S+O=\frac{-1227242678099967}{24000000000000000883}<0.
+\]
+That particular vector catches only 32 ordered failures. Here $S$ refers to one specified leg. Using the mass of either single leg in its place would double the cross term.
+\pg{ref}{What survives conditioning}
+\sect{A common choice of signs}
+Take $x$ along the mark, $\tau$ along transfer and $r$ along the remaining cube axis. Orient the six faces by the outward boundary convention. The two $x\tau$ faces and their six parallel exterior neighbors occupy the same $x$ and $\tau$ intervals. Prescribe their character classes. In the normalized gauge integral replace a projected face weight by its entire indicated character sum. A vacancy replaces it by $1$. Write $*$ for an intact weight.
+
+Use bond reflections normal to $x$ and $\tau$ separately. Condition on the links through both separating planes and gauge each such link to identity at one end. The endpoints are disjoint even at $L=4$. Haar invariance leaves the other links free. A crossing representation has the positive kernel
+\[
+ \chi_R(uv^{-1})=\sum_{i,j}R_{ij}(u)\overline{R_{ij}(v)} .
+\]
+Its dual does too. Products and nonnegative sums preserve positivity. For interior faces, the reflection reverses outward orientation and the complex conjugation in the reflection form restores the same signed class. Each use of this argument starts with the original integral.
+
+Interchanging $x$ and $\tau$ reverses \emph{all} the prescribed exterior signs. Simultaneous charge conjugation restores them. The same compensation applies to the two opposite-face exchanges. This permits exchanging the remaining two face pairs at fixed exterior assignments. Summing to histograms preserves each conclusion. The argument gives no permission to fix extra transverse leg data.
+
+\sect{A matrix for each ordered histogram pair}
+Let $T(ab,cd)$ denote the conditional integral with leg labels $a,b$ and cap labels $c,d$, still divided by the intact partition function. Labels lie in $\{0,+,-,H\}$ with $H$ denoting Dynkin degree at least two. The fixed parallel faces are suppressed. Holding one pair fixed makes the other pair a positive semidefinite matrix. Entries with one equal pair are nonnegative. Two unequal pairs can give a signed entry.
+
+For vacant marks and each ordered pair $g,h$ of the 20 histograms,
+\[
+ M_{gh}=[T(ab,**)]_{a,b}\succeq0,\quad
+ p=M_{00},\qquad S=\sum_{a\ne0}M_{0a},\qquad O=\sum_{a,b\ne0}M_{ab}.
+\]
+Thus $pO\ge S^2$. The full condition retains each of the three active classes separately. The two matrices related by simultaneous conjugation agree after a permutation of their indices.
+
+\sect{Two cap masses, counted once}
+Put $F=\{+,-\}$ and $D_i=T(00,i*)$ for $i=F,H$. Then $D_F,D_H\ge0$ and $D_F+D_H\le p$. Exchanging the marks and simultaneous conjugation give 119 orbits. We add 238 variables. Two equations equate their sums over \emph{all ordered} $g,h$ to the corresponding entries of the existing signed cube with two vacant pairs. Grouping by exterior vacancy counts gives the same masses in the seven-label description. For example, if $C$ is the unconditioned signed six-face table with the three opposite pairs shown in order, the higher projection reads
+\[
+ \sum_{g,h} D_H(g,h)=\sum_{b\in\{0,+,-,H\}} C(00,00,Hb).
+\]
+The two descriptions count the same mass. Adding them would count it twice.
+\pg{gain}{A gain for each representation class}
+\sect{Keep mixed cap pairs}
+Write $A$ for the union of nonvacant labels. In an integral this means the replacement $v-1$. Fix the parallel faces and the exterior data as on the previous page. Partition $A$ into classes $i$, here $F$ and $H$. For one specified leg set
+\[
+\begin{aligned}
+ S_i&=T(0i,**), &x_i&=T(0i,00), &b_i&=T(0i,AA),\\
+ D_i&=T(00,i*), &z_i&=T(00,iA), &c_i&=T(0i,0A).
+\end{aligned}
+\]
+The two possible positions of a single active cap have the same mass. Hence $S_i=x_i+2c_i+b_i$. Also $D_i=x_i+z_i$ by exchanging the two pairs. All these entries except possibly $c_i$ are nonnegative. The first positive form gives $c_i^2\le x_i b_i$. Write $b=\sum_i b_i$, $z=\sum_i z_i$. Then
+\[
+ S_i\le(\sqrt{x_i}+\sqrt{b_i})^2,\qquad b+z\le\sqrt{zO}.
+\]
+For the second inequality the $AA$ slice has upper triangle $(z,b,O-z-2b)$. These identities count both single-face positions without multiplying $D_i$ by two.
+
+\callout{\lead{Split cap inequality.} Take any nonnegative gains $a_i$, put $a=\min_i a_i$ and let $R>0$. Then
+\[
+ \boxed{\displaystyle \sum_i a_iD_i\ \ge\
+ \sum_i\frac{a_i R}{a_i+R}\,S_i-\frac{R^2}{4(a+R)}\,O.}
+\]}
+By Cauchy--Schwarz, $(a_i+R)(a_i x_i+R b_i)\ge a_i R S_i$. Sum over $i$, use $\sum a_i z_i\ge az$ and complete the square in $\sqrt z$,
+\[
+ Rb-az\le R\sqrt{zO}-(a+R)z\le\frac{R^2O}{4(a+R)}.
+\]
+For equal gains and $R=ak/(1-k)$ this recovers the original inequality at $0<k<1$. For the higher mass alone take $(a_F,a_H)=(0,1)$ and $R=k/(1-k)$. This gives $D_H\ge kS_H-kO/[4(1-k)]$.
+
+\sect{Why the obvious stronger formula fails}
+In a symmetric two-pair table set $T(00,00)=T(00,FF)=T(FF,0H)=T(FF,HH)=1$, include all pair and within-pair exchanges, and set every other entry to zero. Every slice is positive semidefinite. The $FF$ slice has a block of ones on $0,H$. Yet $D_H=0$ and $S_H=O_{HH}=1$. Replacing activity by $H$ everywhere in the original formula would give a positive lower bound at $k=1/2$. A fundamental on the opposite cap explains the failure. This example concerns the slice conditions alone.
+
+\pg{trials}{From a cap gain to a plaquette bound}
+\sect{Which coefficients are certified}
+Write $v=\sum_R d_R\lambda_R\chi_R$ and $A_R=[\chi_R]\exp(\chi_3+\chi_{\bar3})$ at six. Insert one directed fundamental on an intact cap. Its vacuum ratio is $3t$. On class $i$ a coefficient ratio at least $3t(1+a_i)$ gives a lower bound $3t(p+G)$, where $G=a_FD_F+a_HD_H$. The leftover crossing kernel is positive and the two legs are vacant. The same argument works on the mean of the two signs.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+Choice & $a_F$ & $a_H$ & Equivalent gain with $D=D_F+D_H$ \\\midrule
+One direction & .2965 & .5935 & $.2965D+.2970D_H$\\
+Mean of signs & .3634 & .7063 & $.3634D+.3429D_H$\\\bottomrule
+\end{tabular*}
+\end{center}
+For the directed ratio the mixed tensor multiplicity $m_R(k,l)$ carries weight $1/(k!\,l!)$. Multiplication by the character inserts $k$ or $l$ into that sum. Through degree 11, direct integer tensor counts with a Taylor tail give ratios above $1.64355746$ on nontrivial labels and $2.02097584$ on higher labels. For degrees 12 and higher pair each deficit $k=0,1,2$ with $(k+4,l-2)$ using $\bar3\subset3\otimes3$ twice. The image classes are disjoint. With $C=3t(1+.5935)$,
+\[
+ \frac{(12-k)(11-k)}{(k+1)(k+2)(k+3)(k+4)}(k+4-C)>C-k .
+\]
+The reverse direction follows by exchange. For the mean use $(k+l)/2$ and $k+l\ge\deg R$, calculating the low degrees directly. An independent check uses hook multiplicities and character polynomials through degree 21.
+
+\sect{Keep the outputs separate}
+On parallel inputs $i,j$ fix the same exterior labels as before. For $I\subset3\otimes i$ put $w_{iI}=d_I\lambda_i/(3d_i\lambda_I)$. The partial color trace gives $d_I/d_i$ and each vacant leg contributes $1/3$. Projecting each output separately in the transfer pairing gives
+\[
+ 3t^2(p+G)\le\sum_{I,J}\sqrt{p\,w_{iI}w_{jJ}\,P_{IJ}} .
+\]
+Here $P_{IJ}$ requires the two output legs to be positive fundamental. For the mean, average two sums, conjugating \emph{both} inputs and the exterior histograms for the second. The independent review gives the operator calculation in detail. The color normalization also survives a separate check of the four-square trial. The nine matrix entries for each of two orientations give 18 equal squared Schmidt coefficients $1/18$. The four different trials have twelve ordered cross terms, so their total overlap costs at most $12/18$ times the common support bound.
+
+For vacant inputs one sign gives $P_{11}\ge9t^6[(2\ell-\ell^2)p+2\ell G]$ for $0\le\ell\le2$. The mean gives the same bound on the average target with the paired coefficients. Otherwise apply $2\sqrt{p wP}\le vp+wP/v$ separately with $v>0$. Round the prefactor down before substituting a possibly negative estimate for $G$. Round final coefficients up on nonnegative columns.
+

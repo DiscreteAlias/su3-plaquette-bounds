@@ -1,0 +1,241 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.83in,bottom=0.88in,left=0.87in,right=0.87in,headheight=15pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,booktabs,xcolor,fontspec,unicode-math,fancyhdr,graphicx}
+\setmainfont{Liberation Serif}
+\setsansfont{IBM Plex Sans}
+\setmonofont{DM Mono}
+\setmathfont{latinmodern-math.otf}
+\definecolor{ink}{HTML}{122B3D}
+\definecolor{teal}{HTML}{006C67}
+\definecolor{cool}{HTML}{4F6475}
+\definecolor{paper}{HTML}{E9F5F1}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}LUNARS \enspace / \enspace MATHEMATICAL PHYSICS}
+\fancyhead[R]{\small\sffamily\color{cool}Wilson SU(3) \quad\textbar\quad 24 December 2026}
+\fancyfoot[L]{\small\sffamily\color{cool}Internal research note \enspace / \enspace Adjacent marks and reflection tests}
+\fancyfoot[R]{\small\sffamily\color{teal}\bfseries\thepage\enspace/\enspace 7}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\noindent\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\fontsize{13}{15}\selectfont\color{teal}#1\par}\vspace{-2pt}}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\vac}{\mathbf 1}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\su}{\mathrm{SU}(3)}
+\newcommand{\be}{\beta}
+\newcommand{\rel}{\mathcal R}
+\newcommand{\sgnplus}[1]{\left[#1\right]_+}
+\newcommand{\mk}{\mathcal B}
+\newcommand{\vt}{\vartheta}
+\raggedbottom
+\begin{document}
+\heading{What adjacent marks rule out}
+\lead{Wilson SU(3) at $\beta=6$.} Three fresh reviewers tested the four-wing argument and its obstruction. The inequality survived. The old point near $y=0.314$ passes the stated finite tests, including both complete matrix checks. It cannot describe one consistent neighborhood of adjacent marked links. Five necessary inequalities exclude it. The reflection across the two legs uses only the original square probabilities.
+
+\callout{\lead{New result.} With all marginals free the enlarged linear program has minimum
+\[
+ \mathbf{0.31442634<y_{\rm LP}<0.31443952}.
+\]
+The dual gives $\mathbf{u_L(6)>0.47081245}$ under the analytic transfer and reflection arguments. It certifies over $76.74\%$ of the desired correction to the one-plaquette value. The full inequality remains open.}
+
+\sect{The target and the gap}
+Work on the four-dimensional periodic hypercubic lattice of even side $L\ge4$. With normalized Haar measure set $h=\Re\tr(g)/3$, $v=e^{\beta h}/\int e^{\beta h}$, $t=\int hv$, $\delta=t'/t$ and $y=(u_L-t)/\delta$. Here $u_L$ is the mean plaquette and the derivative is in $\beta$. At six, $t=0.4225317396\ldots$ and $\delta=0.1535517389\ldots$. We seek
+\[
+ u_L>t+72t^5t'=0.485445154978\ldots
+ \qquad\Longleftrightarrow\qquad y>72t^6=0.409721282008\ldots .
+\]
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Calculation & Scope & $y$\\\midrule
+Previous dual & Joint note, finite model & $>0.30821998$\\
+Old obstruction & Original rows and matrix tests & $0.31400000\ldots$\\
+Adjacent dual & Corrected consistency equations & $>0.31442634$\\
+Adjacent witness & All rows in this finite model & $<0.31443952$\\
+Stronger witness & All listed matrices and root tests & $0.40198289\ldots$\\
+\bottomrule
+\end{tabular*}\end{center}
+\sect{What changed in the audit}
+Three fresh investigators worked separately on the axial reflection, the original arithmetic and the adjacent-edge tests. A separate periodic-lattice check then caught an endpoint swap in my first implementation of perpendicular marks. I discarded the corresponding bounds, including $0.33354477$, corrected the incidence map and reran the optimization. Page 4 gives the map. All 1,685 new equalities pass both periodic examples.
+
+\sect{What a certificate means here}
+A finite feasible point bounds how strong that set of tests can be. It supplies no upper bound on the Wilson mean. The stronger point establishes a ceiling for this approach. Even adding all 305 listed matrix tests and the 422 square-root comparisons leaves a feasible point more than $0.00773$ below the target in $y$. The accompanying archive includes the previous Joint note, its source chain, the fresh audits and the corrected certificate. No claim of priority or formal verification is made.
+\newpage
+\heading{Reconstructing the four-wing reflection}
+\sect{The cut law}
+In the temporal transfer representation let $K$ be product convolution by $v$, $P$ gauge averaging and $M$ the positive spatial weight. Set
+\[
+ H=M^{1/2}(M^{1/2}KPM^{1/2})^{L-1}M^{1/2},\qquad
+ \E D=\frac{\tr(HKD)}{\tr(HK)} .
+\]
+With $v=\sum_R d_R\lambda_R\chi_R$, each link convolution acts on label $R$ by $\lambda_R\ge0$. Differentiating the normalized temporal face gives $y=\E[\lambda_R^\prime/(\delta\lambda_R)]$ for a single link. The inherited energy rows bound these charges from below by label, including a separate tail estimate. See Joint pages 2 and 7 for the normalization and convergence bounds.\par The projections onto link representations commute with each other and with $P,K$. The trace defines a probability law on all those labels. Since $PH=H$, nonzero masses require a singlet at every vertex. A link with Dynkin label $(p,q)$ has degree $p+q$. The vacant label is $0$. Write $+=3$, $-=\bar3$, $F=\{+,-\}$ and $H_2$ for degree at least two.
+
+Fix an $x$-link $e$ and write each square cyclically as $e,a_i,c_i,b_i$. The three links other than $e$ constitute a wing. Its opposite $c_i$ points backward along $x$. We use the order $(e,c,a,b)$ in probabilities. The symbol $\mu(e,c,a,b;k)$ includes the number $k$ of vacant opposites on the three remaining wings.
+
+\sect{Why the sign is controlled}
+Restrict $e$ to be vacant and fix the vacancy pattern of all $c_i$. In the gauge integral a specified time-face label $R$ replaces its weight by $d_R\lambda_R\chi_R$. These are positive convolution kernels because their Fourier multipliers are nonnegative. The same holds for a sum over sectors. Their densities need not be nonnegative.
+
+Reflect across the two planes bisecting $x$-links. Gauge fixing the crossing links is legitimate for the gauge-invariant integral. Their endpoints are disjoint even at $L=4$. Crossing plaquettes pair the two halves by positive kernels. On the legs one may use a real function of the four labels on one side and its reflected conjugate on the other. Cyclic reversal cancels conjugation of the paired label. Expanding the resulting squared norm gives a nonnegative quadratic form at every fixed opposite pattern. The same proof works for a specified nonvacant mark.
+
+\sect{Recovering the previous polynomial}
+With $e=0$, let $g_1,\ldots,g_8$ count, in order, empty wings, sole fundamentals on a leg or opposite, two active links with the opposite or a leg vacant, three active links, and sole higher labels on a leg or opposite. Write $P_g$ for these masses including $e=0$. Put $n=g_1+g_2+g_4+g_7$. Give a vacant leg weight $s$ if $c_i$ is vacant, $r$ otherwise. Each occupied leg has weight one. Multiply over the four half-legs, reflect, and sum over opposite patterns with the same $n$. This gives
+\[
+ \boxed{\sum_{g:\,n(g)=n} P_g\,s^{2g_1+g_2+g_7}\,r^{2(g_3+g_8)+g_5}\ge0.}
+\]
+Both signs of each real parameter are allowed. Arbitrary weights on occupied legs in each group follow by homogeneity and continuity. Each exponent counts actual vacancies. No allocation of a lone active leg to a random side is needed in the proof.
+\newpage
+\heading{Why the old obstruction cannot extend}
+The independent reconstruction verifies the old 689 homogeneous equations, 14,080 inequalities and all 196 conditional $7\times7$ leg matrices. Its separate uniform assignment of binary leg positions passes five $16\times16$ positive-definiteness checks. For the earlier $0.311$ point the test at $n=3$, $s=-3/4$, $r=1$ gives $-0.01043095\ldots$. At $0.314$ the same test gives $+0.00988242\ldots$.
+
+\sect{A transverse site reflection}
+Let $N$ be an empty wing and $J$ a wing with a sole higher label on a leg. Write $A,B,C$ for the masses with four $N$, three $N$ and one $J$, or two of each, respectively, always with $e=0$. Reflect across the sites $y=0,L/2$. Require the mark and both $z$ wings on the plane to be vacant. Their projected temporal weights are exactly one. All other plane weights remain positive. The $N,J$ matrix on the two $y$ wings has diagonal entries $A,D$ and off-diagonal $B/4$ by transitivity. The two choices of the opposite $J$ pair are disjoint and equiprobable, so $D\le C/2$. Testing $J-\alpha N$ gives
+\[
+ 2\alpha^2 A-\alpha B+C\ge0,\qquad
+ 9A-24B+128C\ge0\quad(\alpha=3/16).
+\]
+The second expression is $-0.32562815\ldots$. In particular, the rejection is independent of the old choice of binary extension.
+
+\sect{The adjoining link at a vertex}
+On event $B$ the endpoint with the higher leg has four known vacant incident links. Gauge invariance forces the one remaining link to carry the dual of the higher leg when both point outward. In the square containing the two links their cyclic labels agree. The tail bin may be enlarged to any pair in that bin. Summing over two endpoints and four transverse directions yields
+\[
+ B\le8\sum_{h\in H_2,c,a,k}\mu(h,c,a,h;k).
+\]
+The right side is only $0.00613652\ldots$ against $B=0.02930178\ldots$.
+
+\sect{Five separate rejections of the same point}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Necessary test, written left $\le$ right & Left & Right\\\midrule
+Transverse reflection, $0\le 9A-24B+128C$ & 0 & $-0.32562815$\\
+Higher leg and adjoining link & 0.02930179 & 0.00613652\\
+Reflection across the two legs, page 5 & 0.14639783 & 0.04705794\\
+Four output channels, page 6 & 0.00176709 & 0.00165215\\
+Signed spectator count, page 6 & 0.01018686 & 0.00040432\\
+\bottomrule
+\end{tabular*}\end{center}
+The comparisons use exact rationals. The table rounds for display. These are failures of the particular assignment. The dual certificate excludes every other assignment at the same $y$.
+\newpage
+\heading{Matching overlapping neighborhoods}
+\sect{One marked link with four ordered wings}
+Keep a distribution $W$ on $e\in\{0,F,H_2\}$ and four ordered occupancy triples $(C_i,A_i,B_i)$ for $(c_i,a_i,b_i)$, indexed by $+y,+z,-y,-z$. Here one means occupied. Take orbits under the actual dihedral action and simultaneous interchange of all $A_i,B_i$. Each orbit variable stores total mass. A local event counts the fraction of the orbit realizing it. Couple the projection onto one wing and $k$ to $\mu$. With $e=0$, its histogram after merging the two sole-leg classes and the two sole-opposite classes must equal the corresponding projection of $P_g$.
+\sect{Perpendicular marks share six links}
+Let $m$ be the occupancy of $e$ and take $(C,A,B)$ for the $+y$ wing. Write $T=B_{+z}+B_{-z}$ at the starting vertex. The origin stays fixed under $x\leftrightarrow y$. The new mark is the old starting leg, the new opposite is the old far leg, and the new far leg is the old opposite. Thus the required identity of laws is
+\[
+ \boxed{(m,C,A,B,T)\ \overset{\rm law}{=}\ (B,A,C,m,T).}
+\]
+Swapping the last two square entries on the right would move the reference endpoint while leaving $T$ in place. That version failed 22 equations in the side-four check. The independent enumeration uses edge-disjoint oriented cycles and averages over origins, all 48 signed frames and global conjugation. It checks 6,144 and 20,736 samples at $L=4$ and 6.
+
+\sect{Vertices and elementary spatial cubes}
+The vertex law resolves six outward labels into three unordered axis pairs, modulo permutation and conjugation. Use $0,+,-,6,\bar6,8,\star$ with $\star$ all degrees at least three. For no tail, require the tensor product to contain the singlet. For one tail, the other five must fuse to a label of degree at least three. With two or more, keep all possibilities. Match the signed perpendicular pair $(e,\bar b)$ and the central class with its two transverse counts of occupied starting legs. This uses Gauss's law without selecting an intertwiner.
+
+For the cube, write $X(y,z)$, $Y(x,z)$ and $Z(x,y)$ for its twelve bits. At mark $X(0,0)$ take the two wings
+\[
+ (X(1,0),Y(1,0),Y(0,0)) \quad\text{and}\quad (X(0,1),Z(1,0),Z(0,0)).
+\]
+Keep all 12 edge bits modulo the 48 cube symmetries. Match two consecutive wings and their mark to the seven edges of the two incident cube faces. A second projection matches all four parallel edges and the number of active legs on the reference square.
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lr lr@{}}
+\toprule
+Coordinates & Count & Coordinates & Count\\\midrule
+Inherited Joint & 3,457 & Signed neighbor histogram with legs &664\\
+Four ordered wings & 1,134 & Paired parallel marks &400\\
+Vertex labels & 1,523 & Parallel marks with positions &264\\
+Cube occupancies &144 & \textbf{Total} &\textbf{7,586}\\
+\bottomrule
+\end{tabular*}\end{center}
+\newpage
+\heading{Reflection across adjacent marks}
+\sect{An exact rejection from one square}
+Take $e,c$ parallel at $y=0,1$. Let $K,K'$ count vacant parallel neighbors on their respective sides, excluding each other. Reflect by $y\mapsto1-y$. The other three positions on the first side are $(y,z)=(-1,0),(0,1),(0,-1)$. Their images $(2,0),(1,1),(1,-1)$ are distinct even at $L=4$. The two crossing legs can have any prescribed labels $a,b$. Their projected kernels are positive operators. The other labels on each side are implemented by the ratio of their projected face weights to the positive Wilson weights.
+
+Reflection preserves the $x$ direction. The cyclic orientation at $c$ reverses it, cancelling the conjugation of the reflected half. Thus for every real $f$,
+\[
+ \E[\ind_{a,b} f(e,K)f(c,K')]\ge0.
+\]
+Take $f(d,k)=\ind_{d=0}-12\ind_{d=+,k=2}$ and $(a,b)=(+,0)$. Bounding the two-sided event $K=K'=2$ by $K=2$ gives
+\[
+ 24\mu(+,0,+,0;2)\le\sum_k\mu(0,0,+,0;k)+144\mu(+,+,+,0;2).
+\]
+This fails at the old point by $0.09933988\ldots$. No choice of the other histograms can repair the given square masses.
+
+\sect{What is coupled simultaneously}
+Keep $\nu(e,c,t,k,l)$ with $e,c$ in $0,+,-,H_2$, $k=K,l=K'$ and leg class $t$ in $00,++ ,--$, exactly one occupied, or the remaining both occupied. Summing out $l$ recovers the corresponding $\mu$. Require symmetry under $(e,k)\leftrightarrow(c,l)$ and simultaneous conjugation. A binary version retains each triple of neighboring bits in the order bent, straight, bent on each side, plus the two central bits and the number of active legs. Match this to $W$, $\nu$ and the cube projection on page 4.
+
+For signed spectators let $g$ count the other three opposites in the four label classes. Let $N(e,c,t,g)$ keep $t=00,++ ,--$ or the remainder. Its projection onto $g_0=k$ agrees with $\mu$. The four-neighbor histogram $H_{e,h}$ obeys
+\[
+ 4\sum_t N(e,c,t,g)=(g_c+1)H_{e,g+\mathbf e_c}.
+\]
+This follows by distinguishing one of four positions. It requires no arbitrary permutation of the four directions.
+\sect{A test with incomplete information}
+Refine one mark label $i$ into states $u$ and leave every other label unresolved. When both sides have label $i$, replace $s_u s_v$ by $(s_u^2+s_v^2)/2$. This increases the quadratic form by nonnegative mass. Its new diagonal block is $\operatorname{diag}\Pr(i,i,u)$, and its cross entries are $\Pr(i,j,u)$. The resulting matrix is necessarily positive semidefinite. Use $u$ equal to a count, a signed histogram, or all nine remaining wing bits. The last choice gives an arrow-shaped matrix of size 513. More explicitly, let $d_u=\Pr(i,i,u)$, $r_u=\Pr(i,j,u)$ and $b=\Pr(j,j)$ for the two central bits $i\ne j$ and fixed legs. When all $d_u>0$ the test becomes $\sum_u r_u^2/d_u\le b$. The cross terms use the actual one-sided probabilities. Equality of the two unknown exterior states is never assumed.
+\newpage
+\heading{Inserting a character with spectators}
+\sect{Separate output channels}
+Let $\pi=3$, $v_{RJ}=d_J\lambda_R/(3d_R\lambda_J)$ for $J\subset\pi\otimes R$, with $d_R$ the dimension and $\lambda_R$ the normalized Wilson multiplier. Joint (3) follows by inserting $\chi_3$ and applying Cauchy--Schwarz separately on the projected outputs. Two vacant opposite links give independent color contractions. With any fixed event on the untouched parallel links, write $s=\mu(R,S,0,0)$, $p_{JK}=\mu(J,K,+,+)$ including that event. Then
+\[
+ 3t^2\sqrt{s}\le\sum_{J,K}\sqrt{v_{RJ}v_{SK}p_{JK}},
+ \qquad 9t^4s\le\sum_{J,K}\frac{v_{RJ}v_{SK}}{w_{JK}}p_{JK}
+ \quad (w_{JK}>0,\ \sum w_{JK}=1).
+\]
+The first estimate also applies to equal input legs $R,R$ with $e=c=0$, by the same contractions and matched leg conditioning. The appropriate output labels are now on the legs. Merging an output with a larger bin weakens the estimate.
+
+For $R=S=+$ and $k=0$, take the four weights $(1,1,1,2)/5$ in the order induced by $(-,6)$ on each axis. They reject the old point. The previous product weights missed it. The numerical search selects positive integer weights. The checker regenerates each bound by the tensor walk and rounds outward.
+
+\sect{A signed spectator count}
+For a distinguished $+$ opposite, require the other three opposites to be $0,0,-$. With $e=0$ and both legs vacant the insertion takes $+$ to $-$ or $6$. The two weights $1/3,2/3$ give $0.121s\le p_-+3.108p_6$. Sum over choices of the distinguished wing. Subtract unwanted input signs after dropping their leg conditions and enlarge the higher output. With histogram order $(0,+,-,H_2)$ this gives
+\[
+ \begin{aligned}
+ .121\left(4\mu(0,+,0,0;2)-2H_{0,(2,2,0,0)}-H_{0,(2,1,0,1)}\right)\\
+ \le 2H_{+,(2,0,2,0)}+3.108H_{+,(2,0,1,1)} .
+ \end{aligned}
+\]
+\sect{Conditioning the other three wings}
+Fix their three opposite bits and use the same indicator on both remaining leg patterns. Its product $B$ is a reflected square and a nonnegative spectator unchanged by insertion. For an empty source square the fundamental and higher all-active output bounds are $0.10243032$ and $0.00162280$ times its $B$-weighted mass. The second coefficient adds the two six-dimensional and the adjoint channels. For a sole fundamental on the mark with all other square links vacant, the same two weights as in the signed count give $0.121$ times the source mass at most the fundamental-mark all-active output plus $3.108$ times its higher-mark counterpart. With only $e=c=0$ fixed, the two fundamental signs give $0.0898$ times the source mass after subtracting the possible tail on either input leg, as in Joint page 8.
+
+The rotated bound $\Pr(+,+)\ge .0512\Pr(0,0)-10^{-9}$ is used only for parallel spectators, including $g$ or $(k,l)$. Specified leg events would obstruct that rotation. The additional channel filters and exact checks are described on page 7.
+\newpage
+\heading{What survives the stronger checks}
+\sect{The four-channel filter at a fixed input}
+Take a square with a single fundamental input of specified sign and three vacancies. Denote its mass by $S$. Let $T$ be the reversed fundamental output, $D$ the sum of the symmetric and adjoint outputs, and $Z$ the singlet output. The other three links carry the insertion sign. Star (4) and (5) imply
+\[
+ \begin{aligned}
+ T+kD+bZ&\ge(.0404+.0673k+.0318b) S,\
+ 5.9T+.59D&\ge .27 S
+ \end{aligned}
+ \quad(k\in\{1,3\},\ b\in\{0,3/2\}).
+\]
+The Fourier block comparison precedes summation over source signs and positions. For fixed exterior parallel sectors the remaining crossing kernels stay positive. For an exterior reflected indicator the same factor occurs in the input and output norms. This proves the conditional versions. Enlarging the symmetric and adjoint targets to $H_2$ is valid here because they have opposite insertion signs. For $W$, sum over source signs before merging. The six-dimensional outputs and their duals are disjoint from the adjoint, whose two signs are distinguished on the other links.
+
+\sect{Two different feasible points}
+The near-minimum point has $y\simeq0.31443951$, $q\simeq0.296342$ and $Q\simeq0.014506$, where $q$ counts nonvacancy and $Q$ degree at least two. It passes the finite rows. Separately, one rational assignment at $y\simeq0.401982896953$, $q\simeq0.337456$, $Q\simeq0.053894$ passes those rows and every direction of the 305 matrices below.
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Family after symmetry reduction & Number & Size\\\midrule
+Leg labels and full four-wing leg patterns & $116+18$ & $7,16$\\
+Paired marks and positioned parallel links & $4+3$ & $16$\\
+Transverse wings and plane vacancy restrictions & $3+11$ & $8$\\
+Two faces of a cube at fixed crossing bits & $6$ & $16$\\
+Upper forms with count, signed histogram, full wing bits & $126+12+6$ & $10,23,513$\\
+\bottomrule
+\end{tabular*}\end{center}
+The checks use positive leading determinants or the Schur complement of a positive diagonal block. In the site tests every on-plane weight is vacant or unrestricted. The cube reflection fixes its four crossing bits and exchanges the parallel faces. The same assignment passes 422 square-root tests from page 6 using outward rounding, including 144 parallel, 20 equal-leg, 180 signed-histogram and 78 paired-count inputs.
+
+\sect{The exact lower certificate}
+There are 2,374 homogeneous equalities and 31,358 inequalities, in addition to normalization and coordinate nonnegativity. The dual adds signed equality rows and nonnegative inequality rows. For $y\le1$ the path auxiliaries are at most 10,000 in code units. All other auxiliary coordinates are at most one by probability normalization or the energy budget. Charge positive residuals at those caps and use the largest residual per unit of total square mass on the square coordinates. The 2,291 nonzero multipliers give the reported floor after this subtraction. The checker uses integers and rationals throughout.
+\callout{\lead{Next test.} Retain one signed assignment of the opposite links and both sets of legs on the two sides of a common square. Require its actual joint reflection matrix to be positive. The upper forms on page 5 still allow the unknown self-pairings to take favorable values independently.}
+\end{document}

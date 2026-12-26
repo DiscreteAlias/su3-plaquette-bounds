@@ -1,0 +1,183 @@
+Checked 39 files in joint
+Joint inputs and imported source agree.
+
+--- joint/check.py ---
+Star archive: all 50 SHA-256 entries agree. Copied Star sources agree.
+
+--- su3_path.py ---
+t and delta, displayed approximately: 0.4225317396499835 0.15355173892809917
+target 0.40972128200 < 72 t^6 < 0.40972128201
+degree >= 38 charge floor: 3655027/100000 >= 3 x 243/20
+380 label orbits, 27508200 path triples passed
+six-label test needs bF >= 0.00017908356697441 vs input 5.23323095e-05
+conditional y lower bound: 33089626273391/80000000000000 = 0.4136203284173875
+conditional plaquette lower bound > 0.48604386
+sufficient bF ceiling with q,Q,b0 fixed: 6.0130402314775e-05
+PASS. No inference about the actual four probabilities.
+
+--- weyl.py ---
+t 0.4225317396499835 delta 0.15355173892809917 small-label p 0.03572416708878881
+max degree 37 rows 380 active 74 triples covered 27508200 tail 3655027/100000
+min across finite set 12.207595387564188 ((6, 0), (0, 0), (8, 0))
+y 0.4136203284173875 u 0.48604386033448477 bF threshold 6.013040231763355e-05
+max degree 46 rows 576 active 92 triples covered 95717376 tail 4631897/100000
+min across finite set 15.154065999003665 ((4, 0), (4, 0), (4, 0))
+y 0.4286609415451375 u 0.4883533726347956 bF threshold 9.021162857313355e-05
+max degree 59 rows 930 active 118 triples covered 402610950 tail 604293/10000
+min across finite set 20.04745815628508 ((11, 0), (11, 0), (0, 0))
+y 0.434136968015 u 0.4891942260216593 bF threshold 8.072264206561543e-05
+Independent scalar checks passed
+
+--- mixed.py ---
+Degree 1 through 6 directed coefficients exceed 4/3 > 3t
+q, Q, y (approximations) 0.36598631039457186 0.018291965245931373 0.39123424458712935
+0.39123424458 < y < 0.39123424460 < 0.409721282 < 72t^6
+(1, 0) path, rotation for zero, nonzero spin (upper bounds, approx.) 0.05143363822207092 0.06334394118989287 0.09429846781188436
+(0, 1) path, rotation for zero, nonzero spin (upper bounds, approx.) 0.05143363822207092 0.06334394118989287 0.09429846781188436
+(2, 0) path, rotation for zero, nonzero spin (upper bounds, approx.) 0.00022740632620213357 0.00034711951095427385 0.0006974046778933522
+(1, 1) path, rotation for zero, nonzero spin (upper bounds, approx.) 0.0011680073713547538 0.0017351822683108413 0.0029534035195534036
+(3, 0) path, rotation for zero, nonzero spin (upper bounds, approx.) 1.856422273145964e-07 3.506508150161122e-07 8.888871697765505e-07
+(2, 1) path, rotation for zero, nonzero spin (upper bounds, approx.) 2.852468290457498e-06 5.1570256909255814e-06 1.1112965552153957e-05
+(0, 2) path, rotation for zero, nonzero spin (upper bounds, approx.) 0.00022740632620213357 0.00034711951095427385 0.0006974046778933522
+(0, 3) path, rotation for zero, nonzero spin (upper bounds, approx.) 1.856422273145964e-07 3.506508150161122e-07 8.888871697765505e-07
+(1, 2) path, rotation for zero, nonzero spin (upper bounds, approx.) 2.852468290457498e-06 5.1570256909255814e-06 1.1112965552153957e-05
+PASS for the specified vacant-source tests only.
+
+--- exclude.py ---
+source (1, 0) mass 0.04342515849479323
+  output (2, 0) mass 1.0406353916742492e-05
+  output (0, 1) mass 0.0032931191048335964
+channel sum at most 0.181272949487014 vs required 0.3481525649436974
+source (0, 1) mass 0.04342515849479323
+  output (1, 1) mass 4.301292952253563e-05
+  output (0, 0) mass 0.004625046185218885
+channel sum at most 0.118594919317804 vs required 0.3481525649436974
+PASS. Each occupied-source row excludes this mixed model.
+
+--- constants.py ---
+Degree 1 through 6 directed coefficients exceed 4/3 > 3t
+PASS. Directed, higher, occupied, rotation, projection and tail bounds.
+
+--- ablation.py ---
+3457 variables, 689 homogeneous equalities, 377 inequalities
+Counter({'path': 252, 'old.star': 25, 'starMetric': 25, 'old.rot': 13, 'old.op': 9, 'old.site': 9, 'old.reject': 7, 'old.adj': 6, 'old.plane': 5, 'old.wing': 5, 'pathmargin': 4, 'old.filter': 4, 'old.split': 3, 'energy': 1, 'zCap': 1, 'oldObjective': 1, 'old.circ': 1, 'old.coh': 1, 'old.hi': 1, 'old.p': 1, 'old.propagate': 1, 'old.rate': 1, 'old.s': 1})
+Feasible y 0.29835309172933705
+q 0.2896015008297059
+Q 0.00927183147099525
+b0 0.0008087931232424031
+bF 2.450803163408444e-05
+Dual y 0.2983507065243773 gap 2.3852049597338227e-06
+PASS. The entire family of path margins adds at most 2.3852049597338227e-06 in the reduced model.
+
+--- verify.py ---
+3457 variables, 689 homogeneous equalities, 14080 inequalities
+Counter({'legPSD': 11320, 'product': 712, 'occupied': 484, 'directed': 352, 'path': 252, 'sec': 200, 'priorPSD': 200, 'jointPSD': 150, 'projection': 96, 'legGram': 62, 'rotate': 28, 'old.star': 25, 'starMetric': 25, 'colourHist': 20, 'circulation': 18, 'tagVac': 18, 'conditionalFilter': 16, 'tag': 15, 'old.rot': 13, 'loop': 12, 'old.op': 9, 'old.site': 9, 'old.reject': 7, 'old.adj': 6, 'old.plane': 5, 'old.wing': 5, 'pathmargin': 4, 'old.filter': 4, 'old.split': 3, 'energy': 1, 'zCap': 1, 'oldObjective': 1, 'old.circ': 1, 'old.coh': 1, 'old.hi': 1, 'old.p': 1, 'old.propagate': 1, 'old.rate': 1, 'old.s': 1})
+Feasible y 0.30823530020085954
+q 0.2924287666285684
+Q 0.014400468704805852
+b0 0.0041204378475653515
+bF 0.0008831181646115216
+Dual y 0.3082199850801646 gap 1.5315120694899704e-05
+Wilson lower limit 0.4698594543314355
+PASS for this specific finite relaxation.
+
+--- positive.py ---
+Stronger feasible y 0.31100000000000005 q, Q 0.2930854449791118 0.01556032672467296
+b0 0.003973998923184549
+bF 0.0006738012110729842
+PASS. All 196 conditioned leg matrices positive definite in the seven-bin model.
+FAILS the new joint product test as expected, signed value -0.010430950998052578
+Stronger feasible y 0.31400000000000006 q, Q 0.294785351897317 0.016626975457147815
+b0 0.003988975973618705
+bF 0.0006086897101378142
+PASS. All 196 conditioned leg matrices positive definite in the seven-bin model.
+PASS. Five 16 by 16 binary four-wing matrices positive definite.
+
+--- controls.py ---
+Rejected sign because of coordinates
+Rejected mass because of ('eq', 0)
+Rejected multiplier because of ('dual', 689)
+Rejected empty because of certificate interval
+Rejected an indefinite matrix with positive diagonal.
+
+All new arithmetic checks passed. The analytic derivations require mathematical review.
+
+--- obstruction_audit/verify_independent.py ---
+prior-positive.json 59999999999999985455000 3732000000000000000/11999999999999997091 moments y q Q b0 bF floor 0.31100000000000005 0.2930854449791118 0.01556032672467296 0.003973998923184549 0.0006738012110729842 0.30893770190558867
+min leg pivot 1.1172260642813651e-07 product -128175525864070044849/12287999999999997021184 -0.010430950998052578 negative rows 61
+single higher leg B, 8 HH, 8 matching, broader B 0.03746884701712269 0.008785755383242642 0.005675695512643489 0.03854359352820609
+B minus 8 HH is 1720985498032802500000 over 59999999999999985455000
+site reflection value -522027344835472088/299999999999999927275 -0.001740091149451574
+parallel (3,3) squared source lower 0.0017900190734359649 channel upper 0.0016649742319496683 gap 375134524458889776650433/2999999999999999272750000000
+positive.json 29999999999999992875000 25120000000000000/79999999999999981 moments y q Q b0 bF floor 0.31400000000000006 0.294785351897317 0.016626975457147815 0.003988975973618705 0.0006086897101378142 0.3119092168140511
+min leg pivot 1.1860235715310507e-07 product 1264950232304197393/127999999999999969600 0.009882423689876544 negative rows 0
+min binary pivots 8.07323155136891e-06 1.1681322557731888e-05 9.92413928165794e-06 1.0059827294544723e-05 1.1899125325863107e-05
+single higher leg B, 8 HH, 8 matching, broader B 0.02930178567737498 0.010925504772897707 0.006136523473582458 0.04028869443052989
+B minus 8 HH is 551288427134318080000 over 29999999999999992875000
+site reflection value -189885840159628592/149999999999999964375 -0.001265905601064191
+parallel (3,3) squared source lower 0.0017670917361047884 channel upper 0.0016521503600259175 gap 22988275215774153460651/199999999999999952500000000
+repaired.json all original rows pass
+single higher leg B, 8 HH, 8 matching, broader B 0.03654818923596297 0.004548089609484511 0.004529649374252239 0.04654716845583947
+B minus 8 HH is 576001793276616480000 over 18000000000000130504500
+site reflection value -533352137372890432/300000000000002175075 -0.0017778404579096218
+parallel (3,3) squared source lower 0.0017245171565682088 channel upper 0.0015998712259254334 gap 124645930642776185235601/1000000000000007250250000000
+PASS. All three witnesses fail all three additional inequalities.
+
+--- wing_audit/constant.py ---
+positive denominator 29999999999999992875000 A,B,C 1171915543295879040000 879053570321249200000 6103134536728080000 9A-24B+128C -130251261031278336/399999999999999905 -0.32562815257819594 -0.0025439699420171558
+(1, 6) 0.16445783495214983
+(1, 2, 6, 7) 0.2096386867140298
+(2, 7) 0.12869178675647772
+(3,) 0.6346342695593372
+(4,) 0.044597197151872714
+(5,) 0.04055451136235086
+products 712
+axial n=3, s=-3/4, r=1 1264950232304197393/127999999999999969600 0.009882423689876544
+prior-positive denominator 59999999999999985455000 A,B,C 2927675925109522560000 2248130821027360900000 6601152262521540000 9A-24B+128C -5352221777813640288/11999999999999997091 -0.44601848148447015 -0.003484519386597423
+(1, 6) 16.083396538167207
+(1, 2, 6, 7) 3.3453249612968152
+(2, 7) 0.0848636248335431
+(3,) 142.25058230553623
+(4,) 0.04281078764991404
+(5,) 4.79319746080825
+products 712
+axial n=3, s=-3/4, r=1 -128175525864070044849/12287999999999997021184 -0.010430950998052578
+repaired denominator 18000000000000130504500 A,B,C 844640107059010032000 657867406247338272000 16200000000000 9A-24B+128C -1819345491734450720/4000000000000029001 -0.4548363729336094 -0.0035534091635438234
+(1, 6) 14217713.465374101
+(1, 2, 6, 7) 2.439731687530979
+(2, 7) 0.03926614845516231
+(3,) 8266203.709614443
+(4,) 0.023444946502610007
+(5,) 762543.3192354082
+products 712
+axial n=3, s=-3/4, r=1 5125748537811520305/1024000000000007424256 0.0050056138064565265
+Uniform binary assignment, class 4 only: A, B, C, ratio 0.03906385144319598 0.04103511351290185 0.008490293659445895 1.9039028086780116
+
+--- seam_audit/separator.py joint ---
+Degree 1 through 6 directed coefficients exceed 4/3 > 3t
+y 25120000000000000/79999999999999981 0.31400000000000006
+lhs 231519518929179129/22727272727272721875 0.010186858832883883
+rhs 101079636461200058/249999999999999940625 0.0004043185458448003
+excess 2445635071759770361/249999999999999940625 0.009782540287039085
+PASS. The old point violates the necessary spectator inequality.
+y 25120000000000000/79999999999999981 0.31400000000000006
+p, q, r 0.04010495614820046 4.8284635422651014e-05 0.006099909717546328
+left 376463549192497607/7999999999999998100 0.04705794364906221
+right 292795666442223636/1999999999999999525 0.14639783322111186
+excess 794719116576396937/7999999999999998100 0.09933988957204964
+PASS. The old point fails the cross-reflection test at fixed square coordinates.
+
+--- src/geometry.py ---
+PASS 4 periodic side, 6144 oriented samples, 1685 new equalities
+PASS 6 periodic side, 20736 oriented samples, 1685 new equalities
+7586 variables, 2374 homogeneous equalities, 31358 inequalities
+Counter({'legPSD': 11320, 'across': 6240, 'fourGram': 1572, 'wingFilter': 1290, 'nearChannel': 1260, 'product': 712, 'cubeGram': 622, 'singleGram': 568, 'signedGram': 554, 'wingLoop': 516, 'occupied': 484, 'histSplit': 482, 'parallelFilter': 480, 'bridgeChannel': 468, 'jointSplit': 452, 'seamGram': 432, 'halfStar': 399, 'directed': 352, 'wingOccupied': 258, 'wingVacant': 258, 'path': 252, 'bridgeGram': 247, 'sharedGram': 231, 'sec': 200, 'priorPSD': 200, 'planeGram': 187, 'jointPSD': 150, 'parallelYoung': 120, 'siteGram': 114, 'legSplit': 111, 'site': 108, 'projection': 96, 'siteClass': 84, 'oppositeSplit': 80, 'pairSplit': 66, 'legGram': 62, 'nearSplit': 40, 'rotate': 28, 'old.star': 25, 'starMetric': 25, 'colourHist': 20, 'nearRotate': 20, 'circulation': 18, 'tagVac': 18, 'conditionalFilter': 16, 'tag': 15, 'old.rot': 13, 'loop': 12, 'bridgeRotate': 10, 'old.op': 9, 'old.site': 9, 'squareYoung': 8, 'old.reject': 7, 'old.adj': 6, 'old.plane': 5, 'old.wing': 5, 'pathmargin': 4, 'old.filter': 4, 'old.split': 3, 'energy': 1, 'zCap': 1, 'oldObjective': 1, 'old.circ': 1, 'old.coh': 1, 'old.hi': 1, 'old.p': 1, 'old.propagate': 1, 'old.rate': 1, 'old.s': 1, 'GaussPair': 1})
+Lower y 0.31442634232669414 u 0.47081245127904914 fraction 0.767415206711466
+Multipliers 2291 Counter({'legPSD': 158, 'fourGram': 137, 'jointSplit': 76, 'histSplit': 70, 'cubeGram': 65, 'singleGram': 49, 'signedGram': 40, 'halfStar': 40, 'wingLoop': 38, 'across': 22, 'nearChannel': 20, 'parallelFilter': 19, 'parallelYoung': 18, 'seamGram': 18, 'legSplit': 18, 'bridgeChannel': 13, 'wingVacant': 12, 'wingFilter': 12, 'tagVac': 10, 'bridgeGram': 10, 'loop': 9, 'nearRotate': 9, 'sharedGram': 9, 'conditionalFilter': 6, 'siteGram': 6, 'pairSplit': 6, 'planeGram': 4, 'path': 3, 'nearSplit': 3, 'sec': 2, 'starMetric': 2, 'oppositeSplit': 2, 'squareYoung': 2, 'pathmargin': 1, 'directed': 1, 'rotate': 1, 'projection': 1, 'old.filter': 1, 'old.rot': 1, 'circulation': 1, 'GaussPair': 1})
+Upper y 0.314439514368823 gap 1.3172042128830826e-05 Q, q 0.01450633316499816 0.2963416359845357
+Target 0.4097212820085707 0.48544515497824964
+PASS including four negative controls.
+y 0.4019828969531074 q, Q 0.3374557674158122 0.053893732232234766
+Positive definite: 305 Counter({'seamGram': 126, 'singleGram': 116, 'fourGram': 18, 'signedGram': 12, 'planeGram': 11, 'halfStar': 6, 'cubeGram': 6, 'bridgeGram': 4, 'siteGram': 3, 'sharedGram': 3})
+Root tests: 422 Counter({'histSplit': 180, 'jointSplit': 144, 'pairSplit': 78, 'legSplit': 20}) failed: Counter()
+PASS. This one assignment satisfies all specified matrix and root tests.

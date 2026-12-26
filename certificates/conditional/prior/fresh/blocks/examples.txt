@@ -1,0 +1,11 @@
+All 30 interval tests pass. Incompatible compact data give 1/2 <= 0
+compact column count 1060 orbit sizes {1: 300, 2: 760} projection nonzeros {'4near': 5750, 'cnt': 1060, 'hist': 1721}
+position column count 4422 orbit sizes {1: 4, 2: 16, 4: 87, 8: 474, 16: 1382, 32: 2459} projection nonzeros {'4near': 25115, '4side': 56340, 'cnt': 4422, 'hist': 7201, 'wing': 4422}
+Validated 65,536 ordered matrix cells, including all 8,704 representative cells.
+Verified 91 compact and 344 positional primitive signed rows.
+Original toy: -1/32 for ++++. Its joint 4side projection differs in 64 cells.
+Hidden perturbation: all five projection families, compact columns, 344 + 91 rows agree.
+New two-coordinate test for ++++ = -1/4096
+Split example: all 34 blocks PSD. Upper estimate for the refined quadratic is -1/16
+Cube separation in units of 1/61: aggregated feasible D = 1/5 but conditioning on 0000 forces D >= 3/8
+All exact local separations verified.

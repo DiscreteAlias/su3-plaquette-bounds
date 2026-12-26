@@ -1,0 +1,70 @@
+\pg{scope}{A second point below 0.335}
+\callout{\lead{A rigorous bracket.} Let $\mathcal R$ retain the 55,960 linear tests, the two original families of 34 full matrices, the 400 signed conditional matrices, and the continuous vacant-input tests described below. For this relaxation,
+\[
+ \boxed{0.32173213<\inf_{\mathcal R}y<0.334999941.}
+\]
+The proposed threshold is $0.40972128200857\ldots$. These conditions alone cannot prove it.}
+\sect{An explicit rational witness}
+The point in \texttt{evidence/conditional-point.json.gz} uses homogeneous integer coordinates. Divide every entry by the total square mass. With all other coordinates fixed, decrease $y$ to the first tight inequality, numbered 12,717 from zero. The resulting objective is
+\[
+ y_*=\frac{401999928531080705644085549}{1199999999999999176100000000}
+ =0.3349999404425675\ldots .
+\]
+The check repeats this step and evaluates all rows using integers. The later model rejects this point, so its upper endpoint applies only to $\mathcal R$.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Exact check & Number & Result\\\midrule
+Homogeneous equations & 12,602 & All residuals zero\\
+Linear inequalities & 55,960 & All slacks nonnegative\\
+Four-wing matrices, order 16 & 34 & Positive after $-10^{-11}I$\\
+Signed cube slices, order four & 34 & Positive after $-10^{-11}I$\\
+Conditional matrices, order four & 400 & Positive after $-10^{-12}I$\\
+Real cap supports & 1,664 & All pass\\
+Directed and paired comparisons & 832 & All pass\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\sect{Why intermediate weights cannot remove this point}
+For the two vacant parallel faces there are 400 histogram pairs and 16 pairs of vacancy counts. Check four weight choices per event, corresponding to each of the two gains, total cap mass and higher mass alone. With $R=ak/(1-k)$ for $a>0$, the right side on page 4 is concave in $k$. For $a=0$ use $R=k/(1-k)$. The checker brackets the maximizer to $10^{-10}$ and bounds the maximum from above by a rational tangent.
+
+For both sign choices it checks the square-root comparison itself. Integer square roots give lower bounds for the outputs and a Taylor remainder gives an upper bound for the source. This covers all admissible real trial scales on these inputs. At occupied inputs only the specified finite channel rows are included. The older scalar envelopes also pass.
+\pg{end}{What the stronger certificate settles}
+\sect{The lower bound uses every conditional class}
+For a direction $v$, a nonnegative multiplier of $v^\top M v$ adds a positive semidefinite rank-one multiplier $vv^\top$ to the matrix dual. Searching a finite collection of directions yields a valid lower bound for the complete matrices. The last search included all stored conditional directions. Of these, 1,146 have positive weight and cover all 119 orbits, representing all 400 ordered pairs. The calculation does not establish the exact semidefinite optimum.
+
+Let $T^\top x=1$ be normalization, $Ex=0$ the equations and $Ax\ge0$ the inequalities. For integer weights $h$, $w\ge0$, a normalization numerator $b$ and denominator $D>0$, form
+\[
+ r=bT+E^\top h+A^\top w-D e_y,\qquad Dy\ge b-r^\top x.
+\]
+Of 69,454 rows the last linear search selected 17,968. The certificate charges 15,322 inequalities and 9,908 equations. For each disjoint table with verified $\sum m_jx_j\le1$, charge $\max(0,\max_j r_j/m_j)$. Charge other positive residuals against individual caps, taking $y\le1$ since larger values are trivial. This costs less than $5.262\times10^{-7}$ in $y$. Exact arithmetic gives
+\[
+ \boxed{y>0.32296261844856,\qquad u_L(6)>0.47212321132153.}
+\]
+The increase over the original cube floor is about $0.00040147$ in $u_L$, closing $2.93\%$ of the previous gap. The distance from this certificate to the target is about $0.013322$.
+
+\sect{Where the replacement point fails}
+The extra linear tests reject $y_*$ on 767 rows. In a separate check, let either parallel label be occupied. An entry below counts failed full conditional matrices out of 400 for that ordered pair.
+\begin{center}
+\begin{minipage}[c]{.41\linewidth}
+\centering
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$i\backslash j$ & $0$ & $+$ & $-$ & $H$\\\midrule
+$0$ & 0 & 191 & 191 & 158\\
+$+$ & 191 & 118 & 147 & 77\\
+$-$ & 191 & 147 & 118 & 77\\
+$H$ & 158 & 77 & 77 & 68\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{.56\linewidth}
+A total of 1,986 of the 6,000 remaining matrices fail. A binary test already separates the point for $(i,j)=(0,+)$, $g=2010$, $h=1011$,
+\[
+ p-2S+O=\frac{-917926793546304}{11999999999999991761}.
+\]
+These failures can overlap the 767 rows.
+\end{minipage}
+\end{center}
+\callout{\lead{Next test.} Impose all 6,000 occupied-input matrices on the same joint law and repeat the search with the new scalar gains. Their entries already exist. The current certificate leaves the full inequality at six open.}
+

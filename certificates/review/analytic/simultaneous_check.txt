@@ -1,0 +1,3 @@
+J fine {1: 25} stored {1: 9, 2: 6, 4: 1}
+seven fine {1: 36, 2: 36, 4: 9} stored {1: 9, 2: 18, 3: 6, 4: 9, 6: 6, 9: 1}
+Shared corner sectors for mark and equal-leg trials pass.
