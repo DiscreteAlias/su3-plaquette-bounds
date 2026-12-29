@@ -36,6 +36,12 @@ Write $p_L(b)=\log Z_L(b)/(6L^4)$ with the unnormalized Wilson weights. The [spe
 
 A [finite-volume comparison](pressure/pointwise.md) gives pointwise intervals converging to the two one-sided pressure derivatives. [Including all smaller boxes](pressure/envelopes.md) brackets the infimum of the pressure increment over even $L\ge4$ within $3.87490/n$ using finite pressures through side $n$. The [inverse curve](pressure/inverse.md) converges uniformly in coupling with error below $11.064/\sqrt n$ on the restricted coupling interval. Differentiability of the limiting pressure at 6.4 is open. The analytic arguments are open for review. The checkers certify numerical constants. The required large partition functions have yet to be evaluated.
 
+## Pointwise convergence of complete moment programs
+
+The [two-copy argument](pressure/moments.md) exchanges one link at a time with an independent Gibbs sample. The combined action cancels on fully exchanged plaquettes. At fixed coupling and accuracy it gives a sufficient total polynomial degree of order $L^3$ for a complete finite-volume moment program. At 6.4 on side four, degree 35,920 suffices for error below $10^{-10}$ per endpoint. These programs have many more variables than the numerical certificates.
+
+A [block with its incident faces](pressure/local_moments.md) covers every larger even periodic lattice. At a single coupling its lower and upper extrema converge to the two one-sided pressure derivatives. A strict lower certificate for one such block plus the finitely many smaller periodic boxes would suffice for a uniform bound. This is a proposed proof for review. It gives no rate for the selected numerical rows and leaves the target values open.
+
 ## What changes at 6.4
 
 Four spatial paths meet one marked link. Comparing paths separately can let each pair choose different cross terms. A common slab forces their projections to agree when a path is reflected or viewed from the other end. A [136-coordinate inequality](beta64/separators/incoming.tsv) eliminates the exchange variables and excludes a candidate at $u\simeq0.50291069438$, even when those variables can all change.
