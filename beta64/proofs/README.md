@@ -18,6 +18,8 @@ Start with the [slab and orientation conventions](slab.md), [common exchanges](l
 | Four-path tests | [Spatial groups](fourarm32.md), [joint insertions](multipath32.md), [nonconstant modes](mode32.md), [occupied inputs](retained32.md) | Joint prices that remain valid on the ordered masks |
 | Final elimination | [Tensor argument](tensor32.md), [corner conditions](translated32.md) | The 272 matrix tests, elimination of all exchange columns and the difference between probability and positive matrix extensions |
 
+The [small moment tests](layer35.md) add coupled interpolation, traceless matrix factors and a common cube transition. A local certificate eliminates all 144 cube coordinates.
+
 The [cube extension](layer34.md) adds [conditional insertions](cube34.md), [six-face comparisons](cubeall34.md), pair and triple Casimir tests and more reflection directions.
 
 The [repricing extension](repricing33.md) adds new conditional Gram tests, pooled output comparisons, translated prices and four-path profiles. It also checks all 10,836 directions from the refined calculation at six.

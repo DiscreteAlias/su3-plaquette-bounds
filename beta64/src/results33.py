@@ -3,7 +3,7 @@ from copy import copy
 from fractions import Fraction as Q
 from graph19 import read, index_files
 import bind33
-import layer34
+import layer35
 import verify24
 import verify27
 
@@ -35,7 +35,7 @@ def negative_controls(state, weights):
 
 
 def verify(s):
-    assert len(s.rows) == layer34.END and len(s.eq) == 10570 and len(s.k) == 46052
+    assert len(s.rows) == layer35.END and len(s.eq) == 10570 and len(s.k) == 46052
     bind33.check(s)
     archived = {key for key in index_files() if key.startswith('dual')}
     expected = {'dualgoodx32.json'} | {'dual'+tag+'.json' for tag, _, _ in CHECKPOINTS}

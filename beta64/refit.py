@@ -14,6 +14,7 @@ from scipy.optimize._highspy._core import _Highs as Highs
 import replay
 import challenge33
 import layer34
+import layer35
 import bind33
 import verify24, verify27
 from graph19 import read
@@ -103,7 +104,7 @@ def model(s, stage):
                 keep.append(n+i)
                 seed[n+i] = 0
         return keep, seed, 1370, 1e-8, dy
-    if stage in ('all', 'cube'):
+    if stage in ('all', 'cube', 'block'):
         return list(range(len(rows))), [0]*len(rows), 1400, 8e-9, UNIT
     follow = stage == 'follow'
     minor = stage == 'minor'
@@ -186,7 +187,7 @@ def search(s, stage, time_limit=None):
     def solver():
         h = Highs()
         options = dict(solver="ipm", presolve="off", run_crossover="off", threads=1,
-                       ipm_optimality_tolerance=tol, ipm_iteration_limit=(125 if stage == "cube" else 130),
+                       ipm_optimality_tolerance=tol, ipm_iteration_limit=(125 if stage in ("cube", "block") else 130),
                        small_matrix_value=1.001e-12)
         if time_limit is not None:
             options["time_limit"] = time_limit
@@ -216,7 +217,7 @@ def search(s, stage, time_limit=None):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--stage", choices=("first", "joint", "active", "follow", "all", "minor", "project", "early", "cube"), default="cube")
+    parser.add_argument("--stage", choices=("first", "joint", "active", "follow", "all", "minor", "project", "early", "cube", "block"), default="block")
     parser.add_argument("--time-limit", type=float, help="HiGHS time limit in seconds")
     args = parser.parse_args()
     if args.time_limit is not None and not 0 < args.time_limit < float("inf"):
@@ -227,11 +228,13 @@ def main():
     for step in (replay.pencils, replay.adjacent, replay.transfers,
                  replay.four_paths, challenge33.append):
         step(s)
-    if args.stage in ("early", "cube"):
+    if args.stage in ("early", "cube", "block"):
         layer34.append(s)
+    if args.stage == "block":
+        layer35.append(s)
     n = {"first": 151386, "joint": 153767, "active": 153774,
          "follow": 158984, "all": 158984, "minor": 159814, "project": 160801,
-         "early": layer34.FIRST, "cube": layer34.END}[args.stage]
+         "early": layer34.FIRST, "cube": layer34.END, "block": layer35.END}[args.stage]
     s.tags = s.tags[:n]
     s.rows = s.rows[:n]
     bind33.check(s)
@@ -239,7 +242,7 @@ def main():
     y = verify24.pair_price(s, args.stage, weights)
     assert y == verify27.pair_weights(s, args.stage, weights)
     with ZipFile(args.output, 'x') as archive:
-        suffix = '34' if args.stage in ('early', 'cube') else '33'
+        suffix = '35' if args.stage == 'block' else ('34' if args.stage in ('early', 'cube') else '33')
         archive.writestr(ZipInfo('dual' + args.stage + suffix + '.json'),
                          json.dumps(weights, separators=(',', ':')).encode(),
                          compress_type=ZIP_DEFLATED)
