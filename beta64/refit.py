@@ -139,7 +139,7 @@ def model(s, stage):
     return keep, fixed, (1500 if wide else 470), (5e-9 if wide else 1e-8), dy
 
 
-def search(s, stage):
+def search(s, stage, time_limit=None):
     keep, fixed, scale, tol, dy = model(s, stage)
     e = len(s.eq)
     rows = s.eq + [s.onevec] + s.rows
@@ -163,6 +163,8 @@ def search(s, stage):
         options = dict(solver="ipm", presolve="off", run_crossover="off", threads=1,
                        ipm_optimality_tolerance=tol, ipm_iteration_limit=130,
                        small_matrix_value=1.001e-12)
+        if time_limit is not None:
+            options["time_limit"] = time_limit
         for k, v in options.items():
             h.setOptionValue(k, v)
         return h
@@ -190,7 +192,10 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--stage", choices=("first", "joint", "active", "follow", "all", "minor"), default="all")
+    parser.add_argument("--time-limit", type=float, help="HiGHS time limit in seconds")
     args = parser.parse_args()
+    if args.time_limit is not None and not 0 < args.time_limit < float("inf"):
+        parser.error("--time-limit must be positive and finite")
     if args.output.exists():
         raise SystemExit("Choose an unused filename")
     s = replay.reconstruct()
@@ -202,7 +207,7 @@ def main():
     s.tags = s.tags[:n]
     s.rows = s.rows[:n]
     bind33.check(s)
-    weights = search(s, args.stage)
+    weights = search(s, args.stage, args.time_limit)
     y = verify24.pair_price(s, args.stage, weights)
     assert y == verify27.pair_weights(s, args.stage, weights)
     with ZipFile(args.output, 'x') as archive:

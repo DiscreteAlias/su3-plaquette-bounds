@@ -3,7 +3,7 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50219845060722.
+u_L(6.4)>0.50222066402605.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
@@ -32,8 +32,9 @@ The [new calculation](proofs/repricing33.md) adds 28,676 indexed comparisons to 
 | Follow-up partial refit | 158,984 | 120,410 | 0.50180152053460 |
 | Active prices and seven tensor tests | 153,774 | 111,936 | 0.50210852911363 |
 | Partial refit with all 830 added minors | 159,814 | 119,673 | 0.50219845060722 |
+| Every multiplier free on the 158,984-row list | 158,984 | 145,149 | 0.50222066402605 |
 
-The first and joint partial searches free different subsets of the original multipliers. The larger list therefore need not yield the larger certified value. Each certificate applies to the entire augmented system by giving the remaining rows weight zero. [The exact checks](src/results33.py) recompute every column twice. All columns other than the unit and objective have nonpositive totals after upward rounding.
+The last search freed every multiplier on the first 158,984 rows. It stopped at the time limit, and the [corrected integer weights](proofs/repricing33.md#releasing-every-multiplier-on-158984-rows) certify the strongest entry. The search with 830 additional principal-minor tests freed only some of the older multipliers. This explains why including more comparisons need not give a stronger certificate in these runs. Each certificate applies to the entire augmented system by giving the remaining rows weight zero. [The exact checks](src/results33.py) recompute every column twice. All columns other than the unit and objective have nonpositive totals after upward rounding.
 
 ### A short way to rule out the assignment
 
@@ -101,3 +102,4 @@ The [certificate archive](data/certificate.zip) contains the old weights, ration
 
 - [Follow-up partial refit](data/dualfollow33.zip) on 158,984 inequalities certifies $u_L>0.50180152053460$.
 - [Partial refit with all 830 added minors](data/dualminor33.zip) on 159,814 inequalities certifies $u_L>0.50219845060722$.
+- [Every multiplier free on the 158,984-row list](data/dualall33.zip) on 158,984 inequalities certifies $u_L>0.50222066402605$.
