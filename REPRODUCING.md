@@ -1,8 +1,46 @@
-# Checking the SU(3) calculation
+# Checking the SU(3) calculations
+
+Run from the repository root. Use Python 3.12 on a 64-bit platform and keep assertions enabled. For the four-path check and the independent Haar comparison the tested environment uses NumPy 2.3.5. The checks are offline once the environment is installed. No solver, checkpoint or untrusted Python object is loaded.
+
+~~~sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.3.5
+~~~
+
+## Coupling 6.4
+
+| Scope | Command | Last success line |
+|---|---|---|
+| File integrity | python3 -I -B -S beta64/run_checks.py --integrity-only | Integrity PASS with file count |
+| Exact arithmetic on three printed inequalities | python3 -I -B -S beta64/run_checks.py --quick | Three integer pairings PASS |
+| Derive the three rows and check them against the displayed coefficients | .venv/bin/python -I -B beta64/run_checks.py --short | Reconstructed tables PASS |
+| Rebuild the finite program, both weighted sums and the rational example | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
+
+The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 131,138 inequalities. Look for the lower endpoint beginning with 0.50138151809077 and a finite-program example beginning with 0.50295197378002. See [the certificate guide](beta64/README.md) for the exact fractions and the distinction between the final list and two additional inequalities.
+
+Two independent local calculations check finite representation modes through height 399 and the rational estimates used in the [high-mode argument](beta64/proofs/geometric.md).
+
+~~~sh
+python3 -I -B -S beta64/proofs/check28.py
+python3 -I -B -S beta64/proofs/tail28.py
+~~~
+
+The manifest uses repository-relative paths. The 6.4 calculation regenerates the geometry from files already tracked in the coupling-six subtree. The coupling-dependent coefficients and objective are rebuilt at $32/5$.
+
+## Coupling six, mixed reflection
+
+~~~sh
+python3 -I -B -S mixed6/check_tv.py
+.venv/bin/python -I -B mixed6/check_haar.py
+~~~
+
+The first command checks the lower and upper certificates for a local displacement problem. Expect **Local TV audit PASS**. The second compares all 195 deleted-star supports with an independent calculation at six. It also identifies 179 vacuum coefficients that would be too small if copied unchanged to 6.4. [Scope of the local result](mixed6/README.md).
+
+## Coupling six, original lower certificate
 
 The [research note](certificates/Lunars-SU3-Shared-Outputs.pdf) states the physical assumptions and the two distinct uses of the arithmetic. All paths below start at the repository root.
 
-## Minimum replay
+### Minimum replay
 
 Use Python 3.11 or newer with assertions on. Linux and Python 3.12 are the reference environment. The proof checker has no numerical solver dependency. Its main tasks are generating integer rows, summing the certified multipliers, and verifying rational feasible points. The extended checks use the Unix resource module and a writable temporary directory.
 
@@ -19,7 +57,7 @@ $$
 
 This rational value belongs to the last relaxation. It need not be attainable by any Wilson measure.
 
-## Check different parts separately
+### Check different parts separately
 
 | Question | Command or document |
 |---|---|
@@ -33,14 +71,14 @@ This rational value belongs to the last relaxation. It need not be attainable by
 
 The GitHub Actions workflow runs the main verification on pushes to main and pull requests. Selecting **Run workflow** adds the extended review and history checks. The earlier archive also has its own [replay options](certificates/conditional/prior/README.md). The most expensive optional numerical searches are separate from verification.
 
-## How to interpret the evidence
+### How to interpret the original evidence
 
 1. **Lower bound.** Every stored direction represents a necessary inequality. The proof uses integer multipliers for a finite subset, bounds the entire residual using the marginal equations and probability budgets, and converts the result to a plaquette bound with outward spectral bounds. No optimal LP status is needed.
 2. **Counterexample to sufficiency.** The final feasible vector passes all 87,929 stored linear tests and every complete matrix family specified in the note, including all 6,400 four-label and 784 seven-label conditional matrices. It also passes 112 extra signed comparisons. The rational allocation covers the directed family of page 9 at a common support parameter across classes for each input. A physical interpretation still requires the analytic premises.
 3. **Failure counts.** The 1,986 failures refer to an older point on the 55,960-row model. They count ordered matrix events, not symmetry classes. The old point was feasible for the model in which it was introduced. The expanded constraints reject it.
 4. **Scope of cross-checks.** The separate reconstruction shares parts of the model generator. It checks new rows, signs, weights and residual estimates independently of the optimizer. Its last round was added after the initial AI reviews. The two-class and signed allocation checks are arithmetic checks. The final page 9 argument still merits independent human review.
 
-## Release contents
+### Original certificate contents
 
 The certificate subtree includes the original verification code, compressed evidence, selected discovery logs and earlier mathematical notes. Historical notes retain their original dates and review labels, including earlier claims superseded by later tests. Some numerical transcripts include unsuccessful attempts. Only the exact checks support the displayed bounds.
 

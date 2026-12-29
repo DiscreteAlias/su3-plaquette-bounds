@@ -25,3 +25,32 @@ jobs:
       - name: Reconstruct the census and check the earlier certificates
         if: github.event_name == 'workflow_dispatch'
         run: python3 -B certificates/run_checks.py --independent --history
+
+  four-paths:
+    name: Mixed reflection and four-path replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check manifests and exact local inequalities
+        run: |
+          sha256sum --quiet -c mixed6/SHA256SUMS beta64/SHA256SUMS
+          python3 -I -B -S mixed6/check_tv.py
+          python3 -I -B -S beta64/run_checks.py --quick
+      - name: Check spectral bounds
+        run: |
+          python3 -I -B -S beta64/proofs/check28.py
+          python3 -I -B -S beta64/proofs/tail28.py
+      - name: Prepare the array library
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --only-binary=:all: numpy==2.3.5
+      - name: Check the deleted-star coefficients and the full certificate at 6.4
+        run: |
+          .venv/bin/python -I -B mixed6/check_haar.py
+          .venv/bin/python -I -B beta64/run_checks.py
