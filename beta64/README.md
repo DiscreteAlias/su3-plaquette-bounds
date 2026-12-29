@@ -29,6 +29,7 @@ The [new calculation](proofs/repricing33.md) adds 28,676 indexed comparisons to 
 | Original four-path calculation | 131,138 | 97,910 | 0.50138151809077 |
 | Joint partial refit | 153,767 | 115,648 | 0.50153090475060 |
 | First partial refit | 151,386 | 112,653 | 0.50159516875173 |
+| Follow-up partial refit | 158,984 | 120,410 | 0.50180152053460 |
 | Active prices and seven tensor tests | 153,774 | 111,936 | 0.50210852911363 |
 | Partial refit with all 830 added minors | 159,814 | 119,673 | 0.50219845060722 |
 
@@ -98,4 +99,5 @@ The [certificate archive](data/certificate.zip) contains the old weights, ration
 
 ## Refit archives
 
+- [Follow-up partial refit](data/dualfollow33.zip) on 158,984 inequalities certifies $u_L>0.50180152053460$.
 - [Partial refit with all 830 added minors](data/dualminor33.zip) on 159,814 inequalities certifies $u_L>0.50219845060722$.
