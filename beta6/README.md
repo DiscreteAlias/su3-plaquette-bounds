@@ -1,21 +1,30 @@
-# A regenerated lower certificate at β = 6
+# Regenerated lower certificates at β = 6
 
 For the periodic, even-sided lattice in the [project statement](../README.md), the rebuilt finite system gives
 
 $$
- y>0.3290149372658089,\qquad
- u_L(6)\ \ge\ t+(t'/t)y\ >\ 0.47305255540046.
+ y>0.3313558027314357,\qquad
+ u_L(6)\ \ge\ t+(t'/t)y\ >\ 0.47341199936331.
 $$
 
-This proves the requested threshold $0.47301626454220$ by a new set of inequalities and multipliers. The result does not identify the historical price vector. The arithmetic certifies a necessary-condition model. Applying it to the Wilson measure requires the analytic arguments below. The target $t+72t^5t'$ remains open. The verified increase over $t$ covers just over 80.30% of the proposed increase.
+Two regenerated price vectors independently clear $0.47301626454220$. The result does not identify the historical price vector. The arithmetic certifies a necessary-condition model. Applying it to the Wilson measure requires the analytic arguments below. The target $t+72t^5t'$ remains open. The stronger certificate covers just over 80.87% of the proposed increase over $t$.
 
-See the [reproduction guide](../REPRODUCING.md#coupling-six-regenerated-lower-certificate) for the full check. The [price archive](price.zip) contains the integer vector and a SHA-256 digest of the ordered program. There are 58,057 nonzero multipliers. The archive is sufficient for the replay together with the source and data in this repository. No search caches are required.
+See the [reproduction guide](../REPRODUCING.md#coupling-six-regenerated-lower-certificate) for the full check. Each price archive contains an integer vector and the SHA-256 digest of its ordered program.
+
+| Model | Inequalities | Nonzero multipliers | Lower $y$ rounded down | Strict lower $u_L(6)$ |
+|---|---:|---:|---:|---:|
+| [Initial](price.zip) | 69,519 | 58,057 | 0.32901493726580892 | 0.47305255540046 |
+| [Refined](refined.zip) | 76,270 | 85,956 | 0.33135580273143579 | 0.47341199936331 |
+
+The counts include signed multipliers on equations. The [direction archive](directions.zip) preserves the row choices for the second model and the additional comparison parameters. All inputs to the verification are in the repository.
 
 ## Which model is checked?
 
 [The original construction](../certificates/README.md) provides the nonnegative coordinates, the total mass and the equations. [The reconstruction](inherited.py) regenerates the five rounds and takes the 23,584 rows specified by the fifth-round search list. This subset is a relaxation of the five-round list. All 12,602 equations and all 44,720 coordinates are retained. Equation zero identifies the old unit coordinate with total mass, normalized to one.
 
 [The new rows](rows.py) reuse directions from the [shared data](../beta64/data) with coefficients evaluated at six. They contribute 61,153 candidates. The fixed size and family filter in [the replay](run_checks.py) keeps 45,935 of them, giving 69,519 inequalities in total. No extra free variables are introduced. Each column used in a new row must map by the full key, including ordered exterior information. Conjugations and orbit conventions must agree with the original system. The generator checks the common prefix of 7,586 keys and rejects unmapped columns. The matrix digest includes ordered keys, equation and inequality counts and the sorted integer coefficients of each row.
+
+The refined search used two trial solutions to choose directions that violated further necessary conditions. Its row list differs from the initial list. In order, it contains 22,831 rows from the fifth-round search list, 39,156 of the shared candidates, 3,447 other inequalities from the original five-round model, and 10,836 new directions. The selection file gives zero-based indices in the three source lists. For the last group the verifier constructs one row per direction from the same generators. These include 3,686 axial and exchange comparisons, 1,704 rotation tests, 1,397 mode tests and 1,186 reflection Gram tests. The other 2,863 directions use the remaining eleven families. The trial solutions and their floating-point scores never enter the checked inequalities.
 
 | Rows | Analytic input |
 |---|---|
@@ -51,6 +60,8 @@ $$
  y\ \ge\ \min\left(1,\frac{-c_o-\sum_{j\ne o,y} M_j\max(c_j,0)}{c_y}\right).
 $$
 
-The search returned an unknown solver status after postsolve. Its objective is unused. The positive-residual charge divided by $c_y$ is at most 0.000034808629058230. An additional check replaces $w_i/m_i$ with the integer $\lfloor D w_i/m_i\rfloor$ at a common large scale $D$, then feeds the unscaled rows to the [archived verifier](../certificates/conditional/prior/archive/adjacent/src/verify.py). The checks share the matrix and input prices. They accumulate and bound residuals separately. Both lower values start with 0.32901493726580892.
+The initial search returned an unknown status after postsolve. The refined search reached its time limit after 98 interior-point iterations. Neither solver objective is used in the proof. The optional search script fixes the refined iteration count at 98. The positive-residual charges divided by $c_y$ are at most 0.000034808629058230 and 0.000000000000658828, respectively.
+
+An additional check replaces $w_i/m_i$ with the integer $\lfloor D w_i/m_i\rfloor$ at a common large scale $D$, then feeds the unscaled rows to the [archived verifier](../certificates/conditional/prior/archive/adjacent/src/verify.py). The checks share the matrix and input prices. They accumulate and bound residuals separately. Each pair agrees through the displayed digits of $y$. The replay also tests that prices from the initial model are rejected when paired with the refined matrix.
 
 The replay takes the smaller of the two results and the weaker endpoints of two rational evaluations of $t$ and $t'/t$. The reported lower bound is rounded down. Negative inequality prices, a truncated price list and an all-zero list are tested as negative controls. The [optional refit](refit.py) uses a numerical solver for discovery and repeats the exact checks before writing a new price archive.
