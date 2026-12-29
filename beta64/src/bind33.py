@@ -1,0 +1,43 @@
+"""Hash the ordered columns, equations, normalization and each inequality prefix."""
+from hashlib import sha256
+import json
+
+PREFIXES = {
+    131138: '78205e85e641a6300df0ff3e4dd474ffbd50f50c6c80a719747ca617c00ea566',
+    151386: '24cc4fdf5e622f31ccfd3c19df3a924e47aae04506cd685c6141c6370e4ec4eb',
+    153767: 'b0aa593bc86b349de1981513280f2c0f4a155f7dd343544d93a776663714485f',
+    153774: 'f3cfd123ca226ed4f2e7e172593be9231d24b758e676a992ab105ee610f06865',
+    158984: 'cbba3fdc54d1327458ec5849d535a7ff825b4a4c09ab2c1f8a251d604234c8f7',
+    159814: '49eabeebcc0d0e2243ca690f98422d11991e8d4b4b639e6dd00eb31b893f2eba',
+}
+
+
+def digests(s):
+    h = sha256()
+
+    def feed(value):
+        h.update(json.dumps(value, separators=(',', ':'), ensure_ascii=True).encode('ascii'))
+        h.update(b'\n')
+
+    # Column IDs, not the iteration order of a map, determine the serialization.
+    assert sorted(s.k.values()) == list(range(len(s.k)))
+    assert s.onevec == {s.one: 1}
+    feed(['32/5-v1', s.one, s.y, sorted(s.k, key=s.k.get), len(s.eq)])
+    for row in s.eq:
+        feed(sorted(row.items()))
+    feed(sorted(s.onevec.items()))
+    hashes = {}
+    for end, row in enumerate(s.rows, 1):
+        feed(sorted(row.items()))
+        if end in PREFIXES:
+            hashes[end] = h.hexdigest()
+    return hashes
+
+
+def check(s):
+    fingerprints = digests(s)
+    for n, digest in PREFIXES.items():
+        if n <= len(s.rows):
+            assert fingerprints[n] == digest, f"Ordered matrix mismatch at {n}"
+    assert len(s.rows) in fingerprints, "Unregistered matrix length"
+    print("Ordered matrix SHA-256 PASS", len(s.rows), fingerprints[len(s.rows)], flush=True)

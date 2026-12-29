@@ -39,7 +39,9 @@ Omit `--refined` to search the first system instead. The search verifies its res
 | Derive the five rows and check them against the displayed coefficients | .venv/bin/python -I -B beta64/run_checks.py --short | Reconstructed tables PASS |
 | Rebuild the programs, the integer bounds and the assignment exclusions | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
 
-The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 159,814 inequalities. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,309 of the 28,676 additions. Expect `PASS at beta=6.4, strict lower bound 0.50210852911363`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the distinction between the two lists.
+The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 159,814 inequalities. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,309 of the 28,676 additions. Expect `PASS at beta=6.4, strict lower bound 0.50219845060722`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the distinction between the two lists.
+
+The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all six digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
 
 Optional numerical search requires SciPy 1.17.0 in addition to NumPy. A fresh fit need not return identical multipliers. It must pass integer verification before an archive can be saved.
 

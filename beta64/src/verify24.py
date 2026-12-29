@@ -13,7 +13,10 @@ from decimal import Decimal as Dec,getcontext
 getcontext().prec=46
 def dec(a):return Dec(a.numerator)/Dec(a.denominator)
 def price(s,tag):
- a=read('dual'+tag);n=len(s.eq)
+ return pair_price(s,tag,read('dual'+tag))
+
+def pair_price(s,tag,a):
+ n=len(s.eq)
  assert len(a)==n+1+len(s.rows) and all(type(v)is int for v in a)
  assert s.onevec=={s.one:1} and min(a[n+1:])>=0
  q=[0]*len(s.k);entries=0

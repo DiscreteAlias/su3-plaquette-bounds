@@ -11,7 +11,11 @@ from pathlib import Path
 import elementary27 as el
 import sectors27,local_sign27
 def check2(s,name):
-    a=read('dual'+name);e=len(s.eq)
+    return pair_weights(s,name,read('dual'+name))
+
+def pair_weights(s,name,a):
+    e=len(s.eq)
+    assert len(a) == e+1+len(s.rows)
     assert min(a[e+1:])>=0 and all(type(i) is int for i in a)
     out=[0]*len(s.k)
     for row,weight in zip(s.eq+[s.onevec]+s.rows,a,strict=True):

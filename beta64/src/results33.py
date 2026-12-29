@@ -1,20 +1,41 @@
 """Integer checks on successive prefixes of the augmented comparison list."""
 from copy import copy
 from fractions import Fraction as Q
-from graph19 import read
+from graph19 import read, index_files
+import bind33
 import verify24
 import verify27
 
-CHECKPOINTS = (('joint33', 153767, '0.50153090475060'), ('first33', 151386, '0.50159516875173'), ('active33', 153774, '0.50210852911363'))
+CHECKPOINTS = (('joint33', 153767, '0.50153090475060'), ('first33', 151386, '0.50159516875173'), ('active33', 153774, '0.50210852911363'), ('minor33', 159814, '0.50219845060722'))
+
+
+def negative_controls(state, weights):
+    """Both evaluators must reject a wrong length and a negative inequality price."""
+    wrong_sign = weights.copy()
+    wrong_sign[len(state.eq)+1] = -1
+    for bad in (weights[:-1], wrong_sign):
+        for evaluate in (verify24.pair_price, verify27.pair_weights):
+            try:
+                evaluate(state, "negative control", bad)
+            except AssertionError:
+                continue
+            raise ArithmeticError("Invalid price vector accepted")
+    print("Rejected truncated and negative inequality prices", flush=True)
 
 
 def verify(s):
     assert len(s.rows) == 159814 and len(s.eq) == 10570 and len(s.k) == 46052
+    bind33.check(s)
+    archived = {key for key in index_files() if key.startswith('dual')}
+    expected = {'dualgoodx32.json'} | {'dual'+tag+'.json' for tag, _, _ in CHECKPOINTS}
+    assert len(expected) == 1+len(CHECKPOINTS) and archived == expected
+    print("All archived duals accounted for", len(archived), flush=True)
     best = Q("0.50138151809077")
     for tag, end, floor in CHECKPOINTS:
         state = copy(s)
         state.rows = s.rows[:end]
         state.tags = s.tags[:end]
+        assert end in bind33.PREFIXES and len(state.rows) == end
         a = read('dual'+tag)
         assert len(a) == 10571+end and all(type(x) is int for x in a)
         assert min(a[10571:]) >= 0
@@ -28,4 +49,5 @@ def verify(s):
         print("Positive prices on new rows", sum(v > 0 for v in a[10571+131138:]))
         print("Verified at 32/5", tag, floor, flush=True)
     assert CHECKPOINTS
+    negative_controls(state, a)
     print("PASS at beta=6.4, strict lower bound", CHECKPOINTS[-1][2])
