@@ -53,10 +53,17 @@ The [search](../refit.py) works in the dual. It leaves the measured coordinates 
 
 The active search frees every positive old price and all 22,636 additions through the four-path profiles. Its exact ratio is $39437077297258219735001/100000000000704124850912$. The follow-up stage uses the numerical trial from the first partial search to propose 5,210 more comparisons and select 990 old rows for release. The all-row stage frees every multiplier on that 158,984-row list. The minor search starts from the active prices, releases 1,178 additional old rows selected using that trial and includes all 830 new two-by-two comparisons. These numerical trials are used only to choose directions and prices. They are not certified feasible assignments.
 
-The initial partial and active numerical searches returned unknown status. We round proposed multipliers to integers and repair any positive unwanted column totals using exact multiples of the existing comparisons and equalities. The [two integer calculations](../src/results33.py) check the final weights from scratch with the [same upward rounding rule](../README.md#how-the-original-lower-bound-is-certified) as in the original program. For the first partial refit they give
+The initial partial, active and principal-minor searches returned unknown status. We round proposed multipliers to integers and repair any positive unwanted column totals using exact multiples of the existing comparisons and equalities. The [two integer calculations](../src/results33.py) check the final weights from scratch with the [same upward rounding rule](../README.md#how-the-original-lower-bound-is-certified) as in the original program. For the first partial refit they give
 
 $$
 y\ge\frac{39064029268688456063137}{100000000001481473446238}.
 $$
 
 The joint partial refit gives $y\ge39017329988758623803787/10^{23}$. These are feasible dual witnesses. The calculations do not establish optimality. The Wilson measure interpretation requires the analytic hypotheses of the [underlying comparisons](README.md).
+
+
+### The fit with principal minors
+
+All 830 added minor comparisons and all seven new tensor tests have positive prices in this certificate. Its integer lower ratio is $39502421329789995527617/100000000001939230740048$. The resulting strict bound is $u_L>0.50219845060722$. Multiple blocks changed at once, so the gain cannot be attributed to one family alone.
+
+The first elimination left a positive coefficient in a cell of the tail charge. The energy comparison in [pair19.py](../src/pair19.py) bounds the total tail charge. The equality summing its cells then bounds the individual cells since they are nonnegative. Repeating the equality pass after the inequality pass makes this elimination available. Each update changes a multiplier by an integer multiple of the largest absolute coefficient of its row, so it shifts all rounded contributions by exact integers. Both summations check the resulting archive from scratch and find zero positive columns outside the unit and objective.

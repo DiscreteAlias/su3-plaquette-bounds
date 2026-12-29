@@ -3,7 +3,7 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50210852911363.
+u_L(6.4)>0.50219845060722.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
@@ -30,6 +30,7 @@ The [new calculation](proofs/repricing33.md) adds 28,676 indexed comparisons to 
 | Joint partial refit | 153,767 | 115,648 | 0.50153090475060 |
 | First partial refit | 151,386 | 112,653 | 0.50159516875173 |
 | Active prices and seven tensor tests | 153,774 | 111,936 | 0.50210852911363 |
+| Partial refit with all 830 added minors | 159,814 | 119,673 | 0.50219845060722 |
 
 The first and joint partial searches free different subsets of the original multipliers. The larger list therefore need not yield the larger certified value. Each certificate applies to the entire augmented system by giving the remaining rows weight zero. [The exact checks](src/results33.py) recompute every column twice. All columns other than the unit and objective have nonpositive totals after upward rounding.
 
@@ -94,3 +95,7 @@ This interval refers only to the original list. The upper endpoint gives no uppe
 ## Data layout
 
 The [certificate archive](data/certificate.zip) contains the old weights, rational vector, binary corner distribution and two original unpriced inequalities. The [coordinates archive](data/coordinates.zip) contains the original coordinate dictionary and incoming example. The [new directions](data/repricing33.zip), [follow-up directions](data/follow33.zip), [initial integer prices](data/prices33.zip), [refined prices](data/refined33.zip) and [shared source directions](../beta6/directions.zip) preserve the refit. Exact integer numerators can exceed ordinary spreadsheet precision. The [five tables](separators) allow inspection without loading the complete model. File numbers in source module names identify stages of the calculation.
+
+## Refit archives
+
+- [Partial refit with all 830 added minors](data/dualminor33.zip) on 159,814 inequalities certifies $u_L>0.50219845060722$.

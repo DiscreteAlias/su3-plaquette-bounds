@@ -13,6 +13,8 @@ import numpy as np
 from scipy.optimize._highspy._core import _Highs as Highs
 import replay
 import challenge33
+import bind33
+import verify24, verify27
 from graph19 import read
 from newbase import t, delta
 
@@ -44,14 +46,17 @@ def repair(s, weights):
             steps.append((i, sign, new))
             roots.update(new)
 
-    for _ in range(20):
-        start = len(roots)
-        for i, row in enumerate(s.eq):
-            coeff = [v for j, v in row.items() if j not in roots]
-            if coeff and not min(coeff) < 0 < max(coeff):
-                extend(i, 1 if max(coeff) < 0 else -1)
-        if len(roots) == start:
-            break
+    def extend_equations():
+        for _ in range(20):
+            start = len(roots)
+            for i, row in enumerate(s.eq):
+                coeff = [v for j, v in row.items() if j not in roots]
+                if coeff and not min(coeff) < 0 < max(coeff):
+                    extend(i, 1 if max(coeff) < 0 else -1)
+            if len(roots) == start:
+                break
+
+    extend_equations()
     for sweep in range(3):
         start = len(roots)
         for k, row in enumerate(s.rows):
@@ -61,6 +66,10 @@ def repair(s, weights):
                 extend(k + e + 1, 1)
         if all(j in roots or v <= 0 for j, v in enumerate(q)) or len(roots) == start:
             break
+    # The energy inequality can cover a total only after the first
+    # pass through the equations. Its cell sums are then available too.
+    if any(v > 0 and j not in roots for j, v in enumerate(q)):
+        extend_equations()
     for i, sign, new in reversed(steps):
         if max(q[j] for j in new) <= 0:
             continue
@@ -192,7 +201,10 @@ def main():
          "follow": 158984, "all": 158984, "minor": 159814}[args.stage]
     s.tags = s.tags[:n]
     s.rows = s.rows[:n]
+    bind33.check(s)
     weights = search(s, args.stage)
+    y = verify24.pair_price(s, args.stage, weights)
+    assert y == verify27.pair_weights(s, args.stage, weights)
     with ZipFile(args.output, 'x') as archive:
         archive.writestr(ZipInfo('dual' + args.stage + '33.json'),
                          json.dumps(weights, separators=(',', ':')).encode(),

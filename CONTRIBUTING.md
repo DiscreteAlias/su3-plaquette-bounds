@@ -15,3 +15,13 @@ sha256sum --quiet -c beta6/SHA256SUMS
 ~~~
 
 Only tracked proof files should be in that directory. Keep trial fits elsewhere. The [reproduction guide](REPRODUCING.md) lists the tests by coupling.
+
+For the calculation at 6.4, keep every released multiplier in the [checkpoint table](beta64/README.md) and the [integer replay](beta64/src/results33.py). A new program length needs its own [ordered matrix digest](beta64/src/bind33.py). The replay checks every archived dual and tests damaged inputs. Refresh both the 6.4 and shared geometry file hashes from the repository root with a clean source tree.
+
+~~~sh
+find beta64 certificates/conditional/prior/archive/adjacent/src -type f ! -name SHA256SUMS ! -name '*.pyc' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > beta64/SHA256SUMS
+sha256sum --quiet -c beta6/SHA256SUMS beta64/SHA256SUMS
+log=$(mktemp)
+python3 -I -B beta64/run_checks.py > "$log"
+python3 -I -B -S beta64/check_claim.py "$log"
+~~~
