@@ -4,6 +4,7 @@ from fractions import Fraction as Q
 from graph19 import read, index_files
 import bind33
 import layer35
+import solution36
 import verify24
 import verify27
 
@@ -18,6 +19,8 @@ CHECKPOINTS = (
     ('early34', 165301, '0.50224126856269'),
     ('cube34', 165453, '0.50234085921456'),
     ('block35', 170833, '0.50248147720298'),
+    ('direct36', 170834, '0.50248205622270'),
+    ('measure36', 170835, '0.50248342584122'),
 )
 
 
@@ -36,7 +39,7 @@ def negative_controls(state, weights):
 
 
 def verify(s):
-    assert len(s.rows) == layer35.END and len(s.eq) == 10570 and len(s.k) == 46052
+    assert len(s.rows) == layer35.END+2 and len(s.eq) == 10570 and len(s.k) == 46052
     bind33.check(s)
     archived = {key for key in index_files() if key.startswith('dual')}
     expected = {'dualgoodx32.json'} | {'dual'+tag+'.json' for tag, _, _ in CHECKPOINTS}
@@ -81,6 +84,13 @@ def verify(s):
             assert counts == [151556, 26, 221, 128, 74, 205, 20, 52, 1164, 0, 3256]
             assert sum(counts) == 156702 and sum(counts[1:]) == 5146
             print("Block refit, positive prices by group", counts, flush=True)
+        if tag in ('direct36', 'measure36'):
+            direct = tag == 'direct36'
+            num = 39708511482860067266910 if direct else 39709506755438721868206
+            assert y == Q(num, 100000000000623779418343)
+            assert a[-1] > 0 and (direct or a[-2] == 0)
+            assert sum(w > 0 for w in a[10571:]) == (156702 if direct else 156701)
+            assert Q(floor) > solution36.OLD_UPPER
         lower = verify24.t[0]+verify24.delta[0]*y
         assert lower > Q(floor) > best
         assert int(lower * 10**14) == Q(floor)*10**14
@@ -89,4 +99,5 @@ def verify(s):
         print("Verified at 32/5", tag, floor, flush=True)
     assert CHECKPOINTS
     negative_controls(state, a)
+    solution36.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
     print("PASS at beta=6.4, strict lower bound", CHECKPOINTS[-1][2])

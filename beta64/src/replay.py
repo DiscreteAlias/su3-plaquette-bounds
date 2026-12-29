@@ -185,11 +185,13 @@ if __name__ == "__main__":
     crosscheck34.check(state)
     import layer35
     layer35.append(state)
-    results33.verify(state)
     import follow35
     follow35.check(state.k)
     import cone36
     cone36.previous(state.k)
     import benchmark36
     benchmark36.previous(state)
+    import solution36
+    solution36.append(state)
+    results33.verify(state)
     print("FOUR PATHS PASS", flush=True)

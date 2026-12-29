@@ -56,9 +56,9 @@ Omit `--refined` to search the first system instead. The search verifies its res
 | [Trial before the simultaneous fit and two further tests](beta64/proofs/follow35.md) | .venv/bin/python -I -B beta64/src/follow35.py | Refit trial, two separate positive matrices and one negative joint test PASS |
 | Rebuild the programs, the integer bounds and the assignment exclusions | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
 
-The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 inequalities. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `PASS at beta=6.4, strict lower bound 0.50248147720298`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
+The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 original inequalities, followed by two supporting inequalities for the full one-face program. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `PASS at beta=6.4, strict lower bound 0.50248342584122`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
 
-The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all thirteen digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
+The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all fourteen prefix digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
 
 The [exact benchmark](beta64/proofs/benchmark36.md) is checked during the full replay. Expect `Earlier LP feasible with all 170833 rows, score below 0.50248153281360 PASS`. To regenerate a rational point from the signed trial using SciPy 1.17.0, choose a new output path and run
 
@@ -78,6 +78,31 @@ Optional numerical search requires SciPy 1.17.0 in addition to NumPy. A fresh fi
 Use `--stage joint` for the second partial refit. The `active` search frees every positive price in the old certificate and includes the seven new tensor tests. The `follow` search uses the first certificate as a starting point and adds 5,210 adaptive tests. Use `--stage all --time-limit 1800` to release every multiplier on that 158,984-row list with the original time budget. The published run reached the time limit after 94 iterations. Only the final integer weights are needed for verification. Use `--stage minor` for the restricted search from the active prices with all 830 additional principal-minor comparisons. The `project` stage starts with the prices from `all` and performs a restricted refit including the 830 original minor tests and 987 updated comparisons. Search runtime depends on the machine. The public verifier uses the stored integer weights and needs no SciPy.
 
 Use `--stage early` for the partial cube refit and `--stage cube` for all 165,453 rows with no fixed prices. Use the default `--stage block` for all 170,833 rows with no fixed prices. The earlier unrestricted cube search reached the limit of 125 iterations. Search precision affects the proposed multipliers. The verifier uses exact integer arithmetic on the full rows. All stages use the same two integer checks at the end. There is no need to install the solver for a replay.
+
+### Joint moment search at 6.4
+
+The full replay checks the [two-sided result](beta64/proofs/solution36.md) with integer and rational arithmetic. Expect the following two lines before the final conditional lower bound.
+
+~~~text
+0.50248342584122 < joint minimum < 0.50248348788262 PASS
+0.00000189302762 < gain in minimum < 0.00000201067964 PASS
+~~~
+
+The [saved numerical trial](beta64/search/trial36.npz) preserves all original and atomic values, all matching prices and the atom locations and directions. To regenerate the certificates from it with SciPy 1.17.0, use a fresh output path. The thread limits apply to both numerical programs in the current shell.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python -I -B beta64/polish36.py beta64/search/trial36.npz restored.zip
+~~~
+
+To repeat the optional search from scratch, use
+
+~~~sh
+.venv/bin/python -I -B beta64/solve36.py trial.npz
+.venv/bin/python -I -B beta64/polish36.py trial.npz joint.zip
+~~~
+
+Both programs rebuild the original 170,833-row system. The first saves the floating-point solution, prices and candidate atoms. At 128 iterations the solver took about 48 minutes on the reference machine and stopped at the iteration limit. The second program tries to construct both exact lower certificates and a joint feasible point. It writes the seven entries in the [published archive](beta64/data/moments36.zip). Variations in numerical libraries may change the solution or prevent successful repair. Keep new trial archives outside the data directory. The published replay checks the archived certificates without SciPy, a saved solver session or a numerical optimality assumption.
 
 Two independent local calculations check finite representation modes through height 399 and the rational estimates used in the [high-mode argument](beta64/proofs/geometric.md).
 
