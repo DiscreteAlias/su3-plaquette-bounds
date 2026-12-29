@@ -11,3 +11,15 @@ verified = re.findall(r"^PASS at beta=6, strict lower bound (0\.\d{14})$", log, 
 if len(reported) != 1 or reported != verified:
     raise SystemExit(f"README bound {reported} disagrees with replay {verified}")
 print("Public table matches the reproduced bound", verified[0])
+
+# Use the replayed floor as input to the finite-volume pressure comparison.
+from fractions import Fraction
+import runpy
+
+folder = root / "pressure"
+support = runpy.run_path(str(folder / "pressure.py"))
+if Fraction(verified[0]) < support["u6"]:
+    raise SystemExit("Pressure comparison requires a larger lower bound at six")
+support["main"]()
+for name in ("check_pointwise.py", "check_envelopes.py"):
+    runpy.run_path(str(folder / name), run_name="__main__")

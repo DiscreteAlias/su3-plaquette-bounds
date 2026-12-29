@@ -7,6 +7,18 @@ python3 -m venv .venv
 .venv/bin/python -m pip install numpy==2.3.5
 ~~~
 
+## Pressure and volume estimates
+
+Run these three independent constant checks using the standard library.
+
+~~~sh
+python3 -I -B -S pressure/pressure.py
+python3 -I -B -S pressure/check_pointwise.py
+python3 -I -B -S pressure/check_envelopes.py
+~~~
+
+The [spectral check](pressure/pressure.md) uses the stated lower bound at six. CI also checks that the six-coupling replay supplies that input. The [polynomial check](pressure/pointwise.md) verifies relative errors at the two couplings by exact subdivision. The [volume check](pressure/envelopes.md) verifies upper and lower Haar integrals for the spanning-tree estimate. None computes a four-dimensional partition sum or certifies differentiability of the limiting pressure.
+
 ## Coupling six, regenerated lower certificate
 
 The [calculation at six](beta6/README.md) uses shared source code from both historical directories. Keep the repository layout intact.
