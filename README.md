@@ -7,7 +7,7 @@ Consider the isotropic Wilson measure on a four-dimensional periodic hypercube o
 | Coupling | Conditional lower bound with a public replay | Open target, approximately | Evidence |
 |---|---:|---:|---|
 | $6$ | $u_L>0.47341199936331$ | 0.48544515497825 | [Regenerated certificates](beta6/README.md) · [Original five rounds](certificates/README.md) |
-| $32/5=6.4$ | $u_L>0.50222392044256$ | 0.52776954201452 | [Repriced certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
+| $32/5=6.4$ | $u_L>0.50224126856269$ | 0.52776954201452 | [Cube certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
 
 The verifiers reconstruct finite inequalities and check their arithmetic. Applying the results to the Wilson measure depends on the transfer, spectral, reflection and marginal arguments. **Those mathematical steps are open for review.** Neither row reaches the proposed target $t+72t^5t'$, where $t=(\log\int e^{\beta \operatorname{Re}\operatorname{Tr}(U)/3}\,dU)'$.
 
@@ -28,13 +28,13 @@ python3 -I -B beta6/run_checks.py
 python3 -I -B beta64/run_checks.py
 ~~~
 
-At 6.4 the quick check evaluates five explicit inequalities. The full replay rebuilds the original model and the 160,801-row extension, checks the lower certificates and exhibits violations by the original model's feasible vector. Neither coupling requires an optimizer for verification.
+At 6.4 the quick check evaluates five explicit inequalities. The full replay rebuilds the original model and the 165,453-row extension, checks the lower certificates and exhibits violations by the original model's feasible vector. Neither coupling requires an optimizer for verification.
 
 ## A second approach through pressure
 
-Write $p_L(b)=\log Z_L(b)/(6L^4)$ with the unnormalized Wilson weights. The [spectral comparison](pressure/pressure.md) and the conditional certificate at six give $p_L(6.4)-p_L(6)>0.19137815522468$. The sufficient threshold $0.211108$ remains open. This argument does not increase the table's lower bound at 6.4.
+Write $p_L(b)=\log Z_L(b)/(6L^4)$ with the unnormalized Wilson weights. The [spectral comparison](pressure/pressure.md) and the conditional certificate at six give $p_L(6.4)-p_L(6)>0.19137815522468$. The [curvature comparison](pressure/curvature.md) raises that to 0.19183232080514. Using the color operators on incident faces in the [joint comparison](pressure/color_curvature.md) gives **0.19204366940588**. The goal of 0.211108 is open. The same curvature estimate would already prove the plaquette target at 6.4 given an increment of at least 0.208503789.
 
-A [finite-volume comparison](pressure/pointwise.md) gives pointwise intervals converging to the two one-sided pressure derivatives. [Including all smaller boxes](pressure/envelopes.md) brackets the infimum of the pressure increment over even $L\ge4$ within $3.87490/n$ using finite pressures through side $n$. The analytic arguments are open for review. The checkers certify numerical constants. The required large partition functions have yet to be evaluated.
+A [finite-volume comparison](pressure/pointwise.md) gives pointwise intervals converging to the two one-sided pressure derivatives. [Including all smaller boxes](pressure/envelopes.md) brackets the infimum of the pressure increment over even $L\ge4$ within $3.87490/n$ using finite pressures through side $n$. The [inverse curve](pressure/inverse.md) converges uniformly in coupling with error below $11.064/\sqrt n$ on the restricted coupling interval. Differentiability of the limiting pressure at 6.4 is open. The analytic arguments are open for review. The checkers certify numerical constants. The required large partition functions have yet to be evaluated.
 
 ## What changes at 6.4
 
@@ -43,6 +43,8 @@ Four spatial paths meet one marked link. Comparing paths separately can let each
 A [second candidate](beta64/README.md#what-the-witness-establishes) passes the original 131,138 tests at $u\simeq0.50295197378$. Its arm masks and corner bits admit an ordinary joint distribution. A [109-coordinate comparison](beta64/separators/tensor33.tsv) excludes it for every choice of hidden transfers at fixed measured coordinates. The demand exceeds the supply by 5.86%. A [three-entry check](beta64/separators/minor33.tsv) also suffices. A required two-by-two reflection matrix has negative determinant. Neither candidate gives an upper bound on the physical plaquette.
 
 Repricing 10,836 directions from six at $32/5$ finds 378 further violations of this assignment. The [expanded calculation](beta64/proofs/repricing33.md) includes the two earlier unpriced exclusions and new inequalities for conditional arm probabilities, shared output masses and signed transfers. It lifts the certified floor from 0.50138151809077 to 0.50222392044256. One search freed every multiplier on 158,984 inequalities. Two partial refits tested 830 additional principal-minor comparisons and then 987 [updated directions](beta64/proofs/repricing33.md#updating-two-coordinate-directions). Whether different marginals could attain the rejected value remains open.
+
+The [cube extension](beta64/proofs/layer34.md) tests all six faces on the same twelve links. Three [conditional comparisons](beta64/proofs/cube34.md) exclude the old assignment for any choice of the 144 cube probabilities at fixed neighboring marginals. A [separate example](beta64/proofs/cubeall34.md) passes every individual face profile and fails when all six populations share one output state. The numerical search also frees the neighboring marginals.
 
 ## What changes at six
 

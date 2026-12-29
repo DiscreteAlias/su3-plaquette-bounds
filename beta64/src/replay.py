@@ -180,5 +180,8 @@ if __name__ == "__main__":
     import challenge33, crosscheck33, results33
     challenge33.append(state)
     crosscheck33.crosscheck(state)
+    import layer34, crosscheck34
+    layer34.append(state)
+    crosscheck34.check(state)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)

@@ -3,6 +3,7 @@ from copy import copy
 from fractions import Fraction as Q
 from graph19 import read, index_files
 import bind33
+import layer34
 import verify24
 import verify27
 
@@ -14,6 +15,7 @@ CHECKPOINTS = (
     ('minor33', 159814, '0.50219845060722'),
     ('all33', 158984, '0.50222066402605'),
     ('project33', 160801, '0.50222392044256'),
+    ('early34', 165301, '0.50224126856269'),
 )
 
 
@@ -32,7 +34,7 @@ def negative_controls(state, weights):
 
 
 def verify(s):
-    assert len(s.rows) == 160801 and len(s.eq) == 10570 and len(s.k) == 46052
+    assert len(s.rows) == layer34.END and len(s.eq) == 10570 and len(s.k) == 46052
     bind33.check(s)
     archived = {key for key in index_files() if key.startswith('dual')}
     expected = {'dualgoodx32.json'} | {'dual'+tag+'.json' for tag, _, _ in CHECKPOINTS}
@@ -57,6 +59,11 @@ def verify(s):
         assert y == verify27.check2(state, tag)
         if tag == 'project33':
             assert y == Q(1718301291978238501901, 4347826086980032722894)
+        if tag == 'early34':
+            assert y == Q(39533536416147211490441, 100000000485324992698357)
+            edges = [160801, 161043, 161483, 161896, 165301]
+            assert [sum(w > 0 for w in a[10571+i:10571+j])
+                    for i, j in zip(edges, edges[1:])] == [242, 440, 327, 3348]
         lower = verify24.t[0]+verify24.delta[0]*y
         assert lower > Q(floor) > best
         assert int(lower * 10**14) == Q(floor)*10**14
