@@ -5,3 +5,4 @@ certificates/** -text
 *.gz binary
 beta64/** -text
 mixed6/** -text
+beta6/** -text

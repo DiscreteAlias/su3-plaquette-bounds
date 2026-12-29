@@ -12,8 +12,7 @@ def event(s,kt,mark,i,j):
  def cell(v,u,b):return s.k[key(tag,v,u,b,b,g,h)if mark else key(tag,b,b,v,u,g,h)]
  p=cell(i,j,0)
  return p,[(a,b,cell(a,b,1),w[1]) for (a,b),w in sorted(weights(n,i,j).items())]
-OCT=[(2,5,'0','.4846699')]
-LOW=[(1,3,'0','.3072814')]+OCT+[(1,2,b,a)for b,a in [('.055','.22665'),('.06','.2308314'),('.075','.2431014')]]+[(2,0,b,a)for b,a in [('.01','.0351841'),('.015','.0445124'),('.02','.0523930'),('.025','.0593900'),('.03','.0656777'),('.04','.0768938'),('.05','.0867726'),('.06','.0958945'),('.07','.1040719')]]
+from crossings import LOW
 def support(s,kt,i,m,l):
  j,B,b,a=LOW[l];b=F(b);a=F(a)
  p,E=event(s,kt,m,i,j)

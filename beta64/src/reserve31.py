@@ -1,4 +1,5 @@
 """Mixed vacuum and occupied reserve on axial tests. See reserve31.md."""
+from crossings import ANTI, SINGLET
 from collections import Counter
 from fractions import Fraction as F
 from functools import lru_cache
@@ -29,8 +30,8 @@ def costs(k,q):
     if k==1:
         vac=b*ad.COST[1]+c*(ad.COST[3]+ad.COST[5])
         t=nb.t[0];six=oc.six;eight=oc.eight
-        plus=best(1/(3*b*t)if b else 0,2/(3*c*six),3*t*t,2*six,F('.06'),F('.2308314'))
-        minus=best(F(1,9*a)if a else 0,8/(9*c*eight),3*t*t,8*eight/3,F('.05'),F('.0867726'))
+        plus=best(1/(3*b*t)if b else 0,2/(3*c*six),3*t*t,2*six,F('.06'),ANTI)
+        minus=best(F(1,9*a)if a else 0,8/(9*c*eight),3*t*t,8*eight/3,F('.05'),SINGLET)
         occ=nb.floor(plus+minus,10**20)
         assert occ>=oc.coefficients(q)
     else:

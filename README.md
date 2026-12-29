@@ -6,7 +6,7 @@ Consider the isotropic Wilson measure on a four-dimensional periodic hypercube o
 
 | Coupling | Conditional lower bound with a public replay | Open target, approximately | Evidence |
 |---|---:|---:|---|
-| $6$ | $u_L>0.47236974610408$ | 0.48544515497825 | [Shared-output certificate](certificates/README.md) · [Nine-page note](certificates/Lunars-SU3-Shared-Outputs.pdf) |
+| $6$ | $u_L>0.47305255540046$ | 0.48544515497825 | [Regenerated certificate](beta6/README.md) · [Original five rounds](certificates/README.md) |
 | $32/5=6.4$ | $u_L>0.50138151809077$ | 0.52776954201452 | [Four-path certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
 
 The verifiers reconstruct finite inequalities and check their arithmetic. Applying the results to the Wilson measure depends on the transfer, spectral, reflection and marginal arguments. **Those mathematical steps are open for review.** Neither row reaches the proposed target $t+72t^5t'$, where $t=(\log\int e^{\beta \operatorname{Re}\operatorname{Tr}(U)/3}\,dU)'$.
@@ -21,13 +21,14 @@ python3 -I -B -S mixed6/check_tv.py
 python3 -I -B -S beta64/run_checks.py --quick
 ~~~
 
-For the full 6.4 replay, install NumPy as described in [REPRODUCING.md](REPRODUCING.md) and run
+For the current lower bounds, install NumPy as described in [REPRODUCING.md](REPRODUCING.md). The spectral checks and commands for each coupling are listed there. The two full multiplier replays are
 
 ~~~sh
+python3 -I -B beta6/run_checks.py
 python3 -I -B beta64/run_checks.py
 ~~~
 
-The quick check evaluates three explicit inequalities. Only the full replay reconstructs all 131,138 inequalities, verifies the final lower bound and checks a feasible vector for that finite list. No optimizer is needed.
+At 6.4 the quick check evaluates three explicit inequalities. The full replay reconstructs all 131,138 inequalities, verifies the final lower bound and checks a feasible vector for that finite list. Neither coupling requires an optimizer for verification.
 
 ## What changes at 6.4
 
@@ -36,6 +37,8 @@ Four spatial paths meet one marked link. Comparing paths separately can let each
 A [second candidate](beta64/README.md#what-the-witness-establishes) passes the final finite list at $u\simeq0.50295197378$. Its ordered arm masks and four corner bits admit an ordinary joint distribution. Two further matrix inequalities exclude these marginals once conditional reflection positivity is imposed. Those inequalities are outside the stated lower certificate. Neither candidate is an upper bound on the physical plaquette.
 
 ## What changes at six
+
+The [new calculation](beta6/README.md) uses 58,057 nonzero multipliers. It independently clears the earlier threshold $0.47301626454220$. It combines the original shared-output rows with further reflection, crossing and path comparisons evaluated at six. Two integer checks give the same first 17 decimal places after charging every positive residual. The original [nine-page note](certificates/Lunars-SU3-Shared-Outputs.pdf) covers the earlier bound $0.47236974610408$.
 
 The original [analytical review](certificates/review/analytic/review.md) and the five-round certificate are preserved. A separate [mixed-reflection test](mixed6/README.md) gives a quantitative obstruction to repairing an example by changing the six-face table alone. The two projected distributions must move by a combined total variation greater than 0.05531930. This is a statement about that example and a specified set of tests.
 
@@ -69,3 +72,5 @@ This work was developed with AI assistance. The arithmetic checks share parts of
 [Guo, Li, Yang and Zhu, *Bootstrapping SU(3) lattice Yang-Mills theory*, JHEP 12 (2025) 033](https://doi.org/10.1007/JHEP12(2025)033) give relevant plaquette bounds using a Wilson-loop bootstrap. This repository makes no claim of priority or improvement over their numerical bound. A comparison requires matching normalizations, volumes and the scope of each certificate.
 
 Issues with a concrete analytic gap, a failing example or a reproducible discrepancy are welcome. For the first, please identify the equation and the orientation or label convention. For a failed replay, include the commit, Python version, command and first failing check.
+
+For updates to the numerical results, see [saving a reproducible checkpoint](CONTRIBUTING.md).

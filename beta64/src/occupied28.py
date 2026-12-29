@@ -1,4 +1,5 @@
 """One occupied central link and empty outer paths. Both signs share a high mass."""
+from crossings import ANTI, SINGLET
 from patch28 import *
 from newbase import lam,floor
 from functools import cache
@@ -11,8 +12,8 @@ def coefficients(q):
     def best(d,p,heavy,options):
         mass=Q(d,9);hi=1-mass
         return max(u*u/((v*v*mass/p if v else 0)+w*w*hi/(c*heavy)) for u,v,w in options if p or not v)
-    plus=best(3,b*t[0],six,[(2*six,0,1),(Q('.2308314'),Q('1.06'),Q('.06')),(Z0,1,1)])
-    minus=best(1,a,eight,[(8*eight/3,0,1),(Q('.0867726'),Q('1.05'),Q('.05')),(Z0,1,1)])
+    plus=best(3,b*t[0],six,[(2*six,0,1),(ANTI,Q('1.06'),Q('.06')),(Z0,1,1)])
+    minus=best(1,a,eight,[(8*eight/3,0,1),(SINGLET,Q('1.05'),Q('.05')),(Z0,1,1)])
     return floor(plus+minus,10**18)
 @cache
 def two(q):

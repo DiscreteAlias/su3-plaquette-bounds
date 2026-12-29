@@ -7,6 +7,29 @@ python3 -m venv .venv
 .venv/bin/python -m pip install numpy==2.3.5
 ~~~
 
+## Coupling six, regenerated lower certificate
+
+The [calculation at six](beta6/README.md) uses shared source code from both historical directories. Keep the repository layout intact.
+
+~~~sh
+sha256sum --quiet -c beta6/SHA256SUMS beta64/SHA256SUMS
+python3 -B certificates/run_checks.py --integrity-only
+python3 -I -B -S beta6/finite.py
+python3 -I -B -S beta6/tail.py
+.venv/bin/python -I -B beta6/run_checks.py
+~~~
+
+The first two Python programs in `beta6/` check the spectral constants over finite and unbounded heights respectively. The last rebuilds 44,720 columns, 12,602 equations and 69,519 inequalities. It checks the matrix hash and applies both integer verifiers. Expect `PASS at beta=6, strict lower bound 0.47305255540046` and a separate confirmation of 0.47301626454220. The full commands take several minutes. Only the row generation needs NumPy.
+
+To search for new prices, install SciPy in the same environment and specify a fresh output filename. This optional computation can take much longer.
+
+~~~sh
+.venv/bin/python -m pip install scipy==1.17.0
+.venv/bin/python -I -B beta6/refit.py new-six.zip
+~~~
+
+The search verifies its result against 0.47301626454220 before saving. Search results can depend on solver and platform. The checked-in multiplier archive fixes the exact proof used for the public result.
+
 ## Coupling 6.4
 
 | Scope | Command | Last success line |

@@ -26,6 +26,31 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: python3 -B certificates/run_checks.py --independent --history
 
+  coupling-six:
+    name: Regenerated bound at six
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check the inputs and spectral bounds at six
+        run: |
+          sha256sum --quiet -c beta6/SHA256SUMS beta64/SHA256SUMS
+          python3 -B certificates/run_checks.py --integrity-only
+          python3 -I -B -S beta6/finite.py
+          python3 -I -B -S beta6/tail.py
+      - name: Rebuild and check both integer pairings
+        shell: bash
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --only-binary=:all: numpy==2.3.5
+          .venv/bin/python -I -B beta6/run_checks.py | tee "$RUNNER_TEMP/six.log"
+          python3 -I -B -S beta6/check_claim.py "$RUNNER_TEMP/six.log"
+
   four-paths:
     name: Mixed reflection and four-path replay
     runs-on: ubuntu-24.04
