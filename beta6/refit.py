@@ -1,4 +1,5 @@
 """Optional search for fresh prices on the frozen model. Requires SciPy 1.17.0."""
+import argparse
 from pathlib import Path
 import sys
 
@@ -6,14 +7,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run_checks import build, verify, dual
 
 
-def fit(keys, eq, rows):
+def fit(keys, eq, rows, refined=False):
     import numpy as np
     from scipy.optimize._highspy._core import _Highs as Highs, HighsStatus
 
     def solver():
         h = Highs()
         opts = dict(solver="ipm", presolve="off", run_crossover="off", threads=1,
-                    ipm_iteration_limit=160, ipm_optimality_tolerance=8e-9,
+                    ipm_iteration_limit=98 if refined else 160,
+                    ipm_optimality_tolerance=6e-9 if refined else 8e-9,
                     small_matrix_value=1.001e-12)
         for name, value in opts.items():
             assert h.setOptionValue(name, value) == HighsStatus.kOk
@@ -21,7 +23,7 @@ def fit(keys, eq, rows):
 
     # Scaling affects the search only. Eliminate the normalization row
     # when exporting prices. Both exact checks work on homogeneous rows.
-    scale = 3000
+    scale = 1000 if refined else 3000
     h = solver()
     h.setOptionValue("presolve", "on")
     n = len(keys)
@@ -51,13 +53,15 @@ def fit(keys, eq, rows):
 
 
 def main():
-    if len(sys.argv) != 2:
-        raise SystemExit("Specify a new output ZIP filename")
-    output = Path(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refined", action="store_true", help="Fit the 76,270-row model")
+    parser.add_argument("output", type=Path, help="New ZIP filename")
+    args = parser.parse_args()
+    output = args.output
     if output.exists():
         raise SystemExit("Choose an unused filename")
-    program = build()
-    prices = fit(*program[:3])
+    program = build()[1 if args.refined else 0]
+    prices = fit(*program[:3], refined=args.refined)
     verify(program, prices, dual.THRESHOLD)
     dual.save(output, prices, program[-1])
     assert dual.read(output, program[-1]) == prices

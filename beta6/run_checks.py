@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 if not __debug__:
     raise SystemExit("Python assertions must be enabled")
@@ -16,7 +17,8 @@ import dual
 from inherited import reconstruct
 from beta64.src.coef19 import parameters
 
-PUBLISHED = Q("0.47305255540046")
+INITIAL = Q("0.47305255540046")
+PUBLISHED = Q("0.47341199936331")
 
 
 def keep(i, tag, row):
@@ -45,22 +47,45 @@ def additional(keys, directed):
                 assert len(row) == len(pairs) and row
                 assert all(type(j) is int and 0 <= j < len(keys) and type(a) is int
                            for j, a in pairs)
-                if keep(i, tag, row):
-                    yield row
+                yield tag, row
                 count += 1
-            assert count == 61153
+            assert count == 61153 + 10836
 
 
 def build():
     keys, eq, old, names, chosen, intervals, directed = reconstruct()
-    rows = [old[i] for i in chosen]
+    with ZipFile(HERE / "directions.zip") as z:
+        assert z.namelist() == ["selection.json", "plans.json"]
+        first, shared, other = json.loads(z.read("selection.json"))
+    for group, limit in ((first, len(chosen)), (shared, 61153), (other, len(old))):
+        assert group == sorted(set(group))
+        assert all(type(i) is int and 0 <= i < limit for i in group)
+    assert set(chosen).isdisjoint(other)
+    assert (len(first), len(shared), len(other)) == (22831, 39156, 3447)
+    initial = [old[i] for i in chosen]
+    refined = [initial[i] for i in first]
+    more = [old[i] for i in other]
     del old, names
-    rows.extend(additional(keys, directed))
-    assert len(rows) == 69519 and sum(map(len, rows)) == 1878665
-    fingerprint = dual.digest(keys, eq, rows)
-    print("Columns, equations, inequalities", len(keys), len(eq), len(rows))
-    print("Program SHA-256", fingerprint)
-    return keys, eq, rows, intervals, fingerprint
+    selected = set(shared)
+    for i, (tag, row) in enumerate(additional(keys, directed)):
+        if i < 61153:
+            if keep(i, tag, row):
+                initial.append(row)
+            if i in selected:
+                refined.append(row)
+        else:
+            if i == 61153:
+                refined.extend(more)
+            refined.append(row)
+
+    def bind(rows, count, terms):
+        assert len(rows) == count and sum(map(len, rows)) == terms
+        fingerprint = dual.digest(keys, eq, rows)
+        print("Columns, equations, inequalities", len(keys), len(eq), len(rows))
+        print("Program SHA-256", fingerprint)
+        return keys, eq, rows, intervals, fingerprint
+
+    return bind(initial, 69519, 1878665), bind(refined, 76270, 2420146)
 
 
 def verify(program, prices, required):
@@ -100,10 +125,21 @@ def negative_controls(program, prices):
 def main():
     if len(sys.argv) != 1:
         raise SystemExit("Usage: python3 -I -B beta6/run_checks.py")
-    program = build()
+    program, refined = build()
     prices = dual.read(HERE / "price.zip", program[-1])
     negative_controls(program, prices)
-    verify(program, prices, PUBLISHED)
+    verify(program, prices, INITIAL)
+    print("Initial certificate verified", dual.decimals(INITIAL, 14))
+    assert program[-1] != refined[-1]
+    try:
+        dual.read(HERE / "price.zip", refined[-1])
+    except AssertionError:
+        print("A price vector from the other model was rejected")
+    else:
+        raise ArithmeticError("Accepted a price vector for the wrong matrix")
+    prices = dual.read(HERE / "refined.zip", refined[-1])
+    negative_controls(refined, prices)
+    verify(refined, prices, PUBLISHED)
     print("PASS at beta=6, strict lower bound", dual.decimals(PUBLISHED, 14))
     print("Requested threshold verified", dual.decimals(dual.THRESHOLD, 14))
 

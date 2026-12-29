@@ -8,6 +8,7 @@ from fractions import Fraction as F
 import json
 from pathlib import Path
 import sys
+from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -165,6 +166,16 @@ def generate(source, output):
     earlier(s)
     crossings(s)
     later(s)
+    assert len(s.rows) == 61153
+    # The extra archive contains only integer/rational direction data. Use
+    # the same allowlisted generators, coupling, keys and outward rounding.
+    with ZipFile(HERE / "directions.zip") as z:
+        plans = json.loads(z.read("plans.json"))
+    for name, plan in plans:
+        start = len(s.rows)
+        GENERATORS[name].append(s, plan)
+        assert len(s.rows) == start + len(plan)
+    assert len(s.rows) == 61153 + 10836
     # The two systems number columns differently. Match exact names, including
     # the ordered exterior data. A missing key is a hard failure.
     index = {i: dst[key] for key, i in s.k.items() if key in dst}

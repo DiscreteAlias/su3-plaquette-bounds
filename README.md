@@ -6,7 +6,7 @@ Consider the isotropic Wilson measure on a four-dimensional periodic hypercube o
 
 | Coupling | Conditional lower bound with a public replay | Open target, approximately | Evidence |
 |---|---:|---:|---|
-| $6$ | $u_L>0.47305255540046$ | 0.48544515497825 | [Regenerated certificate](beta6/README.md) · [Original five rounds](certificates/README.md) |
+| $6$ | $u_L>0.47341199936331$ | 0.48544515497825 | [Regenerated certificates](beta6/README.md) · [Original five rounds](certificates/README.md) |
 | $32/5=6.4$ | $u_L>0.50138151809077$ | 0.52776954201452 | [Four-path certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
 
 The verifiers reconstruct finite inequalities and check their arithmetic. Applying the results to the Wilson measure depends on the transfer, spectral, reflection and marginal arguments. **Those mathematical steps are open for review.** Neither row reaches the proposed target $t+72t^5t'$, where $t=(\log\int e^{\beta \operatorname{Re}\operatorname{Tr}(U)/3}\,dU)'$.
@@ -38,7 +38,7 @@ A [second candidate](beta64/README.md#what-the-witness-establishes) passes the f
 
 ## What changes at six
 
-The [new calculation](beta6/README.md) uses 58,057 nonzero multipliers. It independently clears the earlier threshold $0.47301626454220$. It combines the original shared-output rows with further reflection, crossing and path comparisons evaluated at six. Two integer checks give the same first 17 decimal places after charging every positive residual. The original [nine-page note](certificates/Lunars-SU3-Shared-Outputs.pdf) covers the earlier bound $0.47236974610408$.
+The [first reconstruction](beta6/README.md) reached $0.47305255540046$, independently clearing the earlier threshold $0.47301626454220$. A second fit uses 10,836 new directions selected against trial solutions, including joint reflection and space–time comparisons. It reaches $0.47341199936331$. Both certificates are checked from the same underlying probability tables. For each, two integer checks agree through 17 decimal places after charging positive residuals. The original [nine-page note](certificates/Lunars-SU3-Shared-Outputs.pdf) covers the earlier bound $0.47236974610408$.
 
 The original [analytical review](certificates/review/analytic/review.md) and the five-round certificate are preserved. A separate [mixed-reflection test](mixed6/README.md) gives a quantitative obstruction to repairing an example by changing the six-face table alone. The two projected distributions must move by a combined total variation greater than 0.05531930. This is a statement about that example and a specified set of tests.
 
