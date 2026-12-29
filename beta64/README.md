@@ -3,7 +3,7 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50234085921456.
+u_L(6.4)>0.50248147720298.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
@@ -23,6 +23,10 @@ The short calculation derives five explicit inequalities and reproduces their ta
 ## Local moment tests
 
 The [block extension](proofs/layer35.md) adds 5,380 rows. The [data](data/blocktests35.zip) include the profiles, rounded trial and an exact local example. The replay checks both sign tables, all 221 cube transition rows by a separate formula, and a strict obstruction on 1,167 neighboring coordinates. The earlier lower certificates extend with zero prices on additional rows.
+
+The [unrestricted block refit](data/blockprice35.zip) uses 170,833 inequalities, 10,570 equations and one normalization. All 181,404 multipliers can readjust subject to the inequality signs. The 45,967 nonempty columns include the cube masses, neighboring marginals and transfer terms. No trial value is fixed.
+
+HiGHS reached its 125-iteration limit. The reported relative primal-dual gap was 1.018e-06. It omitted 158,781 small matrix entries from the floating-point search. Both integer verifiers use the full matrix. Directed correction gives $y=39708090721267143796035/99999999999845288050306$ with no positive auxiliary residual. The certified result uses 156,702 positive inequality prices, including 5,146 of the 5,380 additions. See the [breakdown](proofs/layer35.md) and the separate [one-face moment enclosure](proofs/boundary35.md).
 
 ## Testing a shared cube
 
@@ -50,6 +54,7 @@ The [new calculation](proofs/repricing33.md) adds 29,663 indexed comparisons to 
 | Updated two-coordinate tests | 160,801 | 146,905 | 0.50222392044256 |
 | Partial refit with conditional cube profiles | 165,301 | 151,247 | 0.50224126856269 |
 | Every multiplier free with all six faces | 165,453 | 151,556 | 0.50234085921456 |
+| Every multiplier free with block moment tests | 170,833 | 156,702 | 0.50248147720298 |
 
 The [160,801-row certificate](proofs/repricing33.md#updating-two-coordinate-directions) uses all 1,817 principal-minor comparisons and 10,680 repriced directions. The [158,984-row search](proofs/repricing33.md#releasing-every-multiplier-on-158984-rows) freed every multiplier and stopped at the time limit. The lists of 159,814 and 160,801 inequalities were tested with partial refits. Their values depend on which older weights were allowed to change. Each certificate applies to the entire augmented system by giving the remaining rows weight zero. [The exact checks](src/results33.py) recompute every column twice. All columns other than the unit and objective have nonpositive totals after upward rounding.
 
@@ -123,3 +128,4 @@ The [certificate archive](data/certificate.zip) contains the old weights, ration
 - [Updated two-coordinate tests](data/dualproject33.zip) on 160,801 inequalities certifies $u_L>0.50222392044256$.
 - [Partial cube refit](data/cubeprice34.zip) on 165,301 inequalities certifies $u_L>0.50224126856269$.
 - [Unrestricted cube refit](data/cubeallprice34.zip) on 165,453 inequalities certifies $u_L>0.50234085921456$.
+- [Unrestricted block refit](data/blockprice35.zip) on 170,833 inequalities certifies $u_L>0.50248147720298$.
