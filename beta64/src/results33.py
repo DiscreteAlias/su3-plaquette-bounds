@@ -16,6 +16,7 @@ CHECKPOINTS = (
     ('all33', 158984, '0.50222066402605'),
     ('project33', 160801, '0.50222392044256'),
     ('early34', 165301, '0.50224126856269'),
+    ('cube34', 165453, '0.50234085921456'),
 )
 
 
@@ -64,6 +65,14 @@ def verify(s):
             edges = [160801, 161043, 161483, 161896, 165301]
             assert [sum(w > 0 for w in a[10571+i:10571+j])
                     for i, j in zip(edges, edges[1:])] == [242, 440, 327, 3348]
+        if tag == 'cube34':
+            assert y == Q(6600984437893148766376, 16666666666620378116035)
+            edges = [0, 131138, 141974, 141976, 151386, 153767, 153774, 158984, 159814,
+                     160801, 161043, 161483, 161896, 165301, 165400, 165452, 165453]
+            counts = [sum(w > 0 for w in a[10571+i:10571+j]) for i, j in zip(edges, edges[1:])]
+            assert counts == [117583, 10680, 2, 9349, 2375, 7, 5155, 830, 987, 240, 440, 413, 3345, 99, 50, 1]
+            assert sum(counts) == 151556
+            print("Unrestricted refit, positive prices by block", counts, flush=True)
         lower = verify24.t[0]+verify24.delta[0]*y
         assert lower > Q(floor) > best
         assert int(lower * 10**14) == Q(floor)*10**14

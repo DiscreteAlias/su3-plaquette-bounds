@@ -7,7 +7,7 @@ Consider the isotropic Wilson measure on a four-dimensional periodic hypercube o
 | Coupling | Conditional lower bound with a public replay | Open target, approximately | Evidence |
 |---|---:|---:|---|
 | $6$ | $u_L>0.47341199936331$ | 0.48544515497825 | [Regenerated certificates](beta6/README.md) · [Original five rounds](certificates/README.md) |
-| $32/5=6.4$ | $u_L>0.50224126856269$ | 0.52776954201452 | [Cube certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
+| $32/5=6.4$ | $u_L>0.50234085921456$ | 0.52776954201452 | [Cube certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
 
 The verifiers reconstruct finite inequalities and check their arithmetic. Applying the results to the Wilson measure depends on the transfer, spectral, reflection and marginal arguments. **Those mathematical steps are open for review.** Neither row reaches the proposed target $t+72t^5t'$, where $t=(\log\int e^{\beta \operatorname{Re}\operatorname{Tr}(U)/3}\,dU)'$.
 
@@ -50,7 +50,7 @@ A [second candidate](beta64/README.md#what-the-witness-establishes) passes the o
 
 Repricing 10,836 directions from six at $32/5$ finds 378 further violations of this assignment. The [expanded calculation](beta64/proofs/repricing33.md) includes the two earlier unpriced exclusions and new inequalities for conditional arm probabilities, shared output masses and signed transfers. It lifts the certified floor from 0.50138151809077 to 0.50222392044256. One search freed every multiplier on 158,984 inequalities. Two partial refits tested 830 additional principal-minor comparisons and then 987 [updated directions](beta64/proofs/repricing33.md#updating-two-coordinate-directions). Whether different marginals could attain the rejected value remains open.
 
-The [cube extension](beta64/proofs/layer34.md) tests all six faces on the same twelve links. Three [conditional comparisons](beta64/proofs/cube34.md) exclude the old assignment for any choice of the 144 cube probabilities at fixed neighboring marginals. A [separate example](beta64/proofs/cubeall34.md) passes every individual face profile and fails when all six populations share one output state. The numerical search also frees the neighboring marginals.
+The [cube extension](beta64/proofs/layer34.md) tests all six faces on the same twelve links. Three [conditional comparisons](beta64/proofs/cube34.md) exclude the old assignment for any choice of the 144 cube probabilities at fixed neighboring marginals. A [separate example](beta64/proofs/cubeall34.md) passes every individual face profile and fails when all six populations share one output state. The [unrestricted refit](beta64/README.md) lets all marginals, cross terms and prices change together on 165,453 inequalities. It improves the earlier partial cube bound of 0.50224126856269.
 
 ## What changes at six
 

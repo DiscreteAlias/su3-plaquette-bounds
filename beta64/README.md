@@ -3,7 +3,7 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50224126856269.
+u_L(6.4)>0.50234085921456.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
@@ -26,6 +26,10 @@ The [new calculation](proofs/layer34.md) adds 4,652 indexed rows including 341 d
 
 A partial refit uses 165,301 rows. The first 4,500 added rows cover 242 cube profiles, 440 two-channel tests, 413 triple-channel tests and 3,405 reflection directions. The search released 63,896 prices including all equalities and normalization, and reached its 130-iteration limit. The exact repair uses positive prices on 242, 440, 327 and 3,348 rows in those four blocks. Both integer checks give $y=39533536416147211490441/100000000485324992698357$ with no positive residual on an auxiliary coordinate. The [profile archive](data/cubetests34.zip) includes the subsequent 99 joint cube and 53 additional reflection directions.
 
+The [unrestricted refit](data/cubeallprice34.zip) uses all 165,453 inequalities, 10,570 equalities and one normalization. All prices are free to adjust, subject to nonnegativity for inequality prices. The primal search permits the orbit masses, neighboring marginals, color channels and transfer terms to change together. It uses 45,967 columns with nonzero entries out of the 46,052 coordinates.
+
+HiGHS reached the limit of 125 iterations. The solver discarded 148,492 small floating-point entries. Both integer checks use the complete rows, including those entries. After the directed correction, the exact value is $y=6600984437893148766376/16666666666620378116035$ with no positive residual on auxiliary coordinates. Of the 151,556 positive inequality prices, the seven blocks in [the cube and color summary](proofs/layer34.md) contribute 240, 440, 413, 3,345, 99, 50 and 1 respectively. A positive price counts use in this certificate. It does not measure the improvement attributable to that row.
+
 ## Repricing at 6.4
 
 The [new calculation](proofs/repricing33.md) adds 29,663 indexed comparisons to the 131,138-row system. It keeps the 46,052 coordinates, including every signed transfer represented by nonnegative columns. The exact assignment at $u\simeq0.50295197378$ violates 13,351 additions. Of those, 13,338 depend only on the measured coordinates. Changing exchange variables alone cannot satisfy them.
@@ -41,8 +45,9 @@ The [new calculation](proofs/repricing33.md) adds 29,663 indexed comparisons to 
 | Every multiplier free on the 158,984-row list | 158,984 | 145,149 | 0.50222066402605 |
 | Updated two-coordinate tests | 160,801 | 146,905 | 0.50222392044256 |
 | Partial refit with conditional cube profiles | 165,301 | 151,247 | 0.50224126856269 |
+| Every multiplier free with all six faces | 165,453 | 151,556 | 0.50234085921456 |
 
-The [160,801-row certificate](proofs/repricing33.md#updating-two-coordinate-directions) uses all 1,817 principal-minor comparisons and 10,680 repriced directions. The [158,984-row search](proofs/repricing33.md#releasing-every-multiplier-on-158984-rows) freed every multiplier and stopped at the time limit. The two longer lists were tested with partial refits. Their values depend on which older weights were allowed to change. Each certificate applies to the entire augmented system by giving the remaining rows weight zero. [The exact checks](src/results33.py) recompute every column twice. All columns other than the unit and objective have nonpositive totals after upward rounding.
+The [160,801-row certificate](proofs/repricing33.md#updating-two-coordinate-directions) uses all 1,817 principal-minor comparisons and 10,680 repriced directions. The [158,984-row search](proofs/repricing33.md#releasing-every-multiplier-on-158984-rows) freed every multiplier and stopped at the time limit. The lists of 159,814 and 160,801 inequalities were tested with partial refits. Their values depend on which older weights were allowed to change. Each certificate applies to the entire augmented system by giving the remaining rows weight zero. [The exact checks](src/results33.py) recompute every column twice. All columns other than the unit and objective have nonpositive totals after upward rounding.
 
 ### A short way to rule out the assignment
 
@@ -113,3 +118,4 @@ The [certificate archive](data/certificate.zip) contains the old weights, ration
 - [Every multiplier free on the 158,984-row list](data/dualall33.zip) on 158,984 inequalities certifies $u_L>0.50222066402605$.
 - [Updated two-coordinate tests](data/dualproject33.zip) on 160,801 inequalities certifies $u_L>0.50222392044256$.
 - [Partial cube refit](data/cubeprice34.zip) on 165,301 inequalities certifies $u_L>0.50224126856269$.
+- [Unrestricted cube refit](data/cubeallprice34.zip) on 165,453 inequalities certifies $u_L>0.50234085921456$.
