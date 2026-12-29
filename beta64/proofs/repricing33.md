@@ -67,3 +67,15 @@ The joint partial refit gives $y\ge39017329988758623803787/10^{23}$. The follow-
 All 830 added minor comparisons and all seven new tensor tests have positive prices in this certificate. Its integer lower ratio is $39502421329789995527617/100000000001939230740048$. The resulting strict bound is $u_L>0.50219845060722$. Multiple blocks changed at once, so the gain cannot be attributed to one family alone.
 
 The first elimination left a positive coefficient in a cell of the tail charge. The energy comparison in [pair19.py](../src/pair19.py) bounds the total tail charge. The equality summing its cells then bounds the individual cells since they are nonnegative. Repeating the equality pass after the inequality pass makes this elimination available. Each update changes a multiplier by an integer multiple of the largest absolute coefficient of its row, so it shifts all rounded contributions by exact integers. Both summations check the resulting archive from scratch and find zero positive columns outside the unit and objective.
+
+### Releasing every multiplier on 158,984 rows
+
+This search freed the 10,570 signed equality weights, the normalization weight and all 158,984 inequality weights on the list through the follow-up stage. It included all 10,836 repriced directions and used 10,680 of them with strictly positive weight. All seven added tensor comparisons also have positive weights. The 830 later principal-minor rows can be appended with zero weights.
+
+HiGHS 1.8.0 stopped at its 1,800-second limit after 94 interior-point iterations. The proposed prices initially left 641 positive totals outside the unit and objective. The correction changed 416 weights. The [stored integer certificate](../data/dualall33.zip) uses 145,149 positive inequality weights. Both column sums yield
+
+$$
+y \ge \frac{39518563272798296709331}{99999999812631168189192}.
+$$
+
+The directed lower endpoint of $t+\delta y$ starts with $0.50222066402605798286$. The checks show feasibility of the corrected dual even with upward rounding. They give neither a matching feasible primal point nor an optimality certificate.
