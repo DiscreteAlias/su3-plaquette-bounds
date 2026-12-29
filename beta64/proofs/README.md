@@ -18,6 +18,8 @@ Start with the [slab and orientation conventions](slab.md), [common exchanges](l
 | Four-path tests | [Spatial groups](fourarm32.md), [joint insertions](multipath32.md), [nonconstant modes](mode32.md), [occupied inputs](retained32.md) | Joint prices that remain valid on the ordered masks |
 | Final elimination | [Tensor argument](tensor32.md), [corner conditions](translated32.md) | The 272 matrix tests, elimination of all exchange columns and the difference between probability and positive matrix extensions |
 
+The [one-face equations](cone36.md) enforce all 288 unknown entries together. The verification covers a full-interval matrix polynomial and a separate positive representation test.
+
 The [small moment tests](layer35.md) add coupled interpolation, traceless matrix factors and a common cube transition. A local certificate eliminates all 144 cube coordinates. The [one-face projection](boundary35.md) gives a separate semidefinite test and two exclusion radii.
 
 The [cube extension](layer34.md) adds [conditional insertions](cube34.md), [six-face comparisons](cubeall34.md), pair and triple Casimir tests and more reflection directions.
