@@ -193,5 +193,9 @@ if __name__ == "__main__":
     benchmark36.previous(state)
     import solution36
     solution36.append(state)
+    import exp36
+    exp36.check(state.k)
+    import opposite36
+    opposite36.check(state.k)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)

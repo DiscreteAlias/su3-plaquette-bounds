@@ -53,6 +53,8 @@ Omit `--refined` to search the first system instead. The search verifies its res
 | Derive the five rows and check them against the displayed coefficients | .venv/bin/python -I -B beta64/run_checks.py --short | Reconstructed tables PASS |
 | [One-face moment bounds](beta64/proofs/boundary35.md) and two exclusion radii | .venv/bin/python -I -B beta64/src/boundary35.py | Moment matrices 50, 45, 20, 18 and 288 free entries PASS |
 | [Simultaneous moment constraints](beta64/proofs/cone36.md) | .venv/bin/python -I -B beta64/src/cone36.py | Previous refit, even block represented and odd block excluded PASS |
+| [Uniform extension for the exact exponential](beta64/proofs/exp36.md) | .venv/bin/python -I -B beta64/src/exp36.py | Exact exponential extension PASS at 65 distinct locations |
+| [Two opposite faces on the same plane](beta64/proofs/opposite36.md) | .venv/bin/python -I -B beta64/src/opposite36.py | Opposite-face exclusion PASS on 131 coordinates, normalized radius 0.0000784947 |
 | [Trial before the simultaneous fit and two further tests](beta64/proofs/follow35.md) | .venv/bin/python -I -B beta64/src/follow35.py | Refit trial, two separate positive matrices and one negative joint test PASS |
 | Rebuild the programs, the integer bounds and the assignment exclusions | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
 
