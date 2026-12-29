@@ -16,9 +16,10 @@ python3 -I -B -S pressure/curvature.py
 python3 -I -B -S pressure/color_curvature.py
 python3 -I -B -S pressure/check_pointwise.py
 python3 -I -B -S pressure/check_envelopes.py
+python3 -I -B -S pressure/check_moments.py
 ~~~
 
-The [local](pressure/curvature.md) and [color](pressure/color_curvature.md) checks verify spectral estimates and integrated curvature corrections. The first command includes the [spectral check](pressure/pressure.md) that uses the stated lower bound at six. CI also checks that the six-coupling replay supplies that input. The [polynomial check](pressure/pointwise.md) verifies relative errors at the two couplings by exact subdivision. The [volume check](pressure/envelopes.md) verifies upper and lower Haar integrals for the spanning-tree estimate. None computes a four-dimensional partition sum or certifies differentiability of the limiting pressure.
+The [local](pressure/curvature.md) and [color](pressure/color_curvature.md) checks verify spectral estimates and integrated curvature corrections. The first command includes the [spectral check](pressure/pressure.md) that uses the stated lower bound at six. CI also checks that the six-coupling replay supplies that input. The [polynomial check](pressure/pointwise.md) verifies relative errors at the two couplings by exact subdivision. The [volume check](pressure/envelopes.md) verifies upper and lower Haar integrals for the spanning-tree estimate. The [swap check](pressure/moments.md) counts the periodic and open cuts on three boxes and verifies degree bounds by rational arithmetic. These scripts do not solve the complete moment programs, compute a four-dimensional partition sum or certify differentiability of the limiting pressure.
 
 ## Coupling six, regenerated lower certificate
 

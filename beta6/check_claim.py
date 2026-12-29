@@ -20,5 +20,6 @@ folder = root / "pressure"
 support = runpy.run_path(str(folder / "pressure.py"))
 if Fraction(verified[0]) < support["u6"]:
     raise SystemExit("Pressure comparison requires a larger lower bound at six")
-for name in ("curvature.py", "color_curvature.py", "check_pointwise.py", "check_envelopes.py"):
+for name in ("curvature.py", "color_curvature.py", "check_pointwise.py", "check_envelopes.py",
+             "check_moments.py"):
     runpy.run_path(str(folder / name), run_name="__main__")
