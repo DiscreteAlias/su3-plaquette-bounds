@@ -28,6 +28,10 @@ The [unrestricted block refit](data/blockprice35.zip) uses 170,833 inequalities,
 
 HiGHS reached its 125-iteration limit. The reported relative primal-dual gap was 1.018e-06. It omitted 158,781 small matrix entries from the floating-point search. Both integer verifiers use the full matrix. Directed correction gives $y=39708090721267143796035/99999999999845288050306$ with no positive auxiliary residual. The certified result uses 156,702 positive inequality prices, including 5,146 of the 5,380 additions. See the [breakdown](proofs/layer35.md) and the separate [one-face moment enclosure](proofs/boundary35.md).
 
+### Restarting from the numerical trial
+
+The [primal data](data/search35.zip) store all 46,052 floating-point values as exact dyadic fractions. The [restoration instructions and two further tests](proofs/follow35.md) include an example on the rounded trial where both single-contact matrices are positive definite but the joint test fails. These directions are for further search. They do not enter the 170,833-row refit. The signed primal vector has five tiny negative entries, and no primal feasibility claim is made.
+
 ## Testing a shared cube
 
 The [new calculation](proofs/layer34.md) adds 4,652 indexed rows including 341 distinct tests on one cube. The [individual profiles](proofs/cube34.md) and [joint test](proofs/cubeall34.md) constrain projections of the common state. They leave open whether a full compatible density operator exists.

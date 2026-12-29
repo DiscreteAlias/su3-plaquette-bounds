@@ -54,6 +54,8 @@ The [cube extension](beta64/proofs/layer34.md) tests all six faces on the same t
 
 The [small moment tests](beta64/proofs/layer35.md) add 5,380 rows using the same coordinates. An exact [local example](beta64/proofs/coherent35.md) passes the older cube tests and fails after the transition between vacuum and trace is included. The [two-node proof](beta64/proofs/paired35.md) explains why checking all scalar boundary measurements separately can miss a joint obstruction. A [one-face moment program](beta64/proofs/boundary35.md) keeps all seven axial labels together with matrices of order at most 50. One row of the refit forces the total absolute change in the rounded trial’s vertex masses above 0.001. The [refit with every price free](beta64/data/blockprice35.zip) on 170,833 inequalities raises the conditional bound from 0.50234085921456 to 0.50248147720298.
 
+The [archived refit trial](beta64/proofs/follow35.md) passes the two separate matrix tests at contacts 0.20 and 0.55. A joint test excludes it even after total changes of up to 0.00028 in the vertex masses. This gives a starting point for further search.
+
 ## What changes at six
 
 The [first reconstruction](beta6/README.md) reached $0.47305255540046$, independently clearing the earlier threshold $0.47301626454220$. A second fit uses 10,836 new directions selected against trial solutions, including joint reflection and space–time comparisons. It reaches $0.47341199936331$. Both certificates are checked from the same underlying probability tables. For each, two integer checks agree through 17 decimal places after charging positive residuals. The original [nine-page note](certificates/Lunars-SU3-Shared-Outputs.pdf) covers the earlier bound $0.47236974610408$.

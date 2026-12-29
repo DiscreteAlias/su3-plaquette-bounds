@@ -186,4 +186,6 @@ if __name__ == "__main__":
     import layer35
     layer35.append(state)
     results33.verify(state)
+    import follow35
+    follow35.check(state.k)
     print("FOUR PATHS PASS", flush=True)
