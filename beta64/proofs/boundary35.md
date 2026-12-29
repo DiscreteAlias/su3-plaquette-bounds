@@ -2,7 +2,7 @@
 
 There is a way to retain **every axial direction at once** on one plane face. It needs 288 new real numbers. The two largest positive semidefinite matrices have orders 50 and 45. At $b=6.4$ the error in the exponential moment is at most a relative $5.001\cdot10^{-10}$ in the matrix order. The other three measured moments are matched exactly in this assertion.
 
-This is a projection to a single real trace variable and a matrix on seven labels. It forgets other faces, and feasibility does not imply existence of a common lattice state. The linear refit uses selected necessary inequalities. It does not impose this whole semidefinite program.
+This is a projection to a single real trace variable and a matrix on seven labels. It forgets other faces, and feasibility does not imply existence of a common lattice state. The earlier linear refit used selected necessary inequalities. The [joint calculation](solution36.md) now bounds the optimum of this whole semidefinite program together with the earlier comparisons.
 
 ## Four matrices from the vertex data
 

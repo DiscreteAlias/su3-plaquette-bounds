@@ -3,7 +3,7 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50248147720298.
+u_L(6.4)>0.50248342584122.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
@@ -21,6 +21,15 @@ python3 -I -B beta64/run_checks.py
 The short calculation derives five explicit inequalities and reproduces their tab-separated coefficients and measurements byte for byte. The last command also regenerates the full finite system. Expect **FOUR PATHS PASS**. The SHA-256 manifest covers the 6.4 sources, parameters, proofs and the reused geometry files. The repricing code checks the hash of the shared direction archive at six.
 
 ## Simultaneous moment constraints
+
+The [joint refit](proofs/solution36.md) brackets the minimum after all 288 missing entries and all the earlier variables can change together. The [archive](data/moments36.zip) includes the signed search point, a corrected rational point, both positive moment representations and two lower certificates.
+
+| Relaxation at $32/5$ | Strict lower endpoint | Strict upper endpoint |
+|---|---:|---:|
+| Previous 170,833 inequalities | 0.50248147720298 | 0.50248153281360 |
+| All previous constraints and the full one-face program | 0.50248342584122 | 0.50248348788262 |
+
+The gain in the minimum exceeds 0.00000189302762. The upper endpoints apply only to the two optimization problems. They give no physical upper bound. The odd sector already forces the stronger lower endpoint. The even sector can add less than 0.00000006204140 once the odd sector is present.
 
 The [whole one-face program](proofs/cone36.md) has an equivalent formulation with 90 scalar equations and positive matrix measures. The previous rounded trial has an exact 60-column representation for its even block and a negative quadratic form in the odd block. The [checker](src/cone36.py) verifies both statements.
 
@@ -65,6 +74,10 @@ The [new calculation](proofs/repricing33.md) adds 29,663 indexed comparisons to 
 | Partial refit with conditional cube profiles | 165,301 | 151,247 | 0.50224126856269 |
 | Every multiplier free with all six faces | 165,453 | 151,556 | 0.50234085921456 |
 | Every multiplier free with block moment tests | 170,833 | 156,702 | 0.50248147720298 |
+| Direct price from both moment sectors | 170,834 | 156,702 | 0.50248205622270 |
+| Refined odd price after the joint fit | 170,835 | 156,701 | 0.50248342584122 |
+
+The last two row counts refer to the exact verification. Each adds one supporting inequality derived from the whole continuous program. Both arise from the same simultaneous search. The stronger certificate gives the direct supporting inequality zero weight.
 
 The [160,801-row certificate](proofs/repricing33.md#updating-two-coordinate-directions) uses all 1,817 principal-minor comparisons and 10,680 repriced directions. The [158,984-row search](proofs/repricing33.md#releasing-every-multiplier-on-158984-rows) freed every multiplier and stopped at the time limit. The lists of 159,814 and 160,801 inequalities were tested with partial refits. Their values depend on which older weights were allowed to change. Each certificate applies to the entire augmented system by giving the remaining rows weight zero. [The exact checks](src/results33.py) recompute every column twice. All columns other than the unit and objective have nonpositive totals after upward rounding.
 
@@ -139,3 +152,4 @@ The [certificate archive](data/certificate.zip) contains the old weights, ration
 - [Partial cube refit](data/cubeprice34.zip) on 165,301 inequalities certifies $u_L>0.50224126856269$.
 - [Unrestricted cube refit](data/cubeallprice34.zip) on 165,453 inequalities certifies $u_L>0.50234085921456$.
 - [Unrestricted block refit](data/blockprice35.zip) on 170,833 inequalities certifies $u_L>0.50248147720298$.
+- [Simultaneous moment certificates](data/moments36.zip) include both lower improvements and the feasible joint point. The [checker](src/solution36.py) uses the same vertex masses in both sectors.

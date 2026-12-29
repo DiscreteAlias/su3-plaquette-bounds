@@ -7,7 +7,7 @@ Consider the isotropic Wilson measure on a four-dimensional periodic hypercube o
 | Coupling | Conditional lower bound with a public replay | Open target, approximately | Evidence |
 |---|---:|---:|---|
 | $6$ | $u_L>0.47341199936331$ | 0.48544515497825 | [Regenerated certificates](beta6/README.md) · [Original five rounds](certificates/README.md) |
-| $32/5=6.4$ | $u_L>0.50248147720298$ | 0.52776954201452 | [Block certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
+| $32/5=6.4$ | $u_L>0.50248342584122$ | 0.52776954201452 | [Joint moment certificate](beta64/proofs/solution36.md) · [Analytic arguments](beta64/proofs/README.md) |
 
 The verifiers reconstruct finite inequalities and check their arithmetic. Applying the results to the Wilson measure depends on the transfer, spectral, reflection and marginal arguments. **Those mathematical steps are open for review.** Neither row reaches the proposed target $t+72t^5t'$, where $t=(\log\int e^{\beta \operatorname{Re}\operatorname{Tr}(U)/3}\,dU)'$.
 
@@ -56,7 +56,7 @@ The [small moment tests](beta64/proofs/layer35.md) add 5,380 rows using the same
 
 The [exact benchmark](beta64/proofs/benchmark36.md) puts the minimum of the 170,833-row relaxation below 0.50248153281360. Its rational point satisfies every row and fails the simultaneous moment program in the odd sector. This upper endpoint is specific to that relaxation.
 
-The [archived refit trial](beta64/proofs/follow35.md) passes the two separate matrix tests at contacts 0.20 and 0.55. A joint test excludes it even after total changes of up to 0.00028 in the vertex masses. This gives a starting point for further search.
+The [archived refit trial](beta64/proofs/follow35.md) passes the two separate matrix tests at contacts 0.20 and 0.55. A joint test excludes it even after total changes of up to 0.00028 in the vertex masses. The [joint refit](beta64/proofs/solution36.md) allows all earlier variables to change while both parity sectors share the same vertex masses. Its minimum lies strictly between **0.50248342584122 and 0.50248348788262**. The lower endpoint beats the previous relaxation's upper endpoint. The new upper endpoint limits this one-face method alone. It gives no upper bound on the physical plaquette.
 
 ## What changes at six
 
