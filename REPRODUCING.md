@@ -51,11 +51,12 @@ Omit `--refined` to search the first system instead. The search verifies its res
 | File integrity | python3 -I -B -S beta64/run_checks.py --integrity-only | Integrity PASS with file count |
 | Exact arithmetic on five printed inequalities | python3 -I -B -S beta64/run_checks.py --quick | Five integer pairings PASS |
 | Derive the five rows and check them against the displayed coefficients | .venv/bin/python -I -B beta64/run_checks.py --short | Reconstructed tables PASS |
+| [One-face moment bounds](beta64/proofs/boundary35.md) and two exclusion radii | .venv/bin/python -I -B beta64/src/boundary35.py | Moment matrices 50, 45, 20, 18 and 288 free entries PASS |
 | Rebuild the programs, the integer bounds and the assignment exclusions | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
 
 The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 inequalities. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `PASS at beta=6.4, strict lower bound 0.50234085921456`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
 
-The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all eleven digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
+The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all thirteen digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
 
 Optional numerical search requires SciPy 1.17.0 in addition to NumPy. A fresh fit need not return identical multipliers. It must pass integer verification before an archive can be saved.
 

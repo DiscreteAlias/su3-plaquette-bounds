@@ -11,6 +11,8 @@ The [local convergence proof](../../pressure/local_moments.md) exchanges configu
 
 The [direction archive](../data/blocktests35.zip) contains the integer profiles, a rounded numerical trial and a separate rational obstruction on a subset of coordinates. They play different roles.
 
+The [one-face moment program](boundary35.md) gives a finite test for the matrix measure on one trace coordinate with an explicit exponential error. A direction already in the refit rules out two entire neighborhoods in the 1,523 vertex masses.
+
 ## Counts on two reference vectors
 
 The first vector is the primal trial returned by the earlier unrestricted 165,453-row search, rounded to a grid of spacing $10^{-14}$. Its charge coordinate is 0.39605969520630. This is an input for choosing tests, with no claim of primal feasibility. The second is the older exact assignment at approximately 0.50295197378. It was already excluded by earlier tests. The [replay](../src/layer35.py) checks every sign in this table with integers.

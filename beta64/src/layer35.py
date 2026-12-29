@@ -58,6 +58,7 @@ def append(s):
     from fractions import Fraction as Q
     import projection35
     import crosscheck35
+    import boundary35
 
     data = read('plans35')
     trial = read('trial35')
@@ -89,6 +90,7 @@ def append(s):
     assert len({tuple(sorted(r.items())) for r in s.rows[165480:165701]}) == 221
     crosscheck35.check_cube(s, data['coherent'], s.rows[165480:165701])
     crosscheck35.strictness()
+    boundary35.check(s.k, s.rows[165701:165829])
     print('Coherence exclusion PASS (144 eliminated, 1167 retained)')
     print('Boundary interpolation and gradient checks PASS', flush=True)
     return s
