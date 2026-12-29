@@ -1,4 +1,5 @@
 """Four-edge transfer tests, positive form at equal interior legs."""
+from crossings import SEXTET, OCTET, ANTI, SINGLET
 from combo26 import *
 from newbase import lam,L
 from fractions import Fraction as Q
@@ -34,11 +35,11 @@ def tensor(w):
 def supports(i):
  yield (-1,Q(1),3*t[0]**2)
  if i==1:
-  yield (3,Q(0),Q('.3072814'))
-  yield (2,Q('.06'),Q('.2308314'))
+  yield (3,Q(0),SEXTET)
+  yield (2,Q('.06'),ANTI)
  if i==2:
-  yield (5,Q(0),Q('.4846699'))
-  yield (0,Q('.05'),Q('.0867726'))
+  yield (5,Q(0),OCTET)
+  yield (0,Q('.05'),SINGLET)
 @lru_cache(None)
 def info(w,which):
  assert len(w)==4 and all(type(j)is int and 0<=j<=2 for j in w)
