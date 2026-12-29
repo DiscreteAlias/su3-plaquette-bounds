@@ -52,7 +52,7 @@ Repricing 10,836 directions from six at $32/5$ finds 378 further violations of t
 
 The [cube extension](beta64/proofs/layer34.md) tests all six faces on the same twelve links. Three [conditional comparisons](beta64/proofs/cube34.md) exclude the old assignment for any choice of the 144 cube probabilities at fixed neighboring marginals. A [separate example](beta64/proofs/cubeall34.md) passes every individual face profile and fails when all six populations share one output state. The [unrestricted refit](beta64/README.md) lets all marginals, cross terms and prices change together on 165,453 inequalities. It improves the earlier partial cube bound of 0.50224126856269.
 
-The [small moment tests](beta64/proofs/layer35.md) add 5,380 rows using the same coordinates. An exact [local example](beta64/proofs/coherent35.md) passes the older cube tests and fails after the transition between vacuum and trace is included. The [two-node proof](beta64/proofs/paired35.md) explains why checking all scalar boundary measurements separately can miss a joint obstruction.
+The [small moment tests](beta64/proofs/layer35.md) add 5,380 rows using the same coordinates. An exact [local example](beta64/proofs/coherent35.md) passes the older cube tests and fails after the transition between vacuum and trace is included. The [two-node proof](beta64/proofs/paired35.md) explains why checking all scalar boundary measurements separately can miss a joint obstruction. A [one-face moment program](beta64/proofs/boundary35.md) keeps all seven axial labels together with matrices of order at most 50. One row of the refit forces the total absolute change in the rounded trial’s vertex masses above 0.001.
 
 ## What changes at six
 
