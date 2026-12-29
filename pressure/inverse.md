@@ -1,6 +1,6 @@
 # Uniform convergence of the inverse plaquette curve
 
-On $I=[6,6.4]$ put $a=0.03165775868505$. For each real plaquette value $v$, define the coupling
+On $I=[6,6.4]$ put $a=0.03179278621669$. For each real plaquette value $v$, define the coupling
 
 $$
 b_L(v)=\operatorname*{argmin}_{b\in I}\,[p_L(b)-bv].
@@ -12,7 +12,7 @@ For all even $L\ge n\ge4$, including $L=\infty$,
 
 $$
 \boxed{\displaystyle
-\sup_{v\in\mathbb R}|b_n(v)-b_L(v)|<\frac{11.064}{\sqrt n}.}
+\sup_{v\in\mathbb R}|b_n(v)-b_L(v)|<\frac{11.04}{\sqrt n}.}
 $$
 
 The estimate needs no upper bound on the susceptibility. It controls the coupling error at fixed plaquette. It does not establish differentiability at 6.4 or bound the vertical width of a possible jump.
@@ -25,7 +25,7 @@ $$
 a|y-x|^2\le D(x)-D(y)\le E_n^{\rm tree}(6.4).
 $$
 
-Now $a\cdot11.064^2>3.87529$. This proves the uniform bound. Its worst-case value only improves on the length of $I$ for fairly large $n$. If the smaller [two-geometry error](pointwise.md) is available at $x$, it can replace the last upper bound.
+Now $a\cdot11.04^2>3.87495$. This proves the uniform bound. Its worst-case value only improves on the length of $I$ for fairly large $n$. If the smaller [two-geometry error](pointwise.md) is available at $x$, it can replace the last upper bound.
 
 **Forward comparison.** For $b-r,b\in I$ and finite $L\ge n$, strong convexity at each of the two volumes gives
 
@@ -34,4 +34,4 @@ u_L(b)\ge \frac{p_L(b)-p_L(b-r)}r+\frac{ar}2
 \ge u_n(b-r)+ar-\frac{E_n(b)}r,\qquad r>0 .
 $$
 
-The analogous upper estimate is $u_L(b)\le u_n(b+r)-ar+E_n(b)/r$ when $b,b+r\in I$. At $b=6.4$ and $r=0.4$, the two integrated curvature corrections give the sharper bound $u_L(6.4)>u_n(6)+0.01320770370365-2.5E_n(6.4)$ by adding the left and right endpoint inequalities for the pressure increments at $n$ and $L$ respectively. Use the unrounded rational corrections in [the integration check](color_curvature.py). Their sum is exactly $0.4$ times the checked lower estimate for the plaquette increase.
+The analogous upper estimate is $u_L(b)\le u_n(b+r)-ar+E_n(b)/r$ when $b,b+r\in I$. At $b=6.4$ and $r=0.4$, the two integrated curvature corrections give the sharper bound $u_L(6.4)>u_n(6)+0.01323806392584-2.5E_n(6.4)$ by adding the left and right endpoint inequalities for the pressure increments at $n$ and $L$ respectively. Use the unrounded rational corrections in [the integration check](color_curvature.py). Their sum is exactly $0.4$ times the checked lower estimate for the plaquette increase.

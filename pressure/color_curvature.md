@@ -123,3 +123,29 @@ u_L'(t)\ge\left(\frac{c}{s+h_0}\right)^2\frac{u^2}{a+v u}
 $$
 
 Run `python3 -I -B -S color_curvature.py` in the directory containing [pressure.py](pressure.py). The [checker](color_curvature.py) uses 4096 equal steps, rounding the last bound down to multiples of $10^{-18}$. Its integral bounds the plaquette increase. Integrating against $6.4-t$ and $t-6$ gives the two corrections to the pressure increment by integration by parts. The comparisons are arithmetic checks conditional on the preceding analytic estimates.
+
+## Allowing the coefficients to vary with the coupling
+
+The same inequality (3) holds with the new choices
+
+$$
+ A=-0.65246,\qquad C=0.019,\qquad
+ B(t)=1.9355-0.09(t-6),\qquad f(t)=0.528+0.21(t-6).
+$$
+
+Keep $P$ unchanged. The finite check adds the linear factors of $t-6$ to the two affected terms before the same Bernstein conversion. The degree remains at most 67 since the term with $C$ already includes this factor. The sum of absolute prefactors is again below 10000. For the tail, the coefficient from successive reductions of the negative fifth-order term in (3) is positive in the slack after bringing it to the right. Use the minimum $f(6)$ for the resulting second-order contribution, the maximum $f(6.4)$ on the subtracted $P_0,P_1$ terms and the minimum $B(6.4)$ for the first-order term. The checker tests all signs.
+
+In the denominator estimate on $[s,s+h_0]$ take $B(s)$ since it decreases, and continue to use $s+h_0$ in the last term of $v$. The [same script](color_curvature.py) checks both sets of coefficients. With the varying coefficients on 32,768 steps this gives
+
+$$
+ u_L'(t)>0.03179278621669,\qquad
+ u_L(6.4)-u_L(6)>0.01323806392584,
+$$
+
+$$
+ 0.4u_L(6)+0.00268359562888
+ <D_L<
+ 0.4u_L(6.4)-0.00261162994145 .
+$$
+
+The conditional result at six now gives $D_L>0.19204839537420$. For the goal $D_L>0.211108$, an input $u_L(6)\ge0.521061011$ would suffice. For $u_L(6.4)>0.527770$ it would suffice instead to establish **either** $D_L\ge0.208496371$ **or** $u_L(6)\ge0.514531937$. These stronger inputs are open.
