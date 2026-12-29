@@ -190,4 +190,6 @@ if __name__ == "__main__":
     follow35.check(state.k)
     import cone36
     cone36.previous(state.k)
+    import benchmark36
+    benchmark36.previous(state)
     print("FOUR PATHS PASS", flush=True)

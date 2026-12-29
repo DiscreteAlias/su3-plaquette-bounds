@@ -60,6 +60,14 @@ The full replay includes the shorter tests. Allow several minutes. It checks 46,
 
 The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all thirteen digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
 
+The [exact benchmark](beta64/proofs/benchmark36.md) is checked during the full replay. Expect `Earlier LP feasible with all 170833 rows, score below 0.50248153281360 PASS`. To regenerate a rational point from the signed trial using SciPy 1.17.0, choose a new output path and run
+
+~~~sh
+.venv/bin/python -I -B beta64/recover36.py recovered-point.zip
+~~~
+
+The LP search may choose different corrections on other platforms. The integer check of the archived point is independent of that search.
+
 Optional numerical search requires SciPy 1.17.0 in addition to NumPy. A fresh fit need not return identical multipliers. It must pass integer verification before an archive can be saved.
 
 ~~~sh
