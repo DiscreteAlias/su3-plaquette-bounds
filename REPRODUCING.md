@@ -35,11 +35,20 @@ Omit `--refined` to search the first system instead. The search verifies its res
 | Scope | Command | Last success line |
 |---|---|---|
 | File integrity | python3 -I -B -S beta64/run_checks.py --integrity-only | Integrity PASS with file count |
-| Exact arithmetic on three printed inequalities | python3 -I -B -S beta64/run_checks.py --quick | Three integer pairings PASS |
-| Derive the three rows and check them against the displayed coefficients | .venv/bin/python -I -B beta64/run_checks.py --short | Reconstructed tables PASS |
-| Rebuild the finite program, both weighted sums and the rational example | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
+| Exact arithmetic on four printed inequalities | python3 -I -B -S beta64/run_checks.py --quick | Four integer pairings PASS |
+| Derive the four rows and check them against the displayed coefficients | .venv/bin/python -I -B beta64/run_checks.py --short | Reconstructed tables PASS |
+| Rebuild the programs, the integer bounds and the assignment exclusions | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
 
-The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 131,138 inequalities. Look for the lower endpoint beginning with 0.50138151809077 and a finite-program example beginning with 0.50295197378002. See [the certificate guide](beta64/README.md) for the exact fractions and the distinction between the final list and two additional inequalities.
+The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 153,774 inequalities. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 12,178 of the 22,636 additions. Expect `PASS at beta=6.4, strict lower bound 0.50159516875173`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the distinction between the two lists.
+
+Optional numerical search requires SciPy 1.17.0 in addition to NumPy. A fresh fit need not return identical multipliers. It must pass integer verification before an archive can be saved.
+
+~~~sh
+.venv/bin/python -m pip install scipy==1.17.0
+.venv/bin/python -I -B beta64/refit.py --stage first new-64.zip
+~~~
+
+Use `--stage joint` for the second partial refit. The `active` search frees every positive price in the old certificate and includes the seven new tensor tests. Search runtime depends on the machine. The public verifier uses the stored integer weights and needs no SciPy.
 
 Two independent local calculations check finite representation modes through height 399 and the rational estimates used in the [high-mode argument](beta64/proofs/geometric.md).
 

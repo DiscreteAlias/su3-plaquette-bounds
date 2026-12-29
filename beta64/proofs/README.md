@@ -18,6 +18,8 @@ Start with the [slab and orientation conventions](slab.md), [common exchanges](l
 | Four-path tests | [Spatial groups](fourarm32.md), [joint insertions](multipath32.md), [nonconstant modes](mode32.md), [occupied inputs](retained32.md) | Joint prices that remain valid on the ordered masks |
 | Final elimination | [Tensor argument](tensor32.md), [corner conditions](translated32.md) | The 272 matrix tests, elimination of all exchange columns and the difference between probability and positive matrix extensions |
 
+The [repricing extension](repricing33.md) adds new conditional Gram tests, pooled output comparisons, translated prices and four-path profiles. It also checks all 10,836 directions from the refined calculation at six.
+
 Notation is local to each derivation. Labels such as H and the names of intermediate assignments refer to examples used in deriving tests. The release retains the directions needed for the final certificate. Historical optimizations and their other trial vectors are outside this replay. A private path in the formulas is a path whose three links are outside the marked common link and distinct from the other paths.
 
 The finite part of the directed-mean calculation can be checked separately with [check28.py](check28.py) and [tail28.py](tail28.py). The latter checks rational estimates used in the high-mode proof. Run commands are in [the reproduction guide](../../REPRODUCING.md).

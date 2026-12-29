@@ -21,6 +21,12 @@ def main(k):
             tensor32.append(s,[read('tensorgram32')[4]])
         plan=[[i-118607 if i<120089 else 593,q]for i,q in read('cut32')[2]]
         describe(eliminate32.reduce(s,plan),read('witrich31'))
+    elif k=='tensor33':
+        record = read('skew33')[0]
+        tensor32.append(s, [record])
+        row, = s.rows
+        assert len(row)==109 and max(row)<41924
+        describe(row, read('witouter32'))
     else:
         assert k in ('mask1','mask5')
         rec,=[a for a in read('beyondpsd32')if a[1]==int(k[4:])]
