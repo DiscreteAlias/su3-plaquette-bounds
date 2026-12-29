@@ -24,6 +24,8 @@ The short calculation derives five explicit inequalities and reproduces their ta
 
 The [whole one-face program](proofs/cone36.md) has an equivalent formulation with 90 scalar equations and positive matrix measures. The previous rounded trial has an exact 60-column representation for its even block and a negative quadratic form in the odd block. The [checker](src/cone36.py) verifies both statements.
 
+The [exact rational point](proofs/benchmark36.md) shows that the 170,833-row minimum lies strictly between 0.50248147720298 and 0.50248153281360. A continuous price separates that point from the full one-face program by more than 0.000525873 in the sum of absolute changes to the vertex masses.
+
 ## Local moment tests
 
 The [block extension](proofs/layer35.md) adds 5,380 rows. The [data](data/blocktests35.zip) include the profiles, rounded trial and an exact local example. The replay checks both sign tables, all 221 cube transition rows by a separate formula, and a strict obstruction on 1,167 neighboring coordinates. The earlier lower certificates extend with zero prices on additional rows.
