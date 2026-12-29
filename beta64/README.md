@@ -3,7 +3,7 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50159516875173.
+u_L(6.4)>0.50210852911363.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
@@ -18,19 +18,24 @@ python3 -I -B beta64/run_checks.py --short
 python3 -I -B beta64/run_checks.py
 ~~~
 
-The short calculation derives four explicit inequalities and reproduces their tab-separated coefficients and measurements byte for byte. The last command also regenerates the full finite system. Expect **FOUR PATHS PASS**. The SHA-256 manifest covers the 6.4 sources, parameters, proofs and the reused geometry files. The repricing code checks the hash of the shared direction archive at six.
+The short calculation derives five explicit inequalities and reproduces their tab-separated coefficients and measurements byte for byte. The last command also regenerates the full finite system. Expect **FOUR PATHS PASS**. The SHA-256 manifest covers the 6.4 sources, parameters, proofs and the reused geometry files. The repricing code checks the hash of the shared direction archive at six.
 
 ## Repricing at 6.4
 
-The [new calculation](proofs/repricing33.md) adds 22,636 indexed comparisons to the 131,138-row system. It keeps the 46,052 coordinates, including every signed transfer represented by nonnegative columns. The exact assignment at $u\simeq0.50295197378$ violates 12,178 additions. Of those, 12,165 depend only on the measured coordinates. Changing exchange variables alone cannot satisfy them.
+The [new calculation](proofs/repricing33.md) adds 28,676 indexed comparisons to the 131,138-row system. It keeps the 46,052 coordinates, including every signed transfer represented by nonnegative columns. The exact assignment at $u\simeq0.50295197378$ violates 13,309 additions. Of those, 13,296 depend only on the measured coordinates. Changing exchange variables alone cannot satisfy them.
 
 | Checkpoint | Inequalities available | Positive inequality prices | Strict lower bound |
 |---|---:|---:|---:|
 | Original four-path calculation | 131,138 | 97,910 | 0.50138151809077 |
 | Joint partial refit | 153,767 | 115,648 | 0.50153090475060 |
 | First partial refit | 151,386 | 112,653 | 0.50159516875173 |
+| Active prices and seven tensor tests | 153,774 | 111,936 | 0.50210852911363 |
 
-The two partial searches free different subsets of the original multipliers. The larger list therefore need not yield the larger certified value. Each certificate applies to the entire augmented system by giving the remaining rows weight zero. [The exact checks](src/results33.py) recompute every column twice. All columns other than the unit and objective have nonpositive totals after upward rounding.
+The first and joint partial searches free different subsets of the original multipliers. The larger list therefore need not yield the larger certified value. Each certificate applies to the entire augmented system by giving the remaining rows weight zero. [The exact checks](src/results33.py) recompute every column twice. All columns other than the unit and objective have nonpositive totals after upward rounding.
+
+### A short way to rule out the assignment
+
+The [three-entry obstruction](proofs/repricing33.md#a-three-entry-obstruction) uses a two-by-two reflection matrix. Its diagonal entries are approximately 0.005260646 and 0.00000000002199531. The off-diagonal entry is approximately 0.0001626162. Its square exceeds the product of the diagonal entries by a factor greater than 228,537. The [quick check](run_checks.py) proves the strict inequality with integers. This ratio describes only this submatrix.
 
 ## From four paths to one inequality
 
@@ -51,6 +56,7 @@ Contract with the corresponding slices of $A$. The $K$ term cancels, giving $\la
 | [Final example, mask 1](separators/mask1.tsv) | 284 | 0.00024327260541 | 0.00024327320437 |
 | [Final example, mask 5](separators/mask5.tsv) | 143 | 0.00034346311655 | 0.00034372723355 |
 | [Same example, common tensor](separators/tensor33.tsv) | 109 | 0.02498021749248 | 0.02644466332797 |
+| [Same example, two-by-two minor](separators/minor33.tsv) | 3 | 0.00000002033247 | 0.00000063904912 |
 
 Each table encodes $\sum_j c_jx_j\ge0$. Positive contributions give supply, negative contributions give demand after taking their absolute value, and both are divided by $\max_j|c_j|$. Decimal values here are rounded. The incoming excess of approximately 9.49% describes this one inequality.
 
@@ -87,4 +93,4 @@ This interval refers only to the original list. The upper endpoint gives no uppe
 
 ## Data layout
 
-The [certificate archive](data/certificate.zip) contains the old weights, rational vector, binary corner distribution and two original unpriced inequalities. The [coordinates archive](data/coordinates.zip) contains the original coordinate dictionary and incoming example. The [new directions](data/repricing33.zip), [integer prices](data/prices33.zip) and [shared source directions](../beta6/directions.zip) preserve the refit. Exact integer numerators can exceed ordinary spreadsheet precision. The [four tables](separators) allow inspection without loading the complete model. File numbers in source module names identify stages of the calculation.
+The [certificate archive](data/certificate.zip) contains the old weights, rational vector, binary corner distribution and two original unpriced inequalities. The [coordinates archive](data/coordinates.zip) contains the original coordinate dictionary and incoming example. The [new directions](data/repricing33.zip), [follow-up directions](data/follow33.zip), [initial integer prices](data/prices33.zip), [refined prices](data/refined33.zip) and [shared source directions](../beta6/directions.zip) preserve the refit. Exact integer numerators can exceed ordinary spreadsheet precision. The [five tables](separators) allow inspection without loading the complete model. File numbers in source module names identify stages of the calculation.

@@ -80,20 +80,39 @@ def repair(s, weights):
 def model(s, stage):
     n = len(s.eq) + 1
     rows = s.eq + [s.onevec] + s.rows
-    old = read('dualgoodx32')
+    if stage == 'all':
+        return list(range(len(rows))), [0]*len(rows), 1400, 8e-9, UNIT
+    follow = stage == 'follow'
+    minor = stage == 'minor'
+    old = read('dualactive33' if minor else 'dualfirst33' if follow else 'dualgoodx32')
     old.extend([0] * (len(rows)-len(old)))
-    assert account(rows, old, len(s.k))[s.y] == UNIT
+    dy = account(rows, old, len(s.k))[s.y]
+    if follow or minor:
+        assert dy > 0
+        old = [(w*UNIT + dy//2)//dy for w in old]
+        dy = account(rows, old, len(s.k))[s.y]
+    else:
+        assert dy == UNIT
     if stage == 'active':
         # All old positive prices are free. Every added row is available.
         keep = list(range(n)) + [i for i in range(n, len(rows))
                                  if i >= n + challenge33.BASE or old[i] > 0]
-        return keep, [0]*len(rows), 1300, 8e-9
-    wide = stage == 'first'
+        return keep, [0]*len(rows), 1300, 8e-9, dy
+    wide = stage in ('first', 'follow', 'minor')
     cutoff, size, step = (5e-5, 80, 2) if wide else (.001, 42, 1)
+    priority = set()
+    if follow:
+        cutoff, size = 2e-5, 125
+        priority = set(read('priority33'))
+        assert len(priority) == 990 and all(0 <= i < challenge33.BASE for i in priority)
+    if minor:
+        cutoff, size, step = 8e-6, 175, 3
+        priority = set(read('release33'))
+        assert len(priority) == 1178 and all(0 <= i < challenge33.BASE for i in priority)
     keep = list(range(n))
     for i, r in enumerate(s.rows):
         w = old[n+i]
-        if (i >= challenge33.BASE or (w > cutoff*UNIT and len(r) <= size)
+        if (i >= challenge33.BASE or i in priority or (w > cutoff*UNIT and len(r) <= size)
                 or (i >= 118607 and len(r) <= 80) or (w > 1e15 and len(r) <= 8)):
             keep.append(n+i)
     if not wide:
@@ -104,15 +123,19 @@ def model(s, stage):
     for i in keep:
         if i >= n:
             fixed[i] = max(0, old[i] - step*UNIT)
-    return keep, fixed, (1500 if wide else 470), (5e-9 if wide else 1e-8)
+    if minor:
+        return keep, fixed, 1100, 1e-8, dy
+    if follow:
+        return keep, fixed, 1200, 6e-9, dy
+    return keep, fixed, (1500 if wide else 470), (5e-9 if wide else 1e-8), dy
 
 
 def search(s, stage):
-    keep, fixed, scale, tol = model(s, stage)
+    keep, fixed, scale, tol, dy = model(s, stage)
     e = len(s.eq)
     rows = s.eq + [s.onevec] + s.rows
     residual = account(rows, fixed, len(s.k))
-    residual[s.y] -= UNIT
+    residual[s.y] -= dy
     active = [rows[i] for i in keep]
     columns = sorted({j for row in active for j in row})
     ids = {j: i for i, j in enumerate(columns)}
@@ -157,7 +180,7 @@ def search(s, stage):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--stage", choices=("first", "joint", "active"), default="active")
+    parser.add_argument("--stage", choices=("first", "joint", "active", "follow", "all", "minor"), default="all")
     args = parser.parse_args()
     if args.output.exists():
         raise SystemExit("Choose an unused filename")
@@ -165,7 +188,8 @@ def main():
     for step in (replay.pencils, replay.adjacent, replay.transfers,
                  replay.four_paths, challenge33.append):
         step(s)
-    n = {"first": 151386, "joint": 153767, "active": 153774}[args.stage]
+    n = {"first": 151386, "joint": 153767, "active": 153774,
+         "follow": 158984, "all": 158984, "minor": 159814}[args.stage]
     s.tags = s.tags[:n]
     s.rows = s.rows[:n]
     weights = search(s, args.stage)

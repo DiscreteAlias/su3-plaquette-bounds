@@ -7,7 +7,7 @@ Consider the isotropic Wilson measure on a four-dimensional periodic hypercube o
 | Coupling | Conditional lower bound with a public replay | Open target, approximately | Evidence |
 |---|---:|---:|---|
 | $6$ | $u_L>0.47341199936331$ | 0.48544515497825 | [Regenerated certificates](beta6/README.md) · [Original five rounds](certificates/README.md) |
-| $32/5=6.4$ | $u_L>0.50159516875173$ | 0.52776954201452 | [Repriced certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
+| $32/5=6.4$ | $u_L>0.50210852911363$ | 0.52776954201452 | [Repriced certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
 
 The verifiers reconstruct finite inequalities and check their arithmetic. Applying the results to the Wilson measure depends on the transfer, spectral, reflection and marginal arguments. **Those mathematical steps are open for review.** Neither row reaches the proposed target $t+72t^5t'$, where $t=(\log\int e^{\beta \operatorname{Re}\operatorname{Tr}(U)/3}\,dU)'$.
 
@@ -28,15 +28,15 @@ python3 -I -B beta6/run_checks.py
 python3 -I -B beta64/run_checks.py
 ~~~
 
-At 6.4 the quick check evaluates four explicit inequalities. The full replay rebuilds the original model and the 153,774-row extension, checks the lower certificates and exhibits violations by the original model's feasible vector. Neither coupling requires an optimizer for verification.
+At 6.4 the quick check evaluates five explicit inequalities. The full replay rebuilds the original model and the 159,814-row extension, checks the lower certificates and exhibits violations by the original model's feasible vector. Neither coupling requires an optimizer for verification.
 
 ## What changes at 6.4
 
 Four spatial paths meet one marked link. Comparing paths separately can let each pair choose different cross terms. A common slab forces their projections to agree when a path is reflected or viewed from the other end. A [136-coordinate inequality](beta64/separators/incoming.tsv) eliminates the exchange variables and excludes a candidate at $u\simeq0.50291069438$, even when those variables can all change.
 
-A [second candidate](beta64/README.md#what-the-witness-establishes) passes the original 131,138 tests at $u\simeq0.50295197378$. Its arm masks and corner bits admit an ordinary joint distribution. A [109-coordinate comparison](beta64/separators/tensor33.tsv) excludes it for every choice of hidden transfers at fixed measured coordinates. The demand exceeds the supply by 5.86%. Neither candidate gives an upper bound on the physical plaquette.
+A [second candidate](beta64/README.md#what-the-witness-establishes) passes the original 131,138 tests at $u\simeq0.50295197378$. Its arm masks and corner bits admit an ordinary joint distribution. A [109-coordinate comparison](beta64/separators/tensor33.tsv) excludes it for every choice of hidden transfers at fixed measured coordinates. The demand exceeds the supply by 5.86%. A [three-entry check](beta64/separators/minor33.tsv) also suffices. A required two-by-two reflection matrix has negative determinant. Neither candidate gives an upper bound on the physical plaquette.
 
-Repricing 10,836 directions from six at $32/5$ finds 378 further violations of this assignment. The [expanded calculation](beta64/proofs/repricing33.md) includes the two earlier unpriced exclusions and new inequalities for conditional arm probabilities, shared output masses and signed transfers. It lifts the certified floor from 0.50138151809077 to 0.50159516875173. Whether different marginals could attain the rejected value remains open.
+Repricing 10,836 directions from six at $32/5$ finds 378 further violations of this assignment. The [expanded calculation](beta64/proofs/repricing33.md) includes the two earlier unpriced exclusions and new inequalities for conditional arm probabilities, shared output masses and signed transfers. It lifts the certified floor from 0.50138151809077 to 0.50210852911363. Whether different marginals could attain the rejected value remains open.
 
 ## What changes at six
 
