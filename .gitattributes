@@ -3,3 +3,5 @@ certificates/** -text
 *.pdf binary
 *.zip binary
 *.gz binary
+beta64/** -text
+mixed6/** -text

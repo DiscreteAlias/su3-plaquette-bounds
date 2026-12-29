@@ -1,36 +1,45 @@
 # Plaquette bounds for four-dimensional SU(3)
 
-**Research draft for public review** · [Nine-page note](certificates/Lunars-SU3-Shared-Outputs.pdf) · [Verification guide](certificates/README.md) · [Analytic review](certificates/review/analytic/review.md)
+**Research draft for public review** · [Reproduction guide](REPRODUCING.md) · [Four-path argument](beta64/README.md) · [Mixed reflection at six](mixed6/README.md)
 
-Consider the isotropic Wilson measure on a periodic four-dimensional hypercube of even side $L\ge 4$. Use probability Haar measure and count each unoriented plaquette once. At $\beta=6$ the proposed finite-volume lower bound is
+Consider the isotropic Wilson measure on a four-dimensional periodic hypercube of even side $L\ge4$. Use probability Haar measure, count each unoriented plaquette once and write $u_L(\beta)=\mathbb E[\operatorname{Re}\operatorname{Tr}(U_p)/3]$.
 
-$$
-u_L(6)=\mathbb E\!\left[\frac{\operatorname{Re}\operatorname{Tr} U_p}{3}\right]
-> 0.47236974610408.
-$$
+| Coupling | Conditional lower bound with a public replay | Open target, approximately | Evidence |
+|---|---:|---:|---|
+| $6$ | $u_L>0.47236974610408$ | 0.48544515497825 | [Shared-output certificate](certificates/README.md) · [Nine-page note](certificates/Lunars-SU3-Shared-Outputs.pdf) |
+| $32/5=6.4$ | $u_L>0.50138151809077$ | 0.52776954201452 | [Four-path certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
 
-The code verifies the finite arithmetic using integer and rational operations. Applying that arithmetic to the Wilson measure depends on the analytic transfer, reflection, representation and marginal arguments. **Those arguments are open for review.** The larger target $u_L(6)\ge 0.485445154978\ldots$ remains open.
+The verifiers reconstruct finite inequalities and check their arithmetic. Applying the results to the Wilson measure depends on the transfer, spectral, reflection and marginal arguments. **Those mathematical steps are open for review.** Neither row reaches the proposed target $t+72t^5t'$, where $t=(\log\int e^{\beta \operatorname{Re}\operatorname{Tr}(U)/3}\,dU)'$.
 
-## Reproduce the bound
+## Start here
 
-Run these commands from the repository root with Python 3.11 or newer. The verifier uses the standard library and runs offline. Allow several minutes. Keep Python assertions enabled.
+From the repository root, Python 3.12 with assertions enabled can run these three checks using only the standard library.
 
 ~~~sh
-python3 -B certificates/run_checks.py --integrity-only
 python3 -B certificates/run_checks.py
+python3 -I -B -S mixed6/check_tv.py
+python3 -I -B -S beta64/run_checks.py --quick
 ~~~
 
-The first command checks the files against the certificate manifest. The second rebuilds five rounds of inequalities, verifies each weighted sum and its residual bound, and checks rational points against the corresponding constraints. It should finish with **PASS**. A log from a successful run is insufficient on its own.
-
-For a second arithmetic reconstruction, a census of the conditional matrices and the earlier certificate replay, run the extended command on Linux.
+For the full 6.4 replay, install NumPy as described in [REPRODUCING.md](REPRODUCING.md) and run
 
 ~~~sh
-python3 -B certificates/run_checks.py --independent --history
+python3 -I -B beta64/run_checks.py
 ~~~
 
-[What gets checked](REPRODUCING.md) describes the expected values, software requirements, error checks and limits of the independent reconstruction.
+The quick check evaluates three explicit inequalities. Only the full replay reconstructs all 131,138 inequalities, verifies the final lower bound and checks a feasible vector for that finite list. No optimizer is needed.
 
-## Where the extra information comes from
+## What changes at 6.4
+
+Four spatial paths meet one marked link. Comparing paths separately can let each pair choose different cross terms. A common slab forces their projections to agree when a path is reflected or viewed from the other end. A [136-coordinate inequality](beta64/separators/incoming.tsv) eliminates the exchange variables and excludes a candidate at $u\simeq0.50291069438$, even when those variables can all change.
+
+A [second candidate](beta64/README.md#what-the-witness-establishes) passes the final finite list at $u\simeq0.50295197378$. Its ordered arm masks and four corner bits admit an ordinary joint distribution. Two further matrix inequalities exclude these marginals once conditional reflection positivity is imposed. Those inequalities are outside the stated lower certificate. Neither candidate is an upper bound on the physical plaquette.
+
+## What changes at six
+
+The original [analytical review](certificates/review/analytic/review.md) and the five-round certificate are preserved. A separate [mixed-reflection test](mixed6/README.md) gives a quantitative obstruction to repairing an example by changing the six-face table alone. The two projected distributions must move by a combined total variation greater than 0.05531930. This is a statement about that example and a specified set of tests.
+
+### Shared outputs in the original certificate
 
 A marked square can reach the same output event through different input representations. A lower bound that compares each input with that output separately can use the same probability twice. The [simultaneous comparison](certificates/review/analytic/simultaneous.md) counts each physical output once.
 
@@ -42,7 +51,7 @@ $$
 
 An earlier point passes every one of the 6,400 four-label matrix tests but violates this inequality on 11 exteriors. See [the exact test](certificates/simple.py) and page 4 of the note.
 
-## What the relaxation can prove
+### Limits of the original coupling-six relaxation
 
 Put $h(U)=\operatorname{Re}\operatorname{Tr}(U)/3$, $t=(\log\int e^{\beta h}\,\mathrm dU)'$ and $y=(u_L-t)/(t'/t)$. For the relaxation defined on page 9, the certificate and a separate feasible point imply
 
@@ -51,11 +60,11 @@ $$
 < 72t^6 = 0.409721282008\ldots .
 $$
 
-The feasible point rules out deriving the full target from these constraints alone. It gives **no upper bound on the physical plaquette**. The next question is whether using both insertion signs together or choosing separate cap parameters by representation excludes that point.
+The feasible point rules out deriving the full target from these constraints alone. It gives **no upper bound on the physical plaquette**.
 
 ## Review and context
 
-This work was developed with AI assistance. The separate adversarial reviews used AI agents and share parts of the earlier model generator. The results have no external peer-review or proof-assistant certification. In particular, the final directed allocation argument postdates those reviews.
+This work was developed with AI assistance. The arithmetic checks share parts of the model generator. The results have no external peer-review or proof-assistant certification. Please distinguish a failure of the finite replay from a gap in the analytic reduction. In particular, the orientation of the reflected open paths, the shared output charges and the transfer to conditional arm matrices merit scrutiny.
 
 [Guo, Li, Yang and Zhu, *Bootstrapping SU(3) lattice Yang-Mills theory*, JHEP 12 (2025) 033](https://doi.org/10.1007/JHEP12(2025)033) give relevant plaquette bounds using a Wilson-loop bootstrap. This repository makes no claim of priority or improvement over their numerical bound. A comparison requires matching normalizations, volumes and the scope of each certificate.
 
