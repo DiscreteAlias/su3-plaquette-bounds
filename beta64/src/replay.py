@@ -167,7 +167,7 @@ def finish(state):
         row = outer32.row(state, data, rec)
         assert tensor.short32.ratio(row, z, True) > 1
     print("Both further conditional exclusions PASS", flush=True)
-    print("FOUR PATHS PASS", flush=True)
+
 
 
 if __name__ == "__main__":
@@ -177,3 +177,8 @@ if __name__ == "__main__":
     transfers(state)
     four_paths(state)
     finish(state)
+    import challenge33, crosscheck33, results33
+    challenge33.append(state)
+    crosscheck33.crosscheck(state)
+    results33.verify(state)
+    print("FOUR PATHS PASS", flush=True)

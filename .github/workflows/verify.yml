@@ -76,6 +76,8 @@ jobs:
           python3 -m venv .venv
           .venv/bin/python -m pip install --only-binary=:all: numpy==2.3.5
       - name: Check the deleted-star coefficients and the full certificate at 6.4
+        shell: bash
         run: |
           .venv/bin/python -I -B mixed6/check_haar.py
-          .venv/bin/python -I -B beta64/run_checks.py
+          .venv/bin/python -I -B beta64/run_checks.py | tee "$RUNNER_TEMP/plaquette64.log"
+          python3 -I -B -S beta64/check_claim.py "$RUNNER_TEMP/plaquette64.log"

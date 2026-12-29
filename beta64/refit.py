@@ -1,0 +1,179 @@
+"""Optional price search. Run with -I -B and a new output path from the repo root."""
+from argparse import ArgumentParser
+from fractions import Fraction
+import json
+from pathlib import Path
+import sys
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+if not __debug__:
+    raise SystemExit("Python assertions must be enabled")
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+import numpy as np
+from scipy.optimize._highspy._core import _Highs as Highs
+import replay
+import challenge33
+from graph19 import read
+from newbase import t, delta
+
+UNIT = 10**23
+
+
+def account(rows, weights, columns):
+    q = [0] * columns
+    for row, weight in zip(rows, weights, strict=True):
+        if weight:
+            scale = max(map(abs, row.values()))
+            for j, c in row.items():
+                q[j] -= (-c * weight) // scale
+    return q
+
+
+def repair(s, weights):
+    """Construct a directed elimination order and pay positive errors in reverse."""
+    e = len(s.eq)
+    rows = s.eq + [s.onevec] + s.rows
+    q = account(rows, weights, len(s.k))
+    roots = {s.one, s.y}
+    steps = []
+
+    def extend(i, sign):
+        new = rows[i].keys() - roots
+        if new:
+            assert all(sign * rows[i][j] < 0 for j in new)
+            steps.append((i, sign, new))
+            roots.update(new)
+
+    for _ in range(20):
+        start = len(roots)
+        for i, row in enumerate(s.eq):
+            coeff = [v for j, v in row.items() if j not in roots]
+            if coeff and not min(coeff) < 0 < max(coeff):
+                extend(i, 1 if max(coeff) < 0 else -1)
+        if len(roots) == start:
+            break
+    for sweep in range(3):
+        start = len(roots)
+        for k, row in enumerate(s.rows):
+            if not sweep and s.tags[k] != 'live31.word':
+                continue
+            if len(row) <= 500 and all(j in roots or v < 0 for j, v in row.items()):
+                extend(k + e + 1, 1)
+        if all(j in roots or v <= 0 for j, v in enumerate(q)) or len(roots) == start:
+            break
+    for i, sign, new in reversed(steps):
+        if max(q[j] for j in new) <= 0:
+            continue
+        r = rows[i]
+        pay = max(-((-q[j]) // (-sign*r[j])) for j in new)
+        weights[i] += sign * pay * max(map(abs, r.values()))
+        for j, v in r.items():
+            q[j] += sign * pay * v
+    assert q == account(rows, weights, len(s.k))
+    assert min(weights[e+1:]) >= 0 and q[s.y] > 0
+    assert max(v for j, v in enumerate(q) if j not in (s.one, s.y)) <= 0
+    y = Fraction(weights[e] - q[s.one], q[s.y])
+    print("Exact y", y)
+    assert 0 < y < 1 and t[0]+delta[0]*y > Fraction("0.50138151809077")
+
+
+def model(s, stage):
+    n = len(s.eq) + 1
+    rows = s.eq + [s.onevec] + s.rows
+    old = read('dualgoodx32')
+    old.extend([0] * (len(rows)-len(old)))
+    assert account(rows, old, len(s.k))[s.y] == UNIT
+    if stage == 'active':
+        # All old positive prices are free. Every added row is available.
+        keep = list(range(n)) + [i for i in range(n, len(rows))
+                                 if i >= n + challenge33.BASE or old[i] > 0]
+        return keep, [0]*len(rows), 1300, 8e-9
+    wide = stage == 'first'
+    cutoff, size, step = (5e-5, 80, 2) if wide else (.001, 42, 1)
+    keep = list(range(n))
+    for i, r in enumerate(s.rows):
+        w = old[n+i]
+        if (i >= challenge33.BASE or (w > cutoff*UNIT and len(r) <= size)
+                or (i >= 118607 and len(r) <= 80) or (w > 1e15 and len(r) <= 8)):
+            keep.append(n+i)
+    if not wide:
+        kinds = {'R', 'X', 'seven', 'J', 'exchange31'}
+        cols = {j for k, j in s.k.items() if j < 7586 or k[0] in kinds}
+        keep = [i for i in keep if i >= n + challenge33.BASE or cols.issuperset(rows[i])]
+    fixed = old.copy()
+    for i in keep:
+        if i >= n:
+            fixed[i] = max(0, old[i] - step*UNIT)
+    return keep, fixed, (1500 if wide else 470), (5e-9 if wide else 1e-8)
+
+
+def search(s, stage):
+    keep, fixed, scale, tol = model(s, stage)
+    e = len(s.eq)
+    rows = s.eq + [s.onevec] + s.rows
+    residual = account(rows, fixed, len(s.k))
+    residual[s.y] -= UNIT
+    active = [rows[i] for i in keep]
+    columns = sorted({j for row in active for j in row})
+    ids = {j: i for i, j in enumerate(columns)}
+    cost = np.array([0. if j == s.one else -residual[j]*scale/UNIT for j in columns])
+    starts = np.cumsum([0]+[len(row) for row in active])
+    values = np.fromiter((v/m for row in active for m in [max(map(abs, row.values()))]
+                          for v in row.values()), float)
+    indices = np.fromiter((ids[j] for row in active for j in row), np.int32)
+    low = np.zeros(len(active))
+    low[keep.index(e)] = scale
+    high = low.copy()
+    high[keep.index(e)+1:] = np.inf
+
+    def solver():
+        h = Highs()
+        options = dict(solver="ipm", presolve="off", run_crossover="off", threads=1,
+                       ipm_optimality_tolerance=tol, ipm_iteration_limit=130,
+                       small_matrix_value=1.001e-12)
+        for k, v in options.items():
+            h.setOptionValue(k, v)
+        return h
+
+    h = solver()
+    n = len(columns)
+    h.addCols(n, cost, np.zeros(n), np.full(n, np.inf), 0, [], [], [])
+    h.addRows(len(active), low, high, len(values), starts[:-1], indices, values)
+    del values, indices
+    h.setOptionValue("presolve", "on")
+    h.presolve()
+    small = solver()
+    small.passModel(h.getPresolvedLp())
+    small.run()
+    print("Search status", small.getModelStatus(), h.postsolve(small.getSolution()))
+    raw = np.array(h.getSolution().row_dual)/scale
+    for i, z in zip(keep, raw, strict=True):
+        w = int(round(z*UNIT))
+        fixed[i] += w if i <= e else max(0, w)
+    repair(s, fixed)
+    return fixed
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--stage", choices=("first", "joint", "active"), default="active")
+    args = parser.parse_args()
+    if args.output.exists():
+        raise SystemExit("Choose an unused filename")
+    s = replay.reconstruct()
+    for step in (replay.pencils, replay.adjacent, replay.transfers,
+                 replay.four_paths, challenge33.append):
+        step(s)
+    n = {"first": 151386, "joint": 153767, "active": 153774}[args.stage]
+    s.tags = s.tags[:n]
+    s.rows = s.rows[:n]
+    weights = search(s, args.stage)
+    with ZipFile(args.output, 'x') as archive:
+        archive.writestr(ZipInfo('dual' + args.stage + '33.json'),
+                         json.dumps(weights, separators=(',', ':')).encode(),
+                         compress_type=ZIP_DEFLATED)
+
+
+if __name__ == "__main__":
+    main()

@@ -18,6 +18,7 @@ TESTS = (
     ("incoming", 136, "coordinates", "witrich31"),
     ("mask1", 284, "certificate", "witouter32"),
     ("mask5", 143, "certificate", "witouter32"),
+    ("tensor33", 109, "certificate", "witouter32"),
 )
 
 
@@ -75,9 +76,11 @@ def arithmetic():
         assert needed > paid > 0
         if tag == "incoming":
             assert 10000 * needed > 10949 * paid
+        if tag == "tensor33":
+            assert 10000 * needed > 10586 * paid
         deficit = Fraction(needed - paid, largest * witness[2889])
         print(f"{tag}: {size} terms, normalized deficit {float(deficit):.12g}")
-    print("Three integer pairings PASS")
+    print("Four integer pairings PASS")
 
 
 def matrices():
@@ -102,7 +105,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--integrity-only", action="store_true", help="Check hashes and ZIP integrity")
-    group.add_argument("--quick", action="store_true", help="Also check the three explicit integer pairings")
+    group.add_argument("--quick", action="store_true", help="Also check the four explicit integer pairings")
     group.add_argument("--short", action="store_true", help="Also reconstruct the three rows from the model")
     args = parser.parse_args()
     integrity()
