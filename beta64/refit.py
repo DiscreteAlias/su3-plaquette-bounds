@@ -93,15 +93,26 @@ def model(s, stage):
         return list(range(len(rows))), [0]*len(rows), 1400, 8e-9, UNIT
     follow = stage == 'follow'
     minor = stage == 'minor'
-    old = read('dualactive33' if minor else 'dualfirst33' if follow else 'dualgoodx32')
+    project = stage == 'project'
+    seed = {'minor': 'dualactive33', 'follow': 'dualfirst33', 'project': 'dualall33'}
+    old = read(seed.get(stage, 'dualgoodx32'))
     old.extend([0] * (len(rows)-len(old)))
     dy = account(rows, old, len(s.k))[s.y]
-    if follow or minor:
+    if follow or minor or project:
         assert dy > 0
         old = [(w*UNIT + dy//2)//dy for w in old]
         dy = account(rows, old, len(s.k))[s.y]
     else:
         assert dy == UNIT
+    if project:
+        keep = list(range(n))
+        for i, row in enumerate(s.rows):
+            if i >= 158984 or (old[n+i] > .007*UNIT and len(row) <= 42):
+                keep.append(n+i)
+        fixed = old.copy()
+        for i in keep[n:]:
+            fixed[i] = max(0, old[i] - 2*UNIT)
+        return keep, fixed, 1340, 1e-8, dy
     if stage == 'active':
         # All old positive prices are free. Every added row is available.
         keep = list(range(n)) + [i for i in range(n, len(rows))
@@ -191,7 +202,7 @@ def search(s, stage, time_limit=None):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--stage", choices=("first", "joint", "active", "follow", "all", "minor"), default="all")
+    parser.add_argument("--stage", choices=("first", "joint", "active", "follow", "all", "minor", "project"), default="all")
     parser.add_argument("--time-limit", type=float, help="HiGHS time limit in seconds")
     args = parser.parse_args()
     if args.time_limit is not None and not 0 < args.time_limit < float("inf"):
@@ -203,7 +214,7 @@ def main():
                  replay.four_paths, challenge33.append):
         step(s)
     n = {"first": 151386, "joint": 153767, "active": 153774,
-         "follow": 158984, "all": 158984, "minor": 159814}[args.stage]
+         "follow": 158984, "all": 158984, "minor": 159814, "project": 160801}[args.stage]
     s.tags = s.tags[:n]
     s.rows = s.rows[:n]
     bind33.check(s)

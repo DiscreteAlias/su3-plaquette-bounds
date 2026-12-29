@@ -3,7 +3,7 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50222066402605.
+u_L(6.4)>0.50222392044256.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
@@ -22,7 +22,7 @@ The short calculation derives five explicit inequalities and reproduces their ta
 
 ## Repricing at 6.4
 
-The [new calculation](proofs/repricing33.md) adds 28,676 indexed comparisons to the 131,138-row system. It keeps the 46,052 coordinates, including every signed transfer represented by nonnegative columns. The exact assignment at $u\simeq0.50295197378$ violates 13,309 additions. Of those, 13,296 depend only on the measured coordinates. Changing exchange variables alone cannot satisfy them.
+The [new calculation](proofs/repricing33.md) adds 29,663 indexed comparisons to the 131,138-row system. It keeps the 46,052 coordinates, including every signed transfer represented by nonnegative columns. The exact assignment at $u\simeq0.50295197378$ violates 13,351 additions. Of those, 13,338 depend only on the measured coordinates. Changing exchange variables alone cannot satisfy them.
 
 | Checkpoint | Inequalities available | Positive inequality prices | Strict lower bound |
 |---|---:|---:|---:|
@@ -33,8 +33,9 @@ The [new calculation](proofs/repricing33.md) adds 28,676 indexed comparisons to 
 | Active prices and seven tensor tests | 153,774 | 111,936 | 0.50210852911363 |
 | Partial refit with all 830 added minors | 159,814 | 119,673 | 0.50219845060722 |
 | Every multiplier free on the 158,984-row list | 158,984 | 145,149 | 0.50222066402605 |
+| Updated two-coordinate tests | 160,801 | 146,905 | 0.50222392044256 |
 
-The last search freed every multiplier on the first 158,984 rows. It stopped at the time limit, and the [corrected integer weights](proofs/repricing33.md#releasing-every-multiplier-on-158984-rows) certify the strongest entry. The search with 830 additional principal-minor tests freed only some of the older multipliers. This explains why including more comparisons need not give a stronger certificate in these runs. Each certificate applies to the entire augmented system by giving the remaining rows weight zero. [The exact checks](src/results33.py) recompute every column twice. All columns other than the unit and objective have nonpositive totals after upward rounding.
+The [strongest certificate](proofs/repricing33.md#updating-two-coordinate-directions) uses all 1,817 principal-minor comparisons and 10,680 repriced directions. The [158,984-row search](proofs/repricing33.md#releasing-every-multiplier-on-158984-rows) freed every multiplier and stopped at the time limit. The two longer lists were tested with partial refits. Their values depend on which older weights were allowed to change. Each certificate applies to the entire augmented system by giving the remaining rows weight zero. [The exact checks](src/results33.py) recompute every column twice. All columns other than the unit and objective have nonpositive totals after upward rounding.
 
 ### A short way to rule out the assignment
 
@@ -96,10 +97,11 @@ This interval refers only to the original list. The upper endpoint gives no uppe
 
 ## Data layout
 
-The [certificate archive](data/certificate.zip) contains the old weights, rational vector, binary corner distribution and two original unpriced inequalities. The [coordinates archive](data/coordinates.zip) contains the original coordinate dictionary and incoming example. The [new directions](data/repricing33.zip), [follow-up directions](data/follow33.zip), [initial integer prices](data/prices33.zip), [refined prices](data/refined33.zip) and [shared source directions](../beta6/directions.zip) preserve the refit. Exact integer numerators can exceed ordinary spreadsheet precision. The [five tables](separators) allow inspection without loading the complete model. File numbers in source module names identify stages of the calculation.
+The [certificate archive](data/certificate.zip) contains the old weights, rational vector, binary corner distribution and two original unpriced inequalities. The [coordinates archive](data/coordinates.zip) contains the original coordinate dictionary and incoming example. The [new directions](data/repricing33.zip), [follow-up directions](data/follow33.zip), [updated minor directions](data/project33.zip), [initial integer prices](data/prices33.zip), [refined prices](data/refined33.zip) and [shared source directions](../beta6/directions.zip) preserve the refit. Exact integer numerators can exceed ordinary spreadsheet precision. The [five tables](separators) allow inspection without loading the complete model. File numbers in source module names identify stages of the calculation.
 
 ## Refit archives
 
 - [Follow-up partial refit](data/dualfollow33.zip) on 158,984 inequalities certifies $u_L>0.50180152053460$.
 - [Partial refit with all 830 added minors](data/dualminor33.zip) on 159,814 inequalities certifies $u_L>0.50219845060722$.
 - [Every multiplier free on the 158,984-row list](data/dualall33.zip) on 158,984 inequalities certifies $u_L>0.50222066402605$.
+- [Updated two-coordinate tests](data/dualproject33.zip) on 160,801 inequalities certifies $u_L>0.50222392044256$.

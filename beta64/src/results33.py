@@ -6,7 +6,15 @@ import bind33
 import verify24
 import verify27
 
-CHECKPOINTS = (('joint33', 153767, '0.50153090475060'), ('first33', 151386, '0.50159516875173'), ('follow33', 158984, '0.50180152053460'), ('active33', 153774, '0.50210852911363'), ('minor33', 159814, '0.50219845060722'), ('all33', 158984, '0.50222066402605'))
+CHECKPOINTS = (
+    ('joint33', 153767, '0.50153090475060'),
+    ('first33', 151386, '0.50159516875173'),
+    ('follow33', 158984, '0.50180152053460'),
+    ('active33', 153774, '0.50210852911363'),
+    ('minor33', 159814, '0.50219845060722'),
+    ('all33', 158984, '0.50222066402605'),
+    ('project33', 160801, '0.50222392044256'),
+)
 
 
 def negative_controls(state, weights):
@@ -24,7 +32,7 @@ def negative_controls(state, weights):
 
 
 def verify(s):
-    assert len(s.rows) == 159814 and len(s.eq) == 10570 and len(s.k) == 46052
+    assert len(s.rows) == 160801 and len(s.eq) == 10570 and len(s.k) == 46052
     bind33.check(s)
     archived = {key for key in index_files() if key.startswith('dual')}
     expected = {'dualgoodx32.json'} | {'dual'+tag+'.json' for tag, _, _ in CHECKPOINTS}
@@ -39,9 +47,16 @@ def verify(s):
         a = read('dual'+tag)
         assert len(a) == 10571+end and all(type(x) is int for x in a)
         assert min(a[10571:]) >= 0
+        if tag == 'project33':
+            edges = [0, 131138, 141974, 141976, 151386, 153767, 153774, 158984, 159814, 160801]
+            counts = [sum(w > 0 for w in a[10571+i:10571+j]) for i, j in zip(edges, edges[1:])]
+            assert counts == [117520, 10680, 2, 9349, 2375, 7, 5155, 830, 987]
+            print("Positive inequality prices by block", counts, flush=True)
         # Verify with two independent implementations of upward rounding.
         y = verify24.price(state, tag)
         assert y == verify27.check2(state, tag)
+        if tag == 'project33':
+            assert y == Q(1718301291978238501901, 4347826086980032722894)
         lower = verify24.t[0]+verify24.delta[0]*y
         assert lower > Q(floor) > best
         assert int(lower * 10**14) == Q(floor)*10**14
