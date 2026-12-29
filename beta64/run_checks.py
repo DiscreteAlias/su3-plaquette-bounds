@@ -19,6 +19,7 @@ TESTS = (
     ("mask1", 284, "certificate", "witouter32"),
     ("mask5", 143, "certificate", "witouter32"),
     ("tensor33", 109, "certificate", "witouter32"),
+    ("minor33", 3, "certificate", "witouter32"),
 )
 
 
@@ -78,9 +79,15 @@ def arithmetic():
             assert 10000 * needed > 10949 * paid
         if tag == "tensor33":
             assert 10000 * needed > 10586 * paid
+        if tag == "minor33":
+            assert seen == {17928, 23318, 33226}
+            x, y, z = (witness[i] for i in (17928, 23318, 33226))
+            assert y*y > 228537*x*z > 0
+            assert x - 64*y + 1024*z < 0
+            assert 100*needed > 3142*paid
         deficit = Fraction(needed - paid, largest * witness[2889])
         print(f"{tag}: {size} terms, normalized deficit {float(deficit):.12g}")
-    print("Four integer pairings PASS")
+    print("Five integer pairings PASS")
 
 
 def matrices():

@@ -21,6 +21,15 @@ def main(k):
             tensor32.append(s,[read('tensorgram32')[4]])
         plan=[[i-118607 if i<120089 else 593,q]for i,q in read('cut32')[2]]
         describe(eliminate32.reduce(s,plan),read('witrich31'))
+    elif k=='minor33':
+        import challenge33, gram30
+        plans = [(name, item) for name, group in challenge33.plans_at_six() for item in group]
+        name, rec = plans[6197]
+        assert name == 'gram30' and rec[:3] == ['J', 0, 2]
+        assert [(i, x) for i, x in enumerate(rec[3]) if x] == [(19, 19649), (74, -10000000)]
+        row = gram30.row(s, rec)
+        assert row == {17928: 19649**2, 23318: -2*19649*10**7, 33226: 10**14}
+        describe(row, read('witouter32'))
     elif k=='tensor33':
         record = read('skew33')[0]
         tensor32.append(s, [record])

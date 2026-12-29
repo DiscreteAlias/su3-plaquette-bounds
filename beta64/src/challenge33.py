@@ -7,14 +7,14 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from graph19 import read
-import newbase
+import newbase, minors33
 import adjacent30, charged30, defect30, fourarm32, gram30, heavy30, leap30
 import mode32, monogamy29, retained32, rotate29, splice31, swap31, symmetric29
 import transmono29, multipath32, outer32, tensor32
 import corner33, forward33, matrix33, pooled33, translated33, transport33
 
 BASE = 131138
-END = 153774
+END = 159814
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'beta6' / 'directions.zip'
 SOURCE_DIGEST = 'bf65f6bfd50d7bd63cee5dd9ed70978f824ca90feadc5ada34808fca22d8a890'
@@ -88,9 +88,17 @@ def append(s):
     audit(s, 151386, z, seen, 2381, 2381, 2371)
     tensor32.append(s, read('skew33'))
     audit(s, 153767, z, seen, 7, 7, 4)
-    assert len(seen) == 22636 and len(s.rows) == END
+    assert len(seen) == 22636 and len(s.rows) == 153774
+    blocks(s, read('follow33'))
+    audit(s, 153774, z, seen, 5210, 301, 301)
+    assert len(seen) == 27846 and len(s.rows) == 158984
+    minors33.append(s)
+    audit(s, 158984, z, seen, 830, 830, 830)
+    assert len(seen) == 28676 and len(s.rows) == END
     duplicates = [i for i, r in enumerate(s.rows[:BASE]) if tuple(sorted(r.items())) in seen]
-    assert duplicates == [64967] and s.rows[64967] == s.rows[133212]
+    assert duplicates == [35101, 64967, 116372]
+    for i, j in zip(duplicates, (155784, 133212, 155941), strict=True):
+        assert s.rows[i] == s.rows[j]
     row = s.rows[153767]
     a = sum(v*z[j] for j, v in row.items() if v > 0)
     b = -sum(v*z[j] for j, v in row.items() if v < 0)

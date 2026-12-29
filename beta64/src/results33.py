@@ -5,11 +5,11 @@ from graph19 import read
 import verify24
 import verify27
 
-CHECKPOINTS = (('joint33', 153767, '0.50153090475060'), ('first33', 151386, '0.50159516875173'))
+CHECKPOINTS = (('joint33', 153767, '0.50153090475060'), ('first33', 151386, '0.50159516875173'), ('active33', 153774, '0.50210852911363'))
 
 
 def verify(s):
-    assert len(s.rows) == 153774 and len(s.eq) == 10570 and len(s.k) == 46052
+    assert len(s.rows) == 159814 and len(s.eq) == 10570 and len(s.k) == 46052
     best = Q("0.50138151809077")
     for tag, end, floor in CHECKPOINTS:
         state = copy(s)

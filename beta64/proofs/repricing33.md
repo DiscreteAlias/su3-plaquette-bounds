@@ -9,9 +9,11 @@ Use $B=32/5$ throughout. The [original example](../README.md#what-the-witness-es
 | First adaptive directions | 9,410 | 9,410 | 9,410 |
 | Joint comparisons | 2,381 | 2,381 | 2,371 |
 | Four-path profiles | 7 | 7 | 4 |
-| Total | 22,636 | 12,178 | 12,165 |
+| Follow-up adaptive directions | 5,210 | 301 | 301 |
+| Principal minors | 830 | 830 | 830 |
+| Total | 28,676 | 13,309 | 13,296 |
 
-The 22,636 added coefficient dictionaries are pairwise distinct. One also appears in the original list, at zero-based indices 64,967 and 133,212 in the combined system. It passes at the example. The last column certifies exclusion for *every* choice of exchange variables at fixed measured marginals. It gives no lower bound by itself when the measured coordinates also move.
+The 28,676 added coefficient dictionaries are pairwise distinct. Three also appear in the original list. The verifier checks the matching index pairs (35,101 and 155,784), (64,967 and 133,212), (116,372 and 155,941). These rows pass at the example. The last column certifies exclusion for *every* choice of exchange variables at fixed measured marginals. It gives no lower bound by itself when the measured coordinates also move.
 
 ## Which data transfer between couplings
 
@@ -25,11 +27,33 @@ The first adaptive block has 9,345 further directions in existing families and 6
 
 The [seven additional profiles](skew33.md) use a common four-path tensor and the [integer matrix check](tensor32.md). For the [first profile](../separators/tensor33.tsv), divide the positive and negative contributions by the largest absolute coefficient and the unit numerator. The supply is about 0.02498021749248 and the demand is about 0.02644466332797. Their difference exceeds 0.00146444 in favor of the demand. This 109-term test uses only measured coordinates. Three other profiles retain signed exchanges, so their individual violations can depend on the particular choice of those exchanges.
 
+## A three-entry obstruction
+
+For a particularly short exclusion, take the signed histogram table $J$ of the [mark reflection argument](layer21.md). Fix crossing leg labels $0,2$ in the numerical indexing. In the reflected order use indices 19 and 74 of the 80 by 80 matrix. They select a vacant mark with exterior histogram $(3,0,0,0)$ and a high mark with histogram $(1,1,1,0)$. Symmetries identify the stored coordinates, including simultaneous conjugation of the legs. With zero-based indices the following principal matrix must be positive semidefinite.
+
+$$
+\begin{pmatrix}X&Y\\Y&Z\end{pmatrix}
+=
+\begin{pmatrix}x_{17928}&x_{23318}\\x_{23318}&x_{33226}\end{pmatrix}.
+$$
+
+The [exact measurements](../separators/minor33.tsv) give $X\simeq0.005260646$, $Y\simeq0.0001626162$ and $Z\simeq2.199531\times10^{-11}$. Thus $Y^2>228537XZ>0$, violating the determinant condition. Equivalently, an integer test vector $(1,-32)$ gives $X-64Y+1024Z<0$. Direction 6,197 in the zero-based repricing order uses $(19649,-10^7)$ on the same two entries. The quick check tests both vectors and the determinant. The short replay rebuilds the printed direction from the shared plans.
+
+The [principal-minor scan](../src/minors33.py) enumerates the mark matrices for $J$, $R$ and the seven-label table, identifies repeated triples of coordinates after diagonal exchange, and tests all 23,316 distinct triples using the original rational vector. It finds 613 violations in $J$, 38 in $R$ and 179 in the seven-label table. For each violation, choose $(r,t)=(1,1)$ if $Y\ge\max(X,Z)$, $(Y,X)$ if $X\ge Z$ otherwise, and $(Z,Y)$ in the remaining case. In all three cases the example violates
+
+$$
+r^2 X - 2rtY + t^2 Z \ge 0.
+$$
+
+Holding $r,t$ fixed gives a valid linear comparison for every admissible state. The verifier clears common factors and regenerates the Gram row. Eleven rows have only two different columns after symmetry reduction. The remaining 819 have three.
+
 ## Refitting and certifying
 
 The [search](../refit.py) works in the dual. It leaves the measured coordinates and exchange variables free to readjust subject to the finite comparisons. The first and joint searches retain different parts of the old dual and optimize over the remaining multipliers. The first uses the first 151,386 inequalities, the joint search the first 153,767. Every repriced direction is available in both. Rows beyond a checkpoint carry zero weight in its certificate.
 
-The numerical searches returned unknown status. We round proposed multipliers to integers and repair any positive unwanted column totals using exact multiples of the existing comparisons and equalities. The [two integer calculations](../src/results33.py) check the final weights from scratch with the [same upward rounding rule](../README.md#how-the-original-lower-bound-is-certified) as in the original program. For the first partial refit they give
+The active search frees every positive old price and all 22,636 additions through the four-path profiles. Its exact ratio is $39437077297258219735001/100000000000704124850912$. The follow-up stage uses the numerical trial from the first partial search to propose 5,210 more comparisons and select 990 old rows for release. The all-row stage frees every multiplier on that 158,984-row list. The minor search starts from the active prices, releases 1,178 additional old rows selected using that trial and includes all 830 new two-by-two comparisons. These numerical trials are used only to choose directions and prices. They are not certified feasible assignments.
+
+The initial partial and active numerical searches returned unknown status. We round proposed multipliers to integers and repair any positive unwanted column totals using exact multiples of the existing comparisons and equalities. The [two integer calculations](../src/results33.py) check the final weights from scratch with the [same upward rounding rule](../README.md#how-the-original-lower-bound-is-certified) as in the original program. For the first partial refit they give
 
 $$
 y\ge\frac{39064029268688456063137}{100000000001481473446238}.
