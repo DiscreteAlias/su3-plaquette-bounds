@@ -62,6 +62,8 @@ If only the odd sector is added, the refined lower certificate still applies. It
 
 A higher bound beyond the new upper endpoint needs information outside this relaxation. One candidate is to keep two neighboring face traces in a common matrix measure and match mixed moments as well as the one-face marginals. The current calculation makes no claim that this stronger problem excludes the new point.
 
+The [uniform extension](exp36.md) proves that the same endpoints hold with the true exponential, including when all higher moments are required to come from one positive measure.
+
 ## Replay and archive
 
 The [reproduction guide](../../REPRODUCING.md#joint-moment-search-at-64) gives both the exact replay and optional numerical commands. The [numerical trial](../search/trial36.npz) allows a restart before rational repair and price refinement. The [certificate archive](../data/moments36.zip) contains seven JSON records. The signed search vector uses a common dyadic denominator. The feasible vector uses its unit coordinate as denominator. Each atomic record stores the coordinate scale, rational directions and locations, a second denominator, proposed weights and an approximate inverse. The direct and refined matrix prices have separate multiplier vectors. The second vector includes a zero in the position of the first supporting row.

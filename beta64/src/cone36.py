@@ -174,7 +174,7 @@ def column(z, direction, scale):
             for i, a in enumerate(direction) for b in direction[i:]]
 
 
-def representation(keys, x, unit, index, data):
+def representation(keys, x, unit, index, data, *, uniform=False):
     """Existence of positive weights by an interval residual test."""
     p = boundary35.blocks()[index]
     n, k = DIMENSIONS[index], RANKS[index]
@@ -195,13 +195,23 @@ def representation(keys, x, unit, index, data):
     w = np.array(weights, dtype=object)
     r = np.array(inverse, dtype=object)
     h = prec*den
-    rownorm = np.abs(r).sum(axis=1)
+    # Each entry has one unit of rounding error. For the uniform test
+    # allow every fourth-slot value f between p/(1+delta) and p/(1-delta).
+    radius = np.ones_like(a)
+    if uniform:
+        delta, _ = constants()
+        factor = delta/(1-delta)
+        assert 0 < delta < 1 and k == 4*(n*(n+1)//2)
+        start = 3*k//4
+        v = (np.abs(a[start:])+1)*factor.numerator
+        radius[start:] += -((-v)//factor.denominator)
+    assert np.all(radius >= 1)
     # ||I - R A||_infty <= eta / h.
-    eta = max(np.abs(h*np.eye(k, dtype=object)-r@a).sum(axis=1)+k*rownorm)
+    eta = max((np.abs(h*np.eye(k, dtype=object)-r@a)+np.abs(r)@radius).sum(axis=1))
     assert eta < h
     # ||R (b-A w)||_infty <= error / (h den).
     residual = left*den-a@w
-    width = (right-left)*den+sum(weights)
+    width = (right-left)*den+radius@w
     error = max(np.abs(r@residual)+np.abs(r)@width)
     assert error < (h-eta)*min(weights)
     return Q(min(weights), den)-Q(error, (h-eta)*den)

@@ -35,6 +35,14 @@ The [whole one-face program](proofs/cone36.md) has an equivalent formulation wit
 
 The [exact rational point](proofs/benchmark36.md) shows that the 170,833-row minimum lies strictly between 0.50248147720298 and 0.50248153281360. A continuous price separates that point from the full one-face program by more than 0.000525873 in the sum of absolute changes to the vertex masses.
 
+### If the exponential is exact
+
+The [uniform extension](proofs/exp36.md) proves the same two endpoints for a true exponential moment. The [checker](src/exp36.py) allows every value of the weight function throughout its error interval at all 65 distinct locations at once. With the same four matrix observables, increasing the order of the one-face moments cannot move the floor beyond 0.50248348788262.
+
+### An obstruction beyond one face
+
+The [opposite-face square](proofs/opposite36.md) rejects that same point using 131 vertex coordinates. Its two-by-two matrix violates the Cauchy–Schwarz inequality by a factor above 2.70536 in the squared comparison. The replay checks the violation separately. The opposite-face square has yet to be priced in a new joint refit.
+
 ## Local moment tests
 
 The [block extension](proofs/layer35.md) adds 5,380 rows. The [data](data/blocktests35.zip) include the profiles, rounded trial and an exact local example. The replay checks both sign tables, all 221 cube transition rows by a separate formula, and a strict obstruction on 1,167 neighboring coordinates. The earlier lower certificates extend with zero prices on additional rows.
