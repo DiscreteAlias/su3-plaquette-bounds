@@ -14,7 +14,7 @@ import transmono29, multipath32, outer32, tensor32
 import corner33, forward33, matrix33, pooled33, translated33, transport33
 
 BASE = 131138
-END = 159814
+END = 160801
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'beta6' / 'directions.zip'
 SOURCE_DIGEST = 'bf65f6bfd50d7bd63cee5dd9ed70978f824ca90feadc5ada34808fca22d8a890'
@@ -94,7 +94,10 @@ def append(s):
     assert len(seen) == 27846 and len(s.rows) == 158984
     minors33.append(s)
     audit(s, 158984, z, seen, 830, 830, 830)
-    assert len(seen) == 28676 and len(s.rows) == END
+    assert len(seen) == 28676 and len(s.rows) == 159814
+    minors33.projected(s, read('project33'))
+    audit(s, 159814, z, seen, 987, 42, 42)
+    assert len(seen) == 29663 and len(s.rows) == END
     duplicates = [i for i, r in enumerate(s.rows[:BASE]) if tuple(sorted(r.items())) in seen]
     assert duplicates == [35101, 64967, 116372]
     for i, j in zip(duplicates, (155784, 133212, 155941), strict=True):

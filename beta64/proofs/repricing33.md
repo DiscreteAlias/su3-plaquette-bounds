@@ -11,9 +11,10 @@ Use $B=32/5$ throughout. The [original example](../README.md#what-the-witness-es
 | Four-path profiles | 7 | 7 | 4 |
 | Follow-up adaptive directions | 5,210 | 301 | 301 |
 | Principal minors | 830 | 830 | 830 |
-| Total | 28,676 | 13,309 | 13,296 |
+| Updated two-coordinate directions | 987 | 42 | 42 |
+| Total | 29,663 | 13,351 | 13,338 |
 
-The 28,676 added coefficient dictionaries are pairwise distinct. Three also appear in the original list. The verifier checks the matching index pairs (35,101 and 155,784), (64,967 and 133,212), (116,372 and 155,941). These rows pass at the example. The last column certifies exclusion for *every* choice of exchange variables at fixed measured marginals. It gives no lower bound by itself when the measured coordinates also move.
+The 29,663 added coefficient dictionaries are pairwise distinct. Three also appear in the original list. The verifier checks the matching index pairs (35,101 and 155,784), (64,967 and 133,212), (116,372 and 155,941). These rows pass at the example. The last column certifies exclusion for *every* choice of exchange variables at fixed measured marginals. It gives no lower bound by itself when the measured coordinates also move.
 
 ## Which data transfer between couplings
 
@@ -79,3 +80,20 @@ y \ge \frac{39518563272798296709331}{99999999812631168189192}.
 $$
 
 The directed lower endpoint of $t+\delta y$ starts with $0.50222066402605798286$. The checks show feasibility of the corrected dual even with upward rounding. They give neither a matching feasible primal point nor an optimality certificate.
+
+### Updating two-coordinate directions
+
+Two numerical trial vectors, one from the 158,984-row search with every multiplier free and one from the partial refit on 159,814 rows, were used to propose more two-coordinate tests. Neither trial is used as an admissible point. For each nonnegative triple with negative determinant, choose $r,t$ by the principal-minor rule above. Use the exact binary values of the trial coordinates for this choice. Keep tests with trial deficit greater than $10^{-9}$ times the unit mass times $\max(r^2,2rt,t^2)$. Divide the two integer entries by their greatest common divisor and omit duplicate coefficient rows.
+
+The [resulting archive](../data/project33.zip) stores a triple of indices $p,u,v$ and two positive integers $r,t$ for each test. The [verifier](../src/minors33.py) recovers the common reflection block and constructs the vector supported on the two selected labels with entries $r,-t$. It checks that the full Gram contraction gives exactly the reduced form $r^2x_p-2rtx_u+t^2x_v$ after combining coincident indices and removing common factors. Thus the proof uses only the stored directions and the reflection argument.
+
+There are 756 signed histogram tests, 146 seven-label tests and 85 positional tests. On the original rational assignment exactly 42 of these 987 additional rows have negative pairing. All 987 enter the final restricted refit alongside the preceding 830 tests.
+
+The restricted search starts with the corrected weights on the 158,984-row list. It includes both groups of principal-minor tests and allows changes to selected old prices on rows with at most 42 entries. The numerical status was unknown. After integer correction the [final certificate](../data/dualproject33.zip) has 146,905 positive inequality prices, including 10,680 of the 10,836 repriced directions and all 1,817 principal-minor comparisons. The two integer verifiers agree on
+
+$$
+y\ge\frac{39520929715499485543723}{100000000000540752626562}
+=\frac{1718301291978238501901}{4347826086980032722894}.
+$$
+
+The directed lower endpoint begins with $0.50222392044256675388$. The improvement over the preceding certificate is about $0.0000032564$. The exact comparisons rule out the original assignment but do not determine the optimum of this larger system.

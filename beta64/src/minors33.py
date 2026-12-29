@@ -53,3 +53,22 @@ def append(s):
     start = len(s.rows)
     gram30.append(s, cuts)
     assert len(s.rows) == start + 830
+
+
+def projected(s, data):
+    """Certify signed two-coordinate test vectors on the same mark matrices."""
+    lookup = pairs(s)
+    assert len(data) == 987
+    cache = {}
+    for p, u, v, r, t in data:
+        assert all(type(w) is int for w in (p, u, v, r, t))
+        assert r > 0 and t > 0 and gcd(r, t) == 1
+        tag, a, b, i, j, n = lookup[p, u, v]
+        q = Counter()
+        q[p] += r*r
+        q[u] -= 2*r*t
+        q[v] += t*t
+        s.ge('project33.' + tag, q)
+        vector = [0]*n
+        vector[i], vector[j] = r, -t
+        assert s.rows[-1] == gram30.row(s, [tag, a, b, vector], cache)
