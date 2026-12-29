@@ -188,4 +188,6 @@ if __name__ == "__main__":
     results33.verify(state)
     import follow35
     follow35.check(state.k)
+    import cone36
+    cone36.previous(state.k)
     print("FOUR PATHS PASS", flush=True)
