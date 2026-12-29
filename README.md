@@ -7,7 +7,7 @@ Consider the isotropic Wilson measure on a four-dimensional periodic hypercube o
 | Coupling | Conditional lower bound with a public replay | Open target, approximately | Evidence |
 |---|---:|---:|---|
 | $6$ | $u_L>0.47341199936331$ | 0.48544515497825 | [Regenerated certificates](beta6/README.md) · [Original five rounds](certificates/README.md) |
-| $32/5=6.4$ | $u_L>0.50234085921456$ | 0.52776954201452 | [Cube certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
+| $32/5=6.4$ | $u_L>0.50248147720298$ | 0.52776954201452 | [Block certificate](beta64/README.md) · [Analytic arguments](beta64/proofs/README.md) |
 
 The verifiers reconstruct finite inequalities and check their arithmetic. Applying the results to the Wilson measure depends on the transfer, spectral, reflection and marginal arguments. **Those mathematical steps are open for review.** Neither row reaches the proposed target $t+72t^5t'$, where $t=(\log\int e^{\beta \operatorname{Re}\operatorname{Tr}(U)/3}\,dU)'$.
 
@@ -28,7 +28,7 @@ python3 -I -B beta6/run_checks.py
 python3 -I -B beta64/run_checks.py
 ~~~
 
-At 6.4 the quick check evaluates five explicit inequalities. The full replay rebuilds the original model and the 165,453-row extension, checks the lower certificates and exhibits violations by the original model's feasible vector. Neither coupling requires an optimizer for verification.
+At 6.4 the quick check evaluates five explicit inequalities. The full replay rebuilds the original model and all extensions through 170,833 inequalities, checks the lower certificates and exhibits violations by the original model's feasible vector. Neither coupling requires an optimizer for verification.
 
 ## A second approach through pressure
 
@@ -52,7 +52,7 @@ Repricing 10,836 directions from six at $32/5$ finds 378 further violations of t
 
 The [cube extension](beta64/proofs/layer34.md) tests all six faces on the same twelve links. Three [conditional comparisons](beta64/proofs/cube34.md) exclude the old assignment for any choice of the 144 cube probabilities at fixed neighboring marginals. A [separate example](beta64/proofs/cubeall34.md) passes every individual face profile and fails when all six populations share one output state. The [unrestricted refit](beta64/README.md) lets all marginals, cross terms and prices change together on 165,453 inequalities. It improves the earlier partial cube bound of 0.50224126856269.
 
-The [small moment tests](beta64/proofs/layer35.md) add 5,380 rows using the same coordinates. An exact [local example](beta64/proofs/coherent35.md) passes the older cube tests and fails after the transition between vacuum and trace is included. The [two-node proof](beta64/proofs/paired35.md) explains why checking all scalar boundary measurements separately can miss a joint obstruction. A [one-face moment program](beta64/proofs/boundary35.md) keeps all seven axial labels together with matrices of order at most 50. One row of the refit forces the total absolute change in the rounded trial’s vertex masses above 0.001.
+The [small moment tests](beta64/proofs/layer35.md) add 5,380 rows using the same coordinates. An exact [local example](beta64/proofs/coherent35.md) passes the older cube tests and fails after the transition between vacuum and trace is included. The [two-node proof](beta64/proofs/paired35.md) explains why checking all scalar boundary measurements separately can miss a joint obstruction. A [one-face moment program](beta64/proofs/boundary35.md) keeps all seven axial labels together with matrices of order at most 50. One row of the refit forces the total absolute change in the rounded trial’s vertex masses above 0.001. The [refit with every price free](beta64/data/blockprice35.zip) on 170,833 inequalities raises the conditional bound from 0.50234085921456 to 0.50248147720298.
 
 ## What changes at six
 
