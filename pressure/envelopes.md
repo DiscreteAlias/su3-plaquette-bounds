@@ -89,3 +89,19 @@ $$
 $$
 
 Thus the error in log weight is at most $\log(1+\sigma)$, also bounding the pressure error. The same covariance estimate as in the comparison bounds the fixed-volume plaquette error by $3(6L^4)\log(1+\sigma)/4$. The polynomial integrals are rational as explained there. Logarithms of positive rationals can be enclosed via the series for $2\operatorname{atanh}((x-1)/(x+1))$ and a geometric tail. Certified errors must be charged with their corresponding signs in the tests.
+
+## A pressure test with rational moment certificates only
+
+One can replace every finite pressure in the increment test by the extrema of [periodic moment programs](moments.md). This yields a finite search for strict bounds without evaluating partition functions or assuming differentiability of the limiting pressure. The resulting programs can still be prohibitively large.
+
+For every even $4\le L\le n$ divide $[6,6.4]$ into $K=8n$ equal subintervals. At each grid point choose the sufficient degree for error $1/(16n)$ in the periodic moment calculation. The same degree computed at $L=n,b=6.4$ suffices throughout by monotonicity of the requirements in $\gamma$ and $(2M+1)C$. This degree is $O(n^3)$. Take a certified lower bound on the minimum and an upper bound on the maximum each within $1/(40n)$ of its respective optimum. Strict rational certificates exist by the [separation argument](local_moments.md).
+
+Use the lower values at left endpoints and the upper values at right endpoints, with the common factor $0.4/K$, to form $d_L^-,d_L^+$. They enclose $D_L$ since $u_L$ is increasing. The true Riemann gap telescopes to at most $0.4/K$ by $0\le u_L\le1$. For the certificates with the separate errors above, the width is at most
+
+$$
+ 0.4/K+0.8\left(1/(16n)+1/(40n)\right)=0.12/n .
+$$
+
+To implement the search, enumerate all the rational certificates together and stop when the resulting Riemann width is below $0.12/n$ at each volume. This joint test uses only rational comparisons, and certificates with strictly smaller errors ensure termination.
+
+Use the minimum of the upper sums as the overall upper endpoint and the minimum of the lower sums and $d_n^- -3.87490/n$ as the lower endpoint. By (5) they bracket $D_*$ with width below $3.99490/n$. Thus **a uniform margin $\eta>0$ above a pressure threshold guarantees a finite rational proof for any even $n>4/\eta$**. One can use 0.211108 as the threshold or [0.208496371 for the plaquette consequence](color_curvature.md). The existence of either margin is unknown.
