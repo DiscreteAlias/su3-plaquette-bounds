@@ -20,6 +20,10 @@ python3 -I -B beta64/run_checks.py
 
 The short calculation derives five explicit inequalities and reproduces their tab-separated coefficients and measurements byte for byte. The last command also regenerates the full finite system. Expect **FOUR PATHS PASS**. The SHA-256 manifest covers the 6.4 sources, parameters, proofs and the reused geometry files. The repricing code checks the hash of the shared direction archive at six.
 
+## Local moment tests
+
+The [block extension](proofs/layer35.md) adds 5,380 rows. The [data](data/blocktests35.zip) include the profiles, rounded trial and an exact local example. The replay checks both sign tables, all 221 cube transition rows by a separate formula, and a strict obstruction on 1,167 neighboring coordinates. The earlier lower certificates extend with zero prices on additional rows.
+
 ## Testing a shared cube
 
 The [new calculation](proofs/layer34.md) adds 4,652 indexed rows including 341 distinct tests on one cube. The [individual profiles](proofs/cube34.md) and [joint test](proofs/cubeall34.md) constrain projections of the common state. They leave open whether a full compatible density operator exists.
