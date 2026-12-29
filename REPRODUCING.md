@@ -9,15 +9,16 @@ python3 -m venv .venv
 
 ## Pressure and volume estimates
 
-Run these three independent constant checks using the standard library.
+Run the following constant checks using the standard library.
 
 ~~~sh
-python3 -I -B -S pressure/pressure.py
+python3 -I -B -S pressure/curvature.py
+python3 -I -B -S pressure/color_curvature.py
 python3 -I -B -S pressure/check_pointwise.py
 python3 -I -B -S pressure/check_envelopes.py
 ~~~
 
-The [spectral check](pressure/pressure.md) uses the stated lower bound at six. CI also checks that the six-coupling replay supplies that input. The [polynomial check](pressure/pointwise.md) verifies relative errors at the two couplings by exact subdivision. The [volume check](pressure/envelopes.md) verifies upper and lower Haar integrals for the spanning-tree estimate. None computes a four-dimensional partition sum or certifies differentiability of the limiting pressure.
+The [local](pressure/curvature.md) and [color](pressure/color_curvature.md) checks verify spectral estimates and integrated curvature corrections. The first command includes the [spectral check](pressure/pressure.md) that uses the stated lower bound at six. CI also checks that the six-coupling replay supplies that input. The [polynomial check](pressure/pointwise.md) verifies relative errors at the two couplings by exact subdivision. The [volume check](pressure/envelopes.md) verifies upper and lower Haar integrals for the spanning-tree estimate. None computes a four-dimensional partition sum or certifies differentiability of the limiting pressure.
 
 ## Coupling six, regenerated lower certificate
 
@@ -51,9 +52,9 @@ Omit `--refined` to search the first system instead. The search verifies its res
 | Derive the five rows and check them against the displayed coefficients | .venv/bin/python -I -B beta64/run_checks.py --short | Reconstructed tables PASS |
 | Rebuild the programs, the integer bounds and the assignment exclusions | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
 
-The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 160,801 inequalities. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the 29,663 additions. Expect `PASS at beta=6.4, strict lower bound 0.50222392044256`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the distinction between the two lists.
+The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 165,453 inequalities. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. Expect `PASS at beta=6.4, strict lower bound 0.50224126856269`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
 
-The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all seven digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
+The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all eleven digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
 
 Optional numerical search requires SciPy 1.17.0 in addition to NumPy. A fresh fit need not return identical multipliers. It must pass integer verification before an archive can be saved.
 
@@ -63,6 +64,8 @@ Optional numerical search requires SciPy 1.17.0 in addition to NumPy. A fresh fi
 ~~~
 
 Use `--stage joint` for the second partial refit. The `active` search frees every positive price in the old certificate and includes the seven new tensor tests. The `follow` search uses the first certificate as a starting point and adds 5,210 adaptive tests. Use `--stage all --time-limit 1800` to release every multiplier on that 158,984-row list with the original time budget. The published run reached the time limit after 94 iterations. Only the final integer weights are needed for verification. Use `--stage minor` for the restricted search from the active prices with all 830 additional principal-minor comparisons. The `project` stage starts with the prices from `all` and performs a restricted refit including the 830 original minor tests and 987 updated comparisons. Search runtime depends on the machine. The public verifier uses the stored integer weights and needs no SciPy.
+
+Use `--stage early` for the partial cube refit and `--stage cube` for all 165,453 rows with no fixed prices. The latter is the default. All stages use the same two integer checks at the end. There is no need to install the solver for a replay.
 
 Two independent local calculations check finite representation modes through height 399 and the rational estimates used in the [high-mode argument](beta64/proofs/geometric.md).
 
