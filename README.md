@@ -30,6 +30,12 @@ python3 -I -B beta64/run_checks.py
 
 At 6.4 the quick check evaluates five explicit inequalities. The full replay rebuilds the original model and the 160,801-row extension, checks the lower certificates and exhibits violations by the original model's feasible vector. Neither coupling requires an optimizer for verification.
 
+## A second approach through pressure
+
+Write $p_L(b)=\log Z_L(b)/(6L^4)$ with the unnormalized Wilson weights. The [spectral comparison](pressure/pressure.md) and the conditional certificate at six give $p_L(6.4)-p_L(6)>0.19137815522468$. The sufficient threshold $0.211108$ remains open. This argument does not increase the table's lower bound at 6.4.
+
+A [finite-volume comparison](pressure/pointwise.md) gives pointwise intervals converging to the two one-sided pressure derivatives. [Including all smaller boxes](pressure/envelopes.md) brackets the infimum of the pressure increment over even $L\ge4$ within $3.87490/n$ using finite pressures through side $n$. The analytic arguments are open for review. The checkers certify numerical constants. The required large partition functions have yet to be evaluated.
+
 ## What changes at 6.4
 
 Four spatial paths meet one marked link. Comparing paths separately can let each pair choose different cross terms. A common slab forces their projections to agree when a path is reflected or viewed from the other end. A [136-coordinate inequality](beta64/separators/incoming.tsv) eliminates the exchange variables and excludes a candidate at $u\simeq0.50291069438$, even when those variables can all change.
