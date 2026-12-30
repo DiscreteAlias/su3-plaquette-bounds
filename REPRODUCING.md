@@ -59,7 +59,7 @@ Omit `--refined` to search the first system instead. The search verifies its res
 | [First two-face certificate](beta64/proofs/two37.md) | .venv/bin/python -I -B beta64/src/two37.py | Continuous two-face price PASS on 43 and 31 rectangles up to interchange |
 | Rebuild the programs, the integer bounds and the assignment exclusions | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
 
-The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 original inequalities, followed by two supporting inequalities for the full one-face program and four for the joint two-face program. The four-face proof adds 113 plane squares, a marginal price and three joint prices. The complex extension adds 198 comparisons. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `Verified at 32/5 full38 0.50248527210125`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
+The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 original inequalities, followed by two supporting inequalities for the full one-face program and four for the joint two-face program. The four-face proof adds 113 plane squares, a marginal price and three joint prices. The complex extension adds 356 comparisons. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `Verified at 32/5 full38 0.50248527210125`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
 
 The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all twenty-two prefix digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
 
@@ -303,14 +303,16 @@ The full replay should include
 Complex four-face gain over real minimum exceeds 0.00000093276816 PASS
 Complex four-face gain over real minimum exceeds 0.00000132057419 PASS
 Complex four-face gain over real minimum exceeds 0.00000139201631 PASS
+Refitted complex minimum gain exceeds 0.00000505765900 PASS
+Refitted complex minimum gain exceeds 0.00000566267902 PASS
 All complex products matched with 2206 orbit masses PASS
 Projected ceiling for 23 earlier budgets below 0.50251161630032 PASS
 firstcap39 all lattice constraints PASS, score below 0.50902973517624
 ceiling39 all lattice constraints PASS, score below 0.50902972316420
 blend39 all lattice constraints PASS, score below 0.50837545249615
 refit39 all lattice constraints PASS, score below 0.50624328543094
-0.50248840850002 < complex four-face minimum < 0.50624328543094 PASS
-PASS at beta=6.4, strict lower bound 0.50248840850002
+0.50249267916273 < complex four-face minimum < 0.50624328543094 PASS
+PASS at beta=6.4, strict lower bound 0.50249267916273
 ~~~
 
 To reconstruct the prices separately with SciPy, the saved numerical weights and the same single-thread settings, use new output paths. Adding --search refits the recorded inequalities. Numerical proposals still require integer verification.
@@ -358,4 +360,20 @@ The further refit used stages 3, 4 and 5 with 2,101, 1,801 and 2,501 steps and c
 
 ~~~sh
 .venv/bin/python -I -B beta64/finish39.py beta64/search/refit39.npz local-refit39.zip --tag refit39
+~~~
+
+## Lattice refit and final complex prices
+
+The two [refitted certificates](beta64/proofs/trace39.md#repricing-after-a-joint-lattice-fit) are verified in the main replay. These separate commands check the 1,028-entry proposal map and reconstruct the last two prices using the stored numerical trial and weights. Use new output files.
+
+~~~sh
+.venv/bin/python -I -B beta64/solve39.py --check-map
+.venv/bin/python -I -B beta64/price39.py local-lattice39.zip --full
+.venv/bin/python -I -B beta64/price39.py local-fine39.zip --fine
+~~~
+
+The optional linear search below can take several hours on one CPU. It is separate from the 5,868-entry joint feasibility search. The fitting code discards the support multipliers before making a continuous lower certificate.
+
+~~~sh
+.venv/bin/python -I -B beta64/solve39.py local-trial39.npz
 ~~~

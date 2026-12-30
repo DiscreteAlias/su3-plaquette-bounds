@@ -69,12 +69,12 @@ def check(s):
 
 def bracket(floors):
     import upper38
-    a,b=floors['full38'],floors['edge39']
+    a,b=floors['full38'],floors['fine39']
     assert a<upper38.UPPER<b<UPPER
-    assert b-upper38.UPPER==Q('0.00000139201631')
+    assert b-upper38.UPPER==Q('0.00000566267902')
     assert UPPER-a==Q('0.00375801332969')
     assert Q('0.52776954201452')-UPPER==Q('0.02152625658358')
-    print('0.50248840850002 < complex four-face minimum < 0.50624328543094 PASS',flush=True)
+    print('0.50249267916273 < complex four-face minimum < 0.50624328543094 PASS',flush=True)
 
 
 if __name__=='__main__':
