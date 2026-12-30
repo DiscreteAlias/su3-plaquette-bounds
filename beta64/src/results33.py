@@ -21,6 +21,7 @@ CHECKPOINTS = (
     ('block35', 170833, '0.50248147720298'),
     ('direct36', 170834, '0.50248205622270'),
     ('measure36', 170835, '0.50248342584122'),
+    ('first37', 170836, '0.50248344269722'),
 )
 
 
@@ -39,7 +40,7 @@ def negative_controls(state, weights):
 
 
 def verify(s):
-    assert len(s.rows) == layer35.END+2 and len(s.eq) == 10570 and len(s.k) == 46052
+    assert len(s.rows) == layer35.END+3 and len(s.eq) == 10570 and len(s.k) == 46052
     bind33.check(s)
     archived = {key for key in index_files() if key.startswith('dual')}
     expected = {'dualgoodx32.json'} | {'dual'+tag+'.json' for tag, _, _ in CHECKPOINTS}
@@ -91,6 +92,10 @@ def verify(s):
             assert a[-1] > 0 and (direct or a[-2] == 0)
             assert sum(w > 0 for w in a[10571:]) == (156702 if direct else 156701)
             assert Q(floor) > solution36.OLD_UPPER
+        if tag == 'first37':
+            assert y == Q(39709519004329921091130, 100000000000623779418343)
+            assert a[-1] > 0 and a[-3:-1] == [0, 0]
+            assert sum(w > 0 for w in a[10571:]) == 156701
         lower = verify24.t[0]+verify24.delta[0]*y
         assert lower > Q(floor) > best
         assert int(lower * 10**14) == Q(floor)*10**14
