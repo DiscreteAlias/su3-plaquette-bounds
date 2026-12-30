@@ -77,9 +77,15 @@ def restore(s, tag, search):
         s.tags.extend([key]*len(rows))
         if key==tag:
             break
+    if tag=='edge39':
+        import edge39
+        edge39.append(s)
     if search:
         B = np.vstack([E]+[net38.auxrow(r) for r in s.rows[170833:]])
         weights = fit(G, B)
+    elif tag=='edge39':
+        with np.load(price38.SEARCH/'edge39.npz', allow_pickle=False) as f:
+            weights=f['v']
     else:
         with np.load(price38.SEARCH/'prices39.npz', allow_pickle=False) as f:
             weights = f[tag]
@@ -95,10 +101,12 @@ def restore(s, tag, search):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--first', action='store_true')
+    g = parser.add_mutually_exclusive_group()
+    g.add_argument('--first', action='store_true')
+    g.add_argument('--edge', action='store_true')
     parser.add_argument('--search', action='store_true')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Choose a new output.')
-    tag = 'prelim39' if args.first else 'joint39'
+    tag = 'prelim39' if args.first else 'edge39' if args.edge else 'joint39'
     recover36.write(args.output, restore(recover36.build(), tag, args.search))

@@ -3,12 +3,12 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50248833705790.
+u_L(6.4)>0.50248840850002.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
 
-The [complex four-face program](proofs/trace39.md) couples both axial sectors, allowing correlations between real and imaginary parts on different faces. Two certificates use 51 and 72 new inequalities. The [second certificate](data/joint39.zip) beats the feasible real-trace score by more than 0.00000132057419. Both are lower bounds for the continuous program. Its exact optimum is open.
+The [complex four-face program](proofs/trace39.md) couples both axial sectors, allowing correlations between real and imaginary parts on different faces. The [third certificate](data/edge39.zip) uses the boundary of the complex trace region and beats the feasible real-trace score by more than 0.00000139201631. The exact optimum is open. A [separate feasibility calculation](proofs/projection39.md) matches all 5,868 entries with one measure under a restricted set of linear combinations of the other constraints.
 
 The [four-face price](proofs/plane38.md) uses a single positive matrix measure for both opposite pairs. Its [integer certificate](data/full38.zip) raises the lower endpoint by 0.00000061232709 at the displayed precision. The two-face feasible point then proves a gain above 0.00000048869360 in the minimum, with all earlier variables free.
 
@@ -36,7 +36,7 @@ The [joint refit](proofs/solution36.md) brackets the minimum after all 288 missi
 | All previous constraints and the full one-face program | 0.50248342584122 | 0.50248348788262 |
 | Full joint measure for two opposite faces | 0.50248465977416 | 0.50248478340765 |
 | Real traces on all four incident plane faces | 0.50248527210125 | 0.50248701648371 |
-| Complex traces on all four incident plane faces | 0.50248833705790 | Open |
+| Complex traces on all four incident plane faces | 0.50248840850002 | Open |
 
 The [four-face witness](proofs/plane38.md#measuring-the-increase-after-readjustment) satisfies all original rows and has a common measure on 666 symmetry classes of quadruples. The gain over two faces lies strictly between 0.00000048869360 and 0.00000235670955. The same data admit a continuous positive definite density, so adding more moments with no additional measurements cannot go beyond this witness.
 
@@ -109,6 +109,9 @@ The [new calculation](proofs/repricing33.md) adds 29,663 indexed comparisons to 
 | Joint four-face price on the continuous domain | 170,954 | 156,823 | 0.50248491653358 |
 | Refined joint price on six subintervals | 170,955 | 156,823 | 0.50248495471409 |
 | Price after simultaneous four-face refit | 170,956 | 156,827 | 0.50248527210125 |
+| First complex-trace price | 171,007 | 156,723 | 0.50248794925187 |
+| Second complex-trace price | 171,079 | 156,741 | 0.50248833705790 |
+| Complex-trace price with discriminant tests | 171,154 | 156,744 | 0.50248840850002 |
 
 The two one-face row counts refer to the exact verification. Each adds one supporting inequality derived from the whole continuous program. Both arise from the same simultaneous search. The stronger certificate gives the direct supporting inequality zero weight.
 
