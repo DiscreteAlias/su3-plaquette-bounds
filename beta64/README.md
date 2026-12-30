@@ -36,7 +36,7 @@ The upper endpoints apply only to the optimization problems. They give no physic
 
 The [two-face program](proofs/two37.md#measuring-the-change-in-the-minimum) then increases the minimum by strictly between 0.00000117189154 and 0.00000135756643. The [witness archive](data/point37.zip) supplies two rational points, each with a common measure in both sectors. For each point the [verifier](src/upper37.py) proves strict positivity of all 180 weights for the true exponential using integer enclosures. This limits the improvement obtainable from higher mixed moments of the same measure alone.
 
-A [three-face square](proofs/third37.md) fails at both two-face witnesses. At the tighter point the squared cross term exceeds the Cauchy–Schwarz limit by more than 1.265%. This additional constraint is outside the reported optimization. The increase after another refit is unknown.
+A [three-face square](proofs/third37.md) fails at both two-face witnesses. At the tighter point the squared cross term exceeds the Cauchy–Schwarz limit by more than 1.265%. The [joint four-face program](proofs/plane38.md) matches all 256 ordered products in 55 symmetry classes. Its 113 checked inequalities each reject both points. The first excludes a normalized vertex neighborhood of radius 0.0013213712 in $\ell^1$ around the tighter witness.
 
 The [whole one-face program](proofs/cone36.md) has an equivalent formulation with 90 scalar equations and positive matrix measures. The previous rounded trial has an exact 60-column representation for its even block and a negative quadratic form in the odd block. The [checker](src/cone36.py) verifies both statements.
 
