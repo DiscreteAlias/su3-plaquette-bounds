@@ -197,5 +197,7 @@ if __name__ == "__main__":
     exp36.check(state.k)
     import opposite36
     opposite36.check(state.k)
+    import two37
+    two37.append(state)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)

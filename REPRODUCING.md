@@ -56,11 +56,12 @@ Omit `--refined` to search the first system instead. The search verifies its res
 | [Uniform extension for the exact exponential](beta64/proofs/exp36.md) | .venv/bin/python -I -B beta64/src/exp36.py | Exact exponential extension PASS at 65 distinct locations |
 | [Two opposite faces on the same plane](beta64/proofs/opposite36.md) | .venv/bin/python -I -B beta64/src/opposite36.py | Opposite-face exclusion PASS on 131 coordinates, normalized radius 0.0000784947 |
 | [Trial before the simultaneous fit and two further tests](beta64/proofs/follow35.md) | .venv/bin/python -I -B beta64/src/follow35.py | Refit trial, two separate positive matrices and one negative joint test PASS |
+| [First two-face certificate](beta64/proofs/two37.md) | .venv/bin/python -I -B beta64/src/two37.py | Continuous two-face price PASS on 43 and 31 rectangles up to interchange |
 | Rebuild the programs, the integer bounds and the assignment exclusions | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
 
-The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 original inequalities, followed by two supporting inequalities for the full one-face program. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `PASS at beta=6.4, strict lower bound 0.50248342584122`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
+The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 original inequalities, followed by two supporting inequalities for the full one-face program and one for the joint two-face program. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `PASS at beta=6.4, strict lower bound 0.50248344269722`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
 
-The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all fourteen prefix digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
+The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all fifteen prefix digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
 
 The [exact benchmark](beta64/proofs/benchmark36.md) is checked during the full replay. Expect `Earlier LP feasible with all 170833 rows, score below 0.50248153281360 PASS`. To regenerate a rational point from the signed trial using SciPy 1.17.0, choose a new output path and run
 
@@ -80,6 +81,15 @@ Optional numerical search requires SciPy 1.17.0 in addition to NumPy. A fresh fi
 Use `--stage joint` for the second partial refit. The `active` search frees every positive price in the old certificate and includes the seven new tensor tests. The `follow` search uses the first certificate as a starting point and adds 5,210 adaptive tests. Use `--stage all --time-limit 1800` to release every multiplier on that 158,984-row list with the original time budget. The published run reached the time limit after 94 iterations. Only the final integer weights are needed for verification. Use `--stage minor` for the restricted search from the active prices with all 830 additional principal-minor comparisons. The `project` stage starts with the prices from `all` and performs a restricted refit including the 830 original minor tests and 987 updated comparisons. Search runtime depends on the machine. The public verifier uses the stored integer weights and needs no SciPy.
 
 Use `--stage early` for the partial cube refit and `--stage cube` for all 165,453 rows with no fixed prices. Use the default `--stage block` for all 170,833 rows with no fixed prices. The earlier unrestricted cube search reached the limit of 125 iterations. Search precision affects the proposed multipliers. The verifier uses exact integer arithmetic on the full rows. All stages use the same two integer checks at the end. There is no need to install the solver for a replay.
+
+### Two opposite faces
+
+The last step of the full replay uses the [continuous square test](beta64/proofs/two37.md) and the two integer evaluations. To repeat the initial restricted price search with SciPy 1.17.0, use a fresh output path outside the data directory.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python -I -B beta64/price37.py first37.zip
+~~~
 
 ### Joint moment search at 6.4
 
