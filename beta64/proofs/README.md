@@ -20,6 +20,8 @@ Start with the [slab and orientation conventions](slab.md), [common exchanges](l
 
 The [one-face equations](cone36.md) enforce all 288 unknown entries together. The verification covers a full-interval matrix polynomial and a separate positive representation test. The [joint result](solution36.md) combines them with the full earlier linear system to bound the minimum from both sides. The [uniform certificate](exp36.md) applies to the exact exponential and all orders of the same one-face moment test. The [joint two-face program](two37.md) prices all mixed moments of two opposite faces. The [opposite-face calculation](opposite36.md) gives a new necessary square involving a joint distribution of two traces.
 
+The [four-face program](plane38.md) matches all 990 scalar entries of the shared measure for the two pairs together. Its continuous price is checked by a convex enclosure of the exponential curve. The resulting lower certificate clears the two-face upper endpoint.
+
 The [small moment tests](layer35.md) add coupled interpolation, traceless matrix factors and a common cube transition. A local certificate eliminates all 144 cube coordinates. The [one-face projection](boundary35.md) gives a separate semidefinite test and two exclusion radii.
 
 The [cube extension](layer34.md) adds [conditional insertions](cube34.md), [six-face comparisons](cubeall34.md), pair and triple Casimir tests and more reflection directions.

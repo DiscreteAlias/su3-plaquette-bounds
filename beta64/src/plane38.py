@@ -9,6 +9,27 @@ import numpy as np
 
 if not __debug__:
     raise SystemExit('Enable assertions.')
+def append(state):
+    assert len(state.rows)==170839
+    rows = checks(state.k)
+    state.rows.extend(rows)
+    state.tags.extend(['square38']*len(rows))
+    row, leaves = two37.supporting(state.k, 'early38')
+    assert len(row)==1523 and leaves==[48, 121]
+    state.rows.append(row)
+    state.tags.append('early38')
+    print('Marginal price with 113 plane squares PASS', flush=True)
+    import hull38
+    hull38.reject_bad()
+    g, groups = read('pricenet38')
+    row, count = hull38.projected(state.k, groups, g)
+    assert g==3 and count==1540 and len(row)==1523
+    assert hull38.second(state.k, groups)==row
+    state.rows.append(row)
+    state.tags.append('net38')
+    print('Continuous four-face price PASS on 1540 control tuples in both sectors', flush=True)
+
+
 if __name__ == '__main__':
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 import boundary35

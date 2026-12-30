@@ -206,6 +206,6 @@ if __name__ == "__main__":
     import third37
     third37.check(state.k)
     import plane38
-    plane38.checks(state.k)
+    plane38.append(state)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)
