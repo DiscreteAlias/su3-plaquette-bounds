@@ -70,7 +70,7 @@ The [four-face feasible point](beta64/proofs/plane38.md#measuring-the-increase-a
 
 One [square using the imaginary part of a trace](beta64/proofs/phase38.md) excludes the four-face point. Its squared cross term exceeds the Cauchy–Schwarz limit by more than **57.35%**. The [joint complex-trace comparison](beta64/proofs/trace39.md) proves that including the complex data on the four faces increases the minimum by **more than 0.00000139201631**. The effect of the single square alone is unknown.
 
-There is now a [full feasible assignment for complex traces](beta64/proofs/ceiling39.md). It satisfies every lattice comparison and all 5,868 entries with one positive matrix measure. The relaxed minimum lies strictly between **0.50248840850002 and 0.50902972316420**. Even the upper endpoint falls short of the target by 0.01873981885032. The physical target remains open.
+There is now a [full feasible assignment for complex traces](beta64/proofs/ceiling39.md). It satisfies every lattice comparison and all 5,868 entries with one positive matrix measure. The relaxed minimum lies strictly between **0.50248840850002 and 0.50837545249615**. Even the upper endpoint falls short of the target by 0.01939408951837. The physical target remains open.
 
 ## What changes at six
 

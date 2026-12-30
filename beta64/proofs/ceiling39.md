@@ -8,27 +8,34 @@ Let $m_{\mathbb C}$ be the infimum in the joint complex program and $m_4$ its pr
 
 $$
 \begin{aligned}
- 0.50248840850002 &< m_{\mathbb C} < 0.50902972316420,\\
- 0.00000139201631 &< m_{\mathbb C}-m_4 < 0.00654445106295 .
+ 0.50248840850002 &< m_{\mathbb C} < 0.50837545249615,\\
+ 0.00000139201631 &< m_{\mathbb C}-m_4 < 0.00589018039490 .
 \end{aligned}
 $$
 
-The target exceeds the upper endpoint by 0.01873981885032. These upper tests apply to the **relaxation only**. There is no claim that the feasible assignments arise from any Wilson lattice measure. In particular they do not disprove the desired physical lower bound.
+The target exceeds the upper endpoint by 0.01939408951837. These upper tests apply to the **relaxation only**. There is no claim that the feasible assignments arise from any Wilson lattice measure. In particular they do not disprove the desired physical lower bound.
 
 | Witness | Upper endpoint for the score | Tight original inequalities | Positive matrix orbits |
 |---|---:|---:|---:|
 | [First full assignment](../data/firstcap39.zip) | 0.50902973517624 | 460 | 2,206 |
 | [Second full assignment](../data/ceiling39.zip) | 0.50902972316420 | 460 | 2,206 |
+| [One-tenth mixture](../data/blend39.zip) | 0.50837545249615 | 460 | 2,206 |
 
 The smaller [projected ceiling](projection39.md) of 0.50251161630032 answers a different question. It applies when only 23 specified combinations of the nonvertex constraints are retained. These witnesses keep every original constraint individually.
 
 ## Exact check
 
-Each file supplies only the 46,052 integer coordinates $x$ and the 28 entries of each symmetric orbit matrix. The [verifier](../src/feasible39.py) takes $x_{2889}$ as the common positive denominator. It verifies nonnegativity, the normalization, 10,570 signed equations and 170,833 inequalities with the [linear checker](../src/benchmark36.py). All 321 further inequalities through the third complex certificate hold strictly. It computes the charge $y=x_{2888}/x_{2889}$ and the rational score before rounding upward.
+Each of the first two files supplies the 46,052 integer coordinates $x$ and the 28 entries of each symmetric orbit matrix. The [verifier](../src/feasible39.py) takes $x_{2889}$ as the common positive denominator. It verifies nonnegativity, the normalization, 10,570 signed equations and 170,833 inequalities with the [linear checker](../src/benchmark36.py). All 321 further inequalities through the third complex certificate hold strictly. It computes the charge $y=x_{2888}/x_{2889}$ and the rational score before rounding upward.
 
 The normalized coordinates from 4,735 through 6,257, indexed from zero, are the only source of the vertex vector. Their sum is one. The [moment checker](../src/tensor39.py) uses these very integers to form every prescribed matrix by ordered character contraction. It compares all $7^4$ ordered products with a common collection of orbit matrices on actual points of the SU(3) trace region. The symmetry classes retain 4,068 within-sector and 1,800 between-sector entries. Both opposite pairs and both odd functions participate in the same computation.
 
 For the second witness the directed error in each moment is below $1.54\cdot10^{-29}$. The [seven-node interpolation proof](projection39.md#exact-repair-of-the-moment-equations) bounds the correction to the unnormalized orbit matrices by $4401277242726/10^{37}$ in operator norm. The checker subtracts this margin and verifies every leading principal minor with integers. Hence one simultaneous exact correction exists, preserving strict positive definiteness. No lattice coordinate is changed by this correction.
+
+## A tighter ceiling by changing every matrix
+
+Let $x$ be the normalized second full assignment and $z$ the [real four-face point](../data/point38.zip). The new assignment is $(9x+z)/10$. The verifier combines the two denominators exactly and rechecks every comparison, including all the new complex inequalities. The linear score decreases by 0.00065427066805 at the displayed precision.
+
+There is no admissible complex measure for $z$. Hence convex combination of the two earlier measures does not give this result. We [solved for new orbit matrices](../blend39.py) against the mixed assignment, allowing every matrix entry to move. The [file](../data/blend39.zip) contains just these matrices. The same directional error calculation gives a maximum error below $1.55\cdot10^{-29}$ and a sufficient orbit margin of $4424314483210/10^{37}$. All 2,206 guarded tests pass. The resulting ceiling also implies that even an optimal price in this program would leave more than 76.71% of the gap from the third complex certificate to the target.
 
 ## Why additional unmeasured products cannot remove the ceiling
 
