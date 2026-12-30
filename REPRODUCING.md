@@ -279,3 +279,11 @@ To generate a feasible-point certificate from the saved numerical trial, support
 ~~~sh
 .venv/bin/python -I -B beta64/restore38.py point-local38.zip
 ~~~
+
+The [complex-trace test](beta64/proofs/phase38.md) uses the same four-face point. It runs separately from the optimization and is included in the full replay. To check it alone with NumPy, run
+
+~~~sh
+.venv/bin/python -I -B beta64/src/phase38.py
+~~~
+
+The last line should read “Imaginary trace test excludes the four-face point PASS”.

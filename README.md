@@ -64,9 +64,11 @@ The [two-face witnesses](beta64/proofs/two37.md#measuring-the-change-in-the-mini
 
 A [three-face square](beta64/proofs/third37.md) fails at both two-face witnesses. At the tighter point the squared cross term exceeds the Cauchy–Schwarz limit by more than 1.265%. The [joint four-face program](beta64/proofs/plane38.md) matches all 256 ordered products in 55 symmetry classes. Its 113 checked inequalities each reject both points. The first excludes a normalized vertex neighborhood of radius 0.0013213712 in $\ell^1$ around the tighter witness.
 
-The [continuous four-face price](beta64/proofs/plane38.md#simultaneous-readjustment) proves **a strict gain above 0.00000048869360** over the two-face minimum. Both opposite pairs and all axial cross terms use the same measure. The two-face upper endpoint makes this comparison possible even though the new result is one-sided.
+The [continuous four-face price](beta64/proofs/plane38.md#simultaneous-readjustment) proves **a strict gain above 0.00000048869360** over the two-face minimum. Both opposite pairs and all axial cross terms use the same measure. This comparison uses the two-face upper endpoint.
 
 The [four-face feasible point](beta64/proofs/plane38.md#measuring-the-increase-after-readjustment) puts the minimum strictly between **0.50248527210125 and 0.50248701648371**. The gain over two faces is strictly between **0.00000048869360 and 0.00000235670955**. Both upper endpoints concern relaxations alone.
+
+One [square using the imaginary part of a trace](beta64/proofs/phase38.md) excludes the four-face point. Its squared cross term exceeds the Cauchy–Schwarz limit by more than **57.35%**. The gain in the minimum from this additional condition is unknown.
 
 ## What changes at six
 

@@ -37,6 +37,8 @@ The [joint refit](proofs/solution36.md) brackets the minimum after all 288 missi
 
 The [four-face witness](proofs/plane38.md#measuring-the-increase-after-readjustment) satisfies all original rows and has a common measure on 666 symmetry classes of quadruples. The gain over two faces lies strictly between 0.00000048869360 and 0.00000235670955. The same data admit a continuous positive definite density, so adding more moments with no additional measurements cannot go beyond this witness.
 
+A [complex-trace square](proofs/phase38.md) couples the two axial sectors through the imaginary part of one plane trace. It rejects the four-face witness and all normalized vertex vectors within $\ell^1$ distance 0.00095564. This test is outside the four-face program in the table.
+
 The upper endpoints apply only to the optimization problems. They give no physical upper bound. The one-face program raises the minimum by more than 0.00000189302762. Its odd sector alone proves the one-face lower endpoint. Adding the even sector can increase that minimum by less than 0.00000006204140.
 
 The [two-face program](proofs/two37.md#measuring-the-change-in-the-minimum) then increases the minimum by strictly between 0.00000117189154 and 0.00000135756643. The [witness archive](data/point37.zip) supplies two rational points, each with a common measure in both sectors. For each point the [verifier](src/upper37.py) proves strict positivity of all 180 weights for the true exponential using integer enclosures. This limits the improvement obtainable from higher mixed moments of the same measure alone.
