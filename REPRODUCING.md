@@ -233,3 +233,15 @@ The note was built with XeLaTeX from [shared.tex](certificates/shared.tex). Its 
 ## Reporting a discrepancy
 
 Use the first failing line or the smallest explicit counterexample you can find. Include the short commit ID from `git rev-parse --short HEAD`, the interpreter version, and the command you ran. For analytic objections, identify the lattice size, orientation, insertion sign or conditioning event where the reasoning fails.
+
+## Four fixed faces at one link
+
+The [four-face calculation](beta64/proofs/plane38.md) has a stand-alone exact exclusion test, also included in the full replay. The second command independently checks the numerical projection of every candidate column and both parity blocks against the two-face marginal. The final command runs the optional simultaneous search with SciPy 1.17.0 and requires a new output path.
+
+~~~sh
+.venv/bin/python -I -B beta64/src/plane38.py
+.venv/bin/python -I -B beta64/solve38.py --check-map
+.venv/bin/python -I -B -u beta64/solve38.py trial-local38.npz
+~~~
+
+The search can take hours. Its finite dictionary and numerical tolerances require separate checks before drawing conclusions about the continuous problem.

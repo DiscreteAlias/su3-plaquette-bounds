@@ -205,5 +205,7 @@ if __name__ == "__main__":
     # This independent exclusion is outside the two-face program.
     import third37
     third37.check(state.k)
+    import plane38
+    plane38.checks(state.k)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)
