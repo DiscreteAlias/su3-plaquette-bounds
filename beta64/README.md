@@ -3,7 +3,7 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50248352130064.
+u_L(6.4)>0.50248370125505.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
@@ -41,7 +41,7 @@ The [uniform extension](proofs/exp36.md) proves the same two endpoints for a tru
 
 ### An obstruction beyond one face
 
-The [opposite-face square](proofs/opposite36.md) rejects that same point using 131 vertex coordinates. Its two-by-two matrix violates the Cauchy–Schwarz inequality by a factor above 2.70536 in the squared comparison. The replay checks the violation separately. The [two-face price](proofs/two37.md) treats all 180 matching equations simultaneously. The [first certificate](data/first37.zip) adjusts 20 earlier vertex prices and the two matrix prices. The [wider search](proofs/two37.md#strict-increase-after-readjustment) clears the one-face ceiling. Its [lower certificate](data/wider37.zip) rules out every score at or below 0.50248352130064.
+The [opposite-face square](proofs/opposite36.md) rejects that same point using 131 vertex coordinates. Its two-by-two matrix violates the Cauchy–Schwarz inequality by a factor above 2.70536 in the squared comparison. The replay checks the violation separately. The [two-face price](proofs/two37.md) treats all 180 matching equations simultaneously. The [first certificate](data/first37.zip) adjusts 20 earlier vertex prices and the two matrix prices. The [wider search](proofs/two37.md#strict-increase-after-readjustment) clears the one-face ceiling. Its [lower certificate](data/wider37.zip) rules out every score at or below 0.50248352130064. Releasing every signed equation in the [next price search](proofs/two37.md#all-signed-equations-in-the-price-search) raises that floor to 0.50248370125505.
 
 ## Local moment tests
 
@@ -86,6 +86,7 @@ The [new calculation](proofs/repricing33.md) adds 29,663 indexed comparisons to 
 | Refined odd price after the joint fit | 170,835 | 156,701 | 0.50248342584122 |
 | First joint two-face price | 170,836 | 156,701 | 0.50248344269722 |
 | Wider two-face search | 170,837 | 156,701 | 0.50248352130064 |
+| All signed equations in the price search | 170,838 | 156,682 | 0.50248370125505 |
 
 The two one-face row counts refer to the exact verification. Each adds one supporting inequality derived from the whole continuous program. Both arise from the same simultaneous search. The stronger certificate gives the direct supporting inequality zero weight.
 
