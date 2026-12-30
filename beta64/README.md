@@ -3,12 +3,12 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50248491653358.
+u_L(6.4)>0.50248495471409.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
 
-The [four-face price](proofs/plane38.md) uses a single positive matrix measure for both opposite pairs. Its [integer certificate](data/net38.zip) raises the lower endpoint by 0.00000025675942 at the displayed precision. The two-face feasible point then proves a gain above 0.00000013312593 in the minimum, with all earlier variables free.
+The [four-face price](proofs/plane38.md) uses a single positive matrix measure for both opposite pairs. Its [integer certificate](data/fine38.zip) raises the lower endpoint by 0.00000029493993 at the displayed precision. The two-face feasible point then proves a gain above 0.00000017130644 in the minimum, with all earlier variables free.
 
 The [full refit](proofs/two37.md#full-joint-refit) matches both opposite faces with one matrix measure. It allows all earlier coordinates and the new weights to move simultaneously. The [price](data/full37.zip) raises the certified lower bound by 0.00000123393294 relative to the one-face certificate. Its separation from the one-face **upper** endpoint gives a strict gain above 0.00000117189154 in the relaxation itself.
 
@@ -33,7 +33,7 @@ The [joint refit](proofs/solution36.md) brackets the minimum after all 288 missi
 | Previous 170,833 inequalities | 0.50248147720298 | 0.50248153281360 |
 | All previous constraints and the full one-face program | 0.50248342584122 | 0.50248348788262 |
 | Full joint measure for two opposite faces | 0.50248465977416 | 0.50248478340765 |
-| Joint measure on all four incident plane faces | 0.50248491653358 | Open |
+| Joint measure on all four incident plane faces | 0.50248495471409 | Open |
 
 The upper endpoints apply only to the optimization problems. They give no physical upper bound. The one-face program raises the minimum by more than 0.00000189302762. Its odd sector alone proves the one-face lower endpoint. Adding the even sector can increase that minimum by less than 0.00000006204140.
 
@@ -100,6 +100,7 @@ The [new calculation](proofs/repricing33.md) adds 29,663 indexed comparisons to 
 | Joint measure after full refit | 170,839 | 156,707 | 0.50248465977416 |
 | 113 four-face squares and a fresh marginal price | 170,953 | 156,820 | 0.50248482514342 |
 | Joint four-face price on the continuous domain | 170,954 | 156,823 | 0.50248491653358 |
+| Refined joint price on six subintervals | 170,955 | 156,823 | 0.50248495471409 |
 
 The two one-face row counts refer to the exact verification. Each adds one supporting inequality derived from the whole continuous program. Both arise from the same simultaneous search. The stronger certificate gives the direct supporting inequality zero weight.
 

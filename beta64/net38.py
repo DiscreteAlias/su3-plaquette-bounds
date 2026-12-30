@@ -84,7 +84,7 @@ def multimat(u,n):
     return a
 def level(x):
     return float(t[0])+float(delta[0])*(.397095+x)
-def optimize(b,M,F,x0,series,ridge=.01):
+def optimize(b,M,F,x0,series,ridge=.01,steps=55,tolerance=.005):
     """Newton steps for the scalar slacks and every control matrix together."""
     m=M.shape[1]
     FF=(F[:,:,None]*F[:,None,:]).reshape(len(F),-1)
@@ -122,7 +122,7 @@ def optimize(b,M,F,x0,series,ridge=.01):
         return f
     x=x0.copy()
     for t in series:
-        for it in range(55):
+        for it in range(steps):
             f,g,h=evalat(x,t)
             scale=1./np.sqrt(h.diagonal())
             h*=scale[None,:]*scale[:,None]
@@ -133,7 +133,7 @@ def optimize(b,M,F,x0,series,ridge=.01):
                 except np.linalg.LinAlgError:continue
             else:raise ValueError('Hessian')
             dec=g@dx
-            if dec<.005:break
+            if dec<tolerance:break
             alpha=1.
             while alpha>=1.e-12 and evalat(x-alpha*dx,t,False)>f-.05*alpha*dec:alpha*=.5
             if alpha<1e-12:break
@@ -156,29 +156,55 @@ def search(s, options, rows, oldrows, g):
     return ids, coef, np.r_[*prices, u[990:start], u[-1]]
 
 
-def restore(s, fresh=False):
+def refine(s, options, rows, oldrows):
+    """Warm-start both price blocks on six equal intervals."""
+    D = np.stack([auxrow(r) for r in rows+oldrows])
+    Y = cardinal()
+    b, M, ids, _, start, scale = setup(recover36.matrix(s), plane.project(s.k), options, Y, D)
+    W = controls(np.linspace(-1., 1., 7))
+    F = table(W/(1+plane.MU*W[:, 3:]))@Y
+    with np.load(price38.SEARCH/'net38.npz', allow_pickle=False) as prev:
+        assert np.array_equal(ids, prev['ids'])
+        u = prev['basis'].copy()
+    for first, steps in [(11, 18), (12, 46)]:
+        for a, e, n in PARTS:
+            mat = (F@multimat(u[a:e], n).reshape(55, -1)).reshape(-1, n, n)
+            bump = max(2.e-12, -np.linalg.eigvalsh(mat).min()+2.e-12)
+            u[a:e] += np.tile(pr.unmatrix(np.eye(n)[None])*bump, 55)
+        u[-1] = np.min(b[:-1]-M[:-1, :-1]@u[:-1])-1.e-10
+        for v in optimize(b, M, F, u, 10.**np.arange(first, 15.), steps=steps, tolerance=.025):
+            u = v
+    coef = np.r_[1.-u[start:-1].sum(), u[start:-1]]/scale
+    prices = [(Y@u[a:e].reshape(55, -1)).reshape(-1) for a, e, n in PARTS]
+    return ids, coef, np.r_[*prices, u[990:start], u[-1]]
+
+
+def restore(s, fresh=False, fine=False):
     rows = plane38.checks(s.k)
     oldrows = [two37.supporting(s.k, k)[0] for k in OLD]
     options = rp.proposals(rp.TRIAL)
-    g = 3
-    if fresh:
+    g = 6 if fine else 3
+    tag = 'fine38' if fine else 'net38'
+    if fresh and fine:
+        ids, coef, u = refine(s, options, rows, oldrows)
+    elif fresh:
         ids, coef, u = search(s, options, rows, oldrows, g)
     else:
-        with np.load(price38.SEARCH/'net38.npz', allow_pickle=False) as d:
+        with np.load(price38.SEARCH/(tag+'.npz'), allow_pickle=False) as d:
             ids, coef, u = d['ids'], d['coef'], d['u']
             assert d['old'].tolist()==OLD and len(d['knots'])==g+1
     assert len(u)==990+len(ids)+len(rows)+len(OLD)+1
     groups = []
     for a, b, n in PARTS:
         mat = multimat(u[a:b], n)
-        mat[0] += np.eye(n)*3.e-12
+        mat[0] += np.eye(n)*(2.e-12 if fine else 3.e-12)
         groups.append(np.array([round(float(t)*UNIT) for t in mat.ravel()],
                                dtype=object).reshape(mat.shape).tolist())
     row, count = hull38.projected(s.k, groups, g)
     assert row == hull38.second(s.k, groups)
     print('Certified', count, 'control tuples and', len(row), 'vertex entries')
     s.rows += oldrows[::-1]+rows+[row]
-    s.tags += OLD[::-1]+['square38']*len(rows)+['net38']
+    s.tags += OLD[::-1]+['square38']*len(rows)+[tag]
     p = price38.mix(options, coef)
     for i, w in zip(ids, u[990:990+len(ids)], strict=True):
         p[i] = round(float(w)*UNIT)
@@ -189,17 +215,19 @@ def restore(s, fresh=False):
     for k, v in pr.norm(s).items():
         p[k] -= v*margin
     refit.repair(s, p)
-    y = verify24.pair_price(s, 'net38', p)
-    assert y == verify27.pair_weights(s, 'net38', p)
-    # The replay retains six earlier rows and the first four-face price.
-    return dict(pricenet38=[g, groups], dualnet38=p[:price38.BASE]+[0]*3+p[price38.BASE:-1]+[0, p[-1]])
+    y = verify24.pair_price(s, tag, p)
+    assert y == verify27.pair_weights(s, tag, p)
+    # Retain the earlier rows with zero prices where appropriate.
+    padded = p[:price38.BASE]+[0]*3+p[price38.BASE:-1]+[0]*(1+int(fine))+[p[-1]]
+    return {'price'+tag:[g, groups], 'dual'+tag:padded}
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--search', action='store_true')
+    parser.add_argument('--fine', action='store_true', help='Use six intervals and 18,145 control tuples')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a new output path.')
-    recover36.write(args.output, restore(recover36.build(), args.search))
+    recover36.write(args.output, restore(recover36.build(), args.search, args.fine))

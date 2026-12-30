@@ -59,9 +59,9 @@ Omit `--refined` to search the first system instead. The search verifies its res
 | [First two-face certificate](beta64/proofs/two37.md) | .venv/bin/python -I -B beta64/src/two37.py | Continuous two-face price PASS on 43 and 31 rectangles up to interchange |
 | Rebuild the programs, the integer bounds and the assignment exclusions | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
 
-The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 original inequalities, followed by two supporting inequalities for the full one-face program and four for the joint two-face program. The four-face proof adds 113 plane squares, a marginal price and a joint price. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `PASS at beta=6.4, strict lower bound 0.50248491653358`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
+The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 original inequalities, followed by two supporting inequalities for the full one-face program and four for the joint two-face program. The four-face proof adds 113 plane squares, a marginal price and two joint prices. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `PASS at beta=6.4, strict lower bound 0.50248495471409`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
 
-The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all twenty prefix digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
+The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all twenty-one prefix digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
 
 The [exact benchmark](beta64/proofs/benchmark36.md) is checked during the full replay. Expect `Earlier LP feasible with all 170833 rows, score below 0.50248153281360 PASS`. To regenerate a rational point from the signed trial using SciPy 1.17.0, choose a new output path and run
 
@@ -247,12 +247,12 @@ The [four-face calculation](beta64/proofs/plane38.md) has a stand-alone exact ex
 The search can take hours. Its finite dictionary and numerical tolerances require separate checks before drawing conclusions about the continuous problem.
 
 
-The two lower prices are part of the full replay. The [first](beta64/data/early38.zip) uses the weighted marginal. The [second](beta64/data/net38.zip) uses both full four-face prices. Expect the following lines.
+The full replay includes the [marginal price](beta64/data/early38.zip) and the joint prices on [three intervals](beta64/data/net38.zip) and [six intervals](beta64/data/fine38.zip). Expect the following lines.
 
 ~~~text
-Continuous four-face price PASS on 1540 control tuples in both sectors
-Four-face gain over two-face minimum exceeds 0.00000013312593 PASS
-PASS at beta=6.4, strict lower bound 0.50248491653358
+Continuous four-face price PASS on 18145 control tuples in both sectors
+Four-face gain over two-face minimum exceeds 0.00000017130644 PASS
+PASS at beta=6.4, strict lower bound 0.50248495471409
 ~~~
 
 To repeat the conversion of the saved price proposals to integer certificates with SciPy 1.17.0 use fresh file names and one BLAS thread. Add the --search option to repeat each numerical price search. New floating-point proposals can differ. The exact checks remain necessary.
@@ -261,4 +261,5 @@ To repeat the conversion of the saved price proposals to integer certificates wi
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 .venv/bin/python -I -B beta64/price38.py early-local38.zip
 .venv/bin/python -I -B beta64/net38.py net-local38.zip
+.venv/bin/python -I -B beta64/net38.py --fine fine-local38.zip
 ~~~
