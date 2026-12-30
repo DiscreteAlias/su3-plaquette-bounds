@@ -156,17 +156,19 @@ def search(s, options, rows, oldrows, g):
     return ids, coef, np.r_[*prices, u[990:start], u[-1]]
 
 
-def refine(s, options, rows, oldrows):
+def refine(s, options, rows, oldrows, full=False):
     """Warm-start both price blocks on six equal intervals."""
     D = np.stack([auxrow(r) for r in rows+oldrows])
     Y = cardinal()
     b, M, ids, _, start, scale = setup(recover36.matrix(s), plane.project(s.k), options, Y, D)
     W = controls(np.linspace(-1., 1., 7))
     F = table(W/(1+plane.MU*W[:, 3:]))@Y
-    with np.load(price38.SEARCH/'net38.npz', allow_pickle=False) as prev:
+    seed = 'start38.npz' if full else 'net38.npz'
+    with np.load(price38.SEARCH/seed, allow_pickle=False) as prev:
         assert np.array_equal(ids, prev['ids'])
         u = prev['basis'].copy()
-    for first, steps in [(11, 18), (12, 46)]:
+    stages = [(11, 46)] if full else [(11, 18), (12, 46)]
+    for first, steps in stages:
         for a, e, n in PARTS:
             mat = (F@multimat(u[a:e], n).reshape(55, -1)).reshape(-1, n, n)
             bump = max(2.e-12, -np.linalg.eigvalsh(mat).min()+2.e-12)
@@ -179,14 +181,28 @@ def refine(s, options, rows, oldrows):
     return ids, coef, np.r_[*prices, u[990:start], u[-1]]
 
 
-def restore(s, fresh=False, fine=False):
+def trial_prices():
+    # Discard all 990 prices from the finite trial. The linear part is a
+    # proposal for the free mixture, subject to the final integer repair.
+    with np.load(price38.SEARCH/'trial38.npz', allow_pickle=False) as d:
+        source = d['row']
+        assert source.shape == (182394,) and np.isfinite(source).all()
+        price = source[:price38.BASE].copy()
+    price[10571:] = np.maximum(0., price[10571:])
+    return price
+
+
+def restore(s, fresh=False, fine=False, full=False):
     rows = plane38.checks(s.k)
     oldrows = [two37.supporting(s.k, k)[0] for k in OLD]
     options = rp.proposals(rp.TRIAL)
+    if full:
+        options = np.vstack([options, trial_prices()])
+        fine = True
     g = 6 if fine else 3
-    tag = 'fine38' if fine else 'net38'
+    tag = 'full38' if full else 'fine38' if fine else 'net38'
     if fresh and fine:
-        ids, coef, u = refine(s, options, rows, oldrows)
+        ids, coef, u = refine(s, options, rows, oldrows, full)
     elif fresh:
         ids, coef, u = search(s, options, rows, oldrows, g)
     else:
@@ -197,7 +213,7 @@ def restore(s, fresh=False, fine=False):
     groups = []
     for a, b, n in PARTS:
         mat = multimat(u[a:b], n)
-        mat[0] += np.eye(n)*(2.e-12 if fine else 3.e-12)
+        mat[0] += np.eye(n)*(2.e-12 if fine and not full else 3.e-12)
         groups.append(np.array([round(float(t)*UNIT) for t in mat.ravel()],
                                dtype=object).reshape(mat.shape).tolist())
     row, count = hull38.projected(s.k, groups, g)
@@ -218,7 +234,7 @@ def restore(s, fresh=False, fine=False):
     y = verify24.pair_price(s, tag, p)
     assert y == verify27.pair_weights(s, tag, p)
     # Retain the earlier rows with zero prices where appropriate.
-    padded = p[:price38.BASE]+[0]*3+p[price38.BASE:-1]+[0]*(1+int(fine))+[p[-1]]
+    padded = p[:price38.BASE]+[0]*3+p[price38.BASE:-1]+[0]*(1+int(fine)+int(full))+[p[-1]]
     return {'price'+tag:[g, groups], 'dual'+tag:padded}
 
 
@@ -227,7 +243,8 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--search', action='store_true')
     parser.add_argument('--fine', action='store_true', help='Use six intervals and 18,145 control tuples')
+    parser.add_argument('--full', action='store_true', help='Include the simultaneous four-face trial')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a new output path.')
-    recover36.write(args.output, restore(recover36.build(), args.search, args.fine))
+    recover36.write(args.output, restore(recover36.build(), args.search, args.fine, args.full))
