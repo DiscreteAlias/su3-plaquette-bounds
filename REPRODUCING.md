@@ -307,7 +307,8 @@ All complex products matched with 2206 orbit masses PASS
 Projected ceiling for 23 earlier budgets below 0.50251161630032 PASS
 firstcap39 all lattice constraints PASS, score below 0.50902973517624
 ceiling39 all lattice constraints PASS, score below 0.50902972316420
-0.50248840850002 < complex four-face minimum < 0.50902972316420 PASS
+blend39 all lattice constraints PASS, score below 0.50837545249615
+0.50248840850002 < complex four-face minimum < 0.50837545249615 PASS
 PASS at beta=6.4, strict lower bound 0.50248840850002
 ~~~
 
@@ -328,7 +329,7 @@ The first command below verifies the positive matrices and simultaneous repair o
 
 ## Full joint complex witnesses
 
-Run the first command to check just the two common matrix measures against their exact lattice coordinates. Run the second to rebuild and check all lattice rows, objective values and both sides of the [full bracket](beta64/proofs/ceiling39.md).
+Run the first command to check just the three common matrix measures against their exact lattice coordinates. Run the second to rebuild and check all lattice rows, objective values and both sides of the [full bracket](beta64/proofs/ceiling39.md).
 
 ~~~sh
 .venv/bin/python -I -B beta64/src/feasible39.py
@@ -344,4 +345,10 @@ The optional numerical search below uses SciPy, single-thread settings, several 
 .venv/bin/python -I -B beta64/finish39.py beta64/search/ceiling39.npz local-ceiling39.zip
 ~~~
 
-The search can vary with the numerical libraries. The proof uses the saved integer archives directly and needs no optimizer. The projection-only example and the two full witnesses are different assignments.
+The search can vary with the numerical libraries. The proof uses the saved integer archives directly and needs no optimizer. The projection-only example and the three full witnesses are different assignments.
+
+To repeat the optional fit of the one-tenth mixture, use a new output path. The full verifier forms the rational assignment from the two earlier files and checks the new matrix archive without rerunning the fit.
+
+~~~sh
+.venv/bin/python -I -B beta64/blend39.py local-blend39.zip
+~~~
