@@ -81,7 +81,7 @@ def basis(z, axis):
     return b*(1+MU*fun(axis)[:, 3])[None, None, :]
 
 
-def matching(mm, atoms, axis):
+def matching(mm, atoms, axis, *, norms=None):
     """An invertible change of the 55 rows makes many support columns sparse."""
     z0 = grid(axis)
     factor = np.prod(1+MU*fun(z0)[:, :, 3], axis=1)
@@ -103,7 +103,10 @@ def matching(mm, atoms, axis):
         row = np.maximum(.02, abs(M).max(axis=1))
         H = W/row[:, None]
         E.append(sp.csr_matrix(M/row[:, None]))
-        D.append(sp.csr_matrix(-H/abs(H).max(axis=0)))
+        length = abs(H).max(axis=0)
+        if norms is not None:
+            norms.append(length)
+        D.append(sp.csr_matrix(-H/length))
     return sp.vstack(E, format='csr'), sp.block_diag(D, format='csr')
 
 

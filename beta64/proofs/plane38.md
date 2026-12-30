@@ -135,3 +135,21 @@ $$
 $$
 
 The displayed lower bound improves on the two-face lower certificate by $0.00000029493993$. Relative to the gap between that certificate and $0.52776954201452$ this closes about $0.00116647\%$.
+
+## Simultaneous readjustment
+
+The [full numerical trial](../search/trial38.npz) fits the earlier system and the 8,383 atomic weights together in the [joint search](../solve38.py). The assembled matrix has 12,021,173 nonzero entries. After 132 iterations the solver reported an imprecise solution with unknown final status, no crossover basis and a relative objective gap of about $4.94\cdot10^{-7}$. The trial score was about $0.50248701648371$. There are 17 negative earlier entries and 167 violated comparisons in the normalized numerical model. All weights on the proposed support are positive. The largest numerical matching error is below $9.8\cdot10^{-14}$, and the vertex vector moved by about $0.07415$ in $\ell^1$ from the tighter two-face witness. None of these numerical diagnostics establishes a bound.
+
+### From the full trial to a continuous lower bound
+
+Discard all 990 numerical matching prices. Add the linear part of this trial to the three earlier budgets and let their mixing ratios change. The [search](../net38.py) also adjusts 36 earlier vertex prices, the 113 new square prices, three older supporting prices and all 990 coefficients of the two matrix sectors. The [initial proposal](../search/start38.npz) uses three subintervals. The [final proposal](../search/full38.npz) uses six. Both sectors of the final price must pass at all 18,145 control tuples after a constant diagonal addition of $3\cdot10^{-12}$ and rounding. Zero prices preserve the positions of the three earlier four-face certificates.
+
+The [full certificate](../data/full38.zip) uses 156,827 positive comparison multipliers. Two integer evaluations give
+
+$$
+ y_{\rm charge}\ge\frac{2481928024577673724866}{6250000000040760878267},
+ \qquad \boxed{m_4>0.50248527210125},
+ \qquad \boxed{m_4-m_2>0.00000048869360}.
+$$
+
+The lower certificate rises by 0.00000061232709 at the displayed precision, closing about 0.002422% of the earlier gap to the benchmark. The strict bound on $m_4-m_2$ uses the earlier feasible point. The physical lower-bound interpretation remains conditional on the [analytic derivation](README.md).

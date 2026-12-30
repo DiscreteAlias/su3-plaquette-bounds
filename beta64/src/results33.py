@@ -28,6 +28,7 @@ CHECKPOINTS = (
     ('early38', 170953, '0.50248482514342'),
     ('net38', 170954, '0.50248491653358'),
     ('fine38', 170955, '0.50248495471409'),
+    ('full38', 170956, '0.50248527210125'),
 )
 
 
@@ -46,7 +47,7 @@ def negative_controls(state, weights):
 
 
 def verify(s):
-    assert len(s.rows) == layer35.END+122 and len(s.eq) == 10570 and len(s.k) == 46052
+    assert len(s.rows) == layer35.END+123 and len(s.eq) == 10570 and len(s.k) == 46052
     bind33.check(s)
     archived = {key for key in index_files() if key.startswith('dual')}
     expected = {'dualgoodx32.json'} | {'dual'+tag+'.json' for tag, _, _ in CHECKPOINTS}
@@ -117,7 +118,7 @@ def verify(s):
             assert a[-1] > 0 and not any(a[-6:-1])
             assert sum(w > 0 for w in a[10571:]) == 156707
             assert Q(floor)-solution36.UPPER == Q('0.00000117189154')
-        if tag in ('early38', 'net38', 'fine38'):
+        if tag in ('early38', 'net38', 'fine38', 'full38'):
             import upper37
             assert all(w>0 for w in a[181410:181523]) and a[-1]>0
             if tag == 'early38':
@@ -131,12 +132,19 @@ def verify(s):
                 assert sum(w>0 for w in a[10571:]) == 156823
                 assert Q(floor)-upper37.UPPER == Q('0.00000013312593')
                 print('Four-face gain over two-face minimum exceeds 0.00000013312593 PASS')
-            else:
+            elif tag == 'fine38':
                 assert y == Q(39710617754705048487366, 100000000000506108808787)
                 assert not any(a[181404:181407]) and a[-3:-1]==[0, 0]
                 assert sum(w>0 for w in a[10571:]) == 156823
                 assert Q(floor)-upper37.UPPER == Q('0.00000017130644')
                 print('Four-face gain over two-face minimum exceeds 0.00000017130644 PASS')
+            else:
+                assert y == Q(2481928024577673724866, 6250000000040760878267)
+                assert not any(a[181404:181407]) and a[-4:-1]==[0, 0, 0]
+                assert sum(w>0 for w in a[10571:]) == 156827
+                assert Q(floor)-upper37.UPPER == Q('0.00000048869360')
+                assert Q(floor)-Q('0.50248465977416') == Q('0.00000061232709')
+                print('Full four-face gain over two-face minimum exceeds 0.00000048869360 PASS')
         lower = verify24.t[0]+verify24.delta[0]*y
         assert lower > Q(floor) > best
         assert int(lower * 10**14) == Q(floor)*10**14

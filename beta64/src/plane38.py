@@ -163,7 +163,8 @@ def append(state):
     print('Marginal price with 113 plane squares PASS', flush=True)
     import hull38
     hull38.reject_bad()
-    for tag, grid, size in [('net38', 3, 1540), ('fine38', 6, 18145)]:
+    for tag, grid, size in [('net38', 3, 1540), ('fine38', 6, 18145),
+                            ('full38', 6, 18145)]:
         g, groups = read('price'+tag)
         row, count = hull38.projected(state.k, groups, g)
         assert g==grid and count==size and len(row)==1523
