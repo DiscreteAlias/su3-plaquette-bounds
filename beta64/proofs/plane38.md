@@ -121,3 +121,17 @@ $$
 $$
 
 The strict improvement over the earlier **lower certificate** is 0.00000025675942 at the displayed precision. The smaller guaranteed change of the infima uses the two-face **upper endpoint**. The four-face certificate is one-sided. A physical lower bound at this level remains conditional on the [analytic derivation](README.md).
+
+## Refinement to six intervals
+
+Halving each interval replaces the ten control points with nineteen. The same convexity proof now uses $190\cdot191/2=18,145$ symmetry classes. This changes the sufficient test for a price. The underlying continuous problem defining $m_4$ is unchanged.
+
+The [refined search](../net38.py) starts from the three-interval proposal, updates both sectors and all earlier free prices, and adds $2\cdot10^{-12}I$ to the two constant matrices before rounding. The [certificate](../data/fine38.zip) clears the control tests in both sectors. Both integer calculations give
+
+$$
+ y_{\rm charge}\ge\frac{39710617754705048487366}{100000000000506108808787},
+ \qquad \boxed{m_4>0.50248495471409},
+ \qquad \boxed{m_4-m_2>0.00000017130644}.
+$$
+
+The displayed lower bound improves on the two-face lower certificate by $0.00000029493993$. Relative to the gap between that certificate and $0.52776954201452$ this closes about $0.00116647\%$.
