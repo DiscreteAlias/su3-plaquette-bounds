@@ -120,7 +120,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('trial',type=Path)
     parser.add_argument('output',type=Path)
-    parser.add_argument('--tag',choices=('firstcap39','ceiling39'),default='ceiling39')
+    parser.add_argument('--tag',choices=('firstcap39','ceiling39','refit39'),default='ceiling39')
     args=parser.parse_args()
     if args.output.exists():
         parser.error('Use a new output path.')
