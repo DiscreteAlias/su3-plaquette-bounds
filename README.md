@@ -7,7 +7,7 @@ Consider the isotropic Wilson measure on a four-dimensional periodic hypercube o
 | Coupling | Conditional lower bound with a public replay | Open target, approximately | Evidence |
 |---|---:|---:|---|
 | $6$ | $u_L>0.47341199936331$ | 0.48544515497825 | [Regenerated certificates](beta6/README.md) · [Original five rounds](certificates/README.md) |
-| $32/5=6.4$ | $u_L>0.50248465977416$ | 0.52776954201452 | [Two-face certificate](beta64/proofs/two37.md) · [Analytic arguments](beta64/proofs/README.md) |
+| $32/5=6.4$ | $u_L>0.50248491653358$ | 0.52776954201452 | [Four-face certificate](beta64/proofs/plane38.md) · [Analytic arguments](beta64/proofs/README.md) |
 
 The verifiers reconstruct finite inequalities and check their arithmetic. Applying the results to the Wilson measure depends on the transfer, spectral, reflection and marginal arguments. **Those mathematical steps are open for review.** Neither row reaches the proposed target $t+72t^5t'$, where $t=(\log\int e^{\beta \operatorname{Re}\operatorname{Tr}(U)/3}\,dU)'$.
 
@@ -63,6 +63,8 @@ The [same bracket holds for the exact exponential](beta64/proofs/exp36.md). The 
 The [two-face witnesses](beta64/proofs/two37.md#measuring-the-change-in-the-minimum) put the minimum strictly between **0.50248465977416 and 0.50248478340765**. The gain over one face lies strictly between **0.00000117189154 and 0.00000135756643**. These intervals concern the relaxations. The upper endpoint is supported by one measure that supplies mixed moments at every order, so adding further orders of the same positivity tests cannot take the lower bound past it.
 
 A [three-face square](beta64/proofs/third37.md) fails at both two-face witnesses. At the tighter point the squared cross term exceeds the Cauchy–Schwarz limit by more than 1.265%. The [joint four-face program](beta64/proofs/plane38.md) matches all 256 ordered products in 55 symmetry classes. Its 113 checked inequalities each reject both points. The first excludes a normalized vertex neighborhood of radius 0.0013213712 in $\ell^1$ around the tighter witness.
+
+The [continuous four-face price](beta64/proofs/plane38.md#pricing-the-entire-continuous-four-face-domain) proves **a strict gain above 0.00000013312593** over the two-face minimum. Both opposite pairs and all axial cross terms use the same measure. The two-face upper endpoint makes this comparison possible even though the new result is one-sided.
 
 ## What changes at six
 

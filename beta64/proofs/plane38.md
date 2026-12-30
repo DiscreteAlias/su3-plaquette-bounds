@@ -62,3 +62,62 @@ $$
 $$
 
 Indeed one can subtract the midpoint of the extreme coefficients since the mass difference sums to zero. The radius concerns distance in the 1,523 coordinates. Other points at the same objective value could survive these tests.
+
+## Strict increase in the minimum
+
+One way to bound $m_4$ uses the 113 plane inequalities and a fresh matrix price on the **weighted marginal**. The [price search](../price38.py) mixes three earlier linear budgets, releasing 33 vertex prices and all 113 new multipliers along with the 180 entries of the marginal price. Discovery uses a restricted set of prices. The resulting inequality applies to every feasible point of the full program with all earlier variables free.
+
+After checking the marginal on 48 and 121 terminal rectangles up to exchange and repairing the other columns, the [first price](../data/early38.zip) gives
+
+$$
+ y_{\rm charge}\ge\frac{39710523598448610690880}{100000000000466792701927},
+ \qquad m_4>0.50248482514342,\qquad
+ m_4-m_2>0.00000004173577.
+$$
+
+The last inequality uses the [feasible two-face score](two37.md#measuring-the-change-in-the-minimum). This argument addresses alternative assignments with the same score, a question left open by excluding specific points. Both evaluations use 156,820 positive inequality multipliers including all 113 squares.
+
+## Pricing the entire continuous four-face domain
+
+A matrix price in one sector is a symmetric matrix
+$Y(z,t,r,s)=\sum_{i\le j} K_{ij}(z,t,r,s)Y_{ij}$.
+The integral of its trace pairing with $dN$ is nonnegative if $Y$ is positive semidefinite everywhere. To check this, bound **the entire curve** $h$ in each interval by a tetrahedron. The following enclosure uses the exact exponential.
+
+For an interval $[a,b]$ and $\lambda=24/5$, set
+
+$$
+ R_v(x)=f(x)-f(v)[1+\lambda(x-v)+\lambda^2(x-v)^2/2].
+$$
+
+Use the four control vectors
+
+$$
+ h(a),\quad h(a)-\frac{R_b(a)}{R'_b(a)}h'(a),\quad
+ h(b)-\frac{R_a(b)}{R'_a(b)}h'(b),\quad h(b).
+$$
+
+They are linearly independent. A linear functional vanishing on all four would give a quadratic plus a multiple of the exponential with a double zero at both endpoints. A nonzero exponential coefficient would contradict Rolle's theorem applied three times. A quadratic with these zeros vanishes identically.
+
+The four coefficients of $h(x)$ in this basis sum to one by the constant coordinate. The first and last are $R_b(x)/R_b(a)$ and $R_a(x)/R_a(b)$, respectively. They are nonnegative by Taylor's theorem. The second coefficient vanishes at $a$ and has a double zero at $b$. Its derivative at $a$ is $-R'_b(a)/R_b(a)>0$. The third has the reversed endpoint conditions, with derivative $-R'_a(b)/R_a(b)<0$ at $b$. Neither has an interior zero by the same Rolle argument. Thus the curve lies in the convex hull, including at the endpoints.
+
+The product in $Y$ is linear separately in the four input vectors. Taking three equal subintervals gives ten distinct controls including the shared endpoints. By convexity it suffices to check both price matrices on the 1,540 orbits of control tuples. The price has 825 independent entries in the even sector and 165 in the odd sector. The two sectors need no common eigenbasis. This is a sufficient test for a continuous price, and the control vectors themselves need not represent physical traces.
+
+### Integer verification
+
+The [verifier](../src/hull38.py) encloses every component of each control and each label coefficient by an integer center with error at most one at scale $P=10^{30}$. It uses the [rational exponential bounds](two37.md) at the four knots. If $L$ is the largest absolute center, each entry of $8P^4 K$ has absolute error at most $32(L+1)^3$, by telescoping the four factors in each of eight products. For a matrix, multiply this error by the sum of absolute prices in each row across all 55 terms. Subtract these row guards from the diagonal before checking positive definiteness with exact leading minors. Symmetric diagonal dominance covers every allowed perturbation.
+
+For the projection to the original columns, first lift the price through the two axial congruences. Use the same product error estimate for the seven-label expansions, add the resulting upper errors and round each orbit average upward. A second calculation expands all 256 ordered terms and contracts one label at a time. Every coefficient must agree exactly. These computations use only integer and rational arithmetic.
+
+The [numerical search](../net38.py) allows all 990 entries to change simultaneously with the 113 squares, the 33 earlier vertex prices, three previous supporting prices and the linear budget mixture. It uses the sum of log determinants over the control tuples and logarithmic barriers on the scalar constraints. The saved proposal, with a small diagonal addition to the constant coefficient, is checked independently. No convergence claim about that search is needed.
+
+### Result using both joint price matrices
+
+The [joint price](../data/net38.zip) has 156,823 positive inequality multipliers. The integer checks give
+
+$$
+ y_{\rm charge}\ge\frac{1240955937796997132133}{3124999999997221011635},
+ \qquad \boxed{m_4>0.50248491653358},
+ \qquad \boxed{m_4-m_2>0.00000013312593}.
+$$
+
+The strict improvement over the earlier **lower certificate** is 0.00000025675942 at the displayed precision. The smaller guaranteed change of the infima uses the two-face **upper endpoint**. The four-face certificate is one-sided. A physical lower bound at this level remains conditional on the [analytic derivation](README.md).
