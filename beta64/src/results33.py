@@ -156,4 +156,6 @@ def verify(s):
     solution36.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
     import upper37
     upper37.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
+    import upper38
+    upper38.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
     print("PASS at beta=6.4, strict lower bound", CHECKPOINTS[-1][2])

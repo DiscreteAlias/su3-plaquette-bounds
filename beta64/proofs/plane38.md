@@ -153,3 +153,59 @@ $$
 $$
 
 The lower certificate rises by 0.00000061232709 at the displayed precision, closing about 0.002422% of the earlier gap to the benchmark. The strict bound on $m_4-m_2$ uses the earlier feasible point. The physical lower-bound interpretation remains conditional on the [analytic derivation](README.md).
+
+## Measuring the increase after readjustment
+
+The [exact feasible point](../data/point38.zip) gives the other side of the comparison. Together with the full price it proves
+
+$$
+ \boxed{0.50248527210125<m_4<0.50248701648371}.
+$$
+
+Subtract the [two-face endpoints](two37.md#measuring-the-change-in-the-minimum) in reverse order to obtain
+
+$$
+ \boxed{0.00000048869360<m_4-m_2<0.00000235670955}.
+$$
+
+The first interval has width 0.00000174438246. Neither upper endpoint in the comparison gives a physical upper bound. A single representing measure supplies every higher mixed moment for this witness. Consequently a lower bound beyond its score must use information beyond positivity and the existing matches.
+
+### One rational point for the whole linear system
+
+The [restoration](../restore38.py) starts with the dyadic values of the earlier coordinates in the full trial. After elimination it searches for a small correction in the remaining free coordinates. It uses all signed relations, variable bounds, the normalization and the previously identified tight relations. In a successful search the number of additional comparisons rose from 1,383 to 3,001 in 20 passes. One comparison still failed after exact substitution. A small linear program adjusted 14 free coordinates, preserving the tight equations. The [saved correction](../search/correction38.npz) includes this last change.
+
+The [verifier](../src/upper38.py) works directly on the resulting integers. After normalization every coordinate is positive and differs from the full trial by less than $7\cdot10^{-12}$. All 10,570 signed equations hold exactly. Among the original 170,833 comparisons, 460 are tight. All 123 subsequent price and square comparisons are strict. The charge is
+
+$$
+ y_{\rm charge}=
+ \frac{12290304609827807432233557299911141963451}
+      {30948500982134506872478105600000000000000}.
+$$
+
+### Certifying all 990 measured entries
+
+The construction uses an eight-point uniform grid on $[-1,1]$. The pair symmetries leave 36 types of opposite pair, hence 666 types of quadruple. Splitting a mass uniformly over the ordered tuples in its orbit realizes each ordered moment. In each axial block we supply 611 positive definite rational matrices at the same 611 orbits. The other 55 matrices are determined by the measurements. All exponentials in this argument have their true values.
+
+Select the four grid indices $0,2,4,7$ counting from zero. Form $V$ with rows $h$ at those knots. For any row of function values or label coefficients $w$, use the cardinal coordinates $wV^{-1}$. The replay proves $\det V>0$. This change of basis in each slot commutes with the symmetrization and is invertible on the invariant products. At a knot the new row is a coordinate vector. The 55 orbits made entirely of knots therefore give a diagonal evaluation matrix, with diagonal entries $1/d_i$ where $d_i$ is the number of distinct ordered tuples in that orbit.
+
+In a fixed sector let $B_i$ be the corresponding measured cardinal matrix and $K_i$ the cardinal product. After subtracting the supplied masses $A_p$ put
+
+$$
+ R_i=B_i-\sum_{p\ \mathrm{supplied}}K_i(p)A_p.
+$$
+
+Assign the matrix $d_iR_i$ to the matching knot orbit. This solves the equations exactly if every $R_i$ is positive semidefinite. The verifier proves **strict** positive definiteness. The 55 residuals are computed separately in each sector but use the same original point, the same trace locations and the same permutation averaging. Taking their block sum and undoing the axial congruence yields one measure.
+
+### Directed bounds for the residuals
+
+The supplied matrices are integers divided by $10^{30}$. The numerical search undoes the trial column scaling, groups the rank-one masses and fits a small correction in each matrix's Cholesky coordinates. Only the final integers enter the proof.
+
+Each component for Cramer's rule has an integer center within one unit at scale $10^{34}$. A four-by-four determinant at that scale has absolute error at most $96(L+1)^3$ when the largest absolute center is $L$. This follows from 24 signed products with four factors each. Bounding the ratios at both endpoints of the numerator and the positive denominator yields new centers within one unit at scale $10^{25}$. The eight-term product rule from the lower proof now bounds the cardinal products for both the ordered label data and the grid.
+
+For the targets, multiply the product error by the nonnegative ordered masses and apply the absolute axial change of basis. For the supplied part, multiply by the entrywise absolute matrix masses. Sum both errors, then subtract each row sum of this error matrix from the corresponding diagonal of the nominal residual. The same diagonal-dominance argument bounds the exact residual from below. Integer leading minors are positive for every guarded matrix and for every supplied matrix. All 666 orbit masses in both sectors therefore exist simultaneously. The verifier also rejects the earlier two-face point with these proposed masses.
+
+### Consequence for further moment tests
+
+Even an everywhere positive definite continuous matrix density can realize these measurements. Replace the 666 point orbits by small continuous probability bumps symmetrized over the plane permutations, with one-sided support where necessary. The 55 knot columns converge to the invertible diagonal matrix above. Subtract the moments of a sufficiently small positive constant identity density in each sector, keep the 611 supplied matrices fixed, and solve for the other 55 matrices using the perturbed columns. Continuity and the strict margins keep them positive definite. Adding back the constant density proves the assertion.
+
+Thus further positivity tests on the same four trace variables and axial vector, without additional measured data or relations, still admit this point. The construction does not supply a compatible Wilson configuration on neighboring links.

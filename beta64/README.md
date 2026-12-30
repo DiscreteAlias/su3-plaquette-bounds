@@ -33,7 +33,9 @@ The [joint refit](proofs/solution36.md) brackets the minimum after all 288 missi
 | Previous 170,833 inequalities | 0.50248147720298 | 0.50248153281360 |
 | All previous constraints and the full one-face program | 0.50248342584122 | 0.50248348788262 |
 | Full joint measure for two opposite faces | 0.50248465977416 | 0.50248478340765 |
-| Joint measure on all four incident plane faces | 0.50248527210125 | Open |
+| Joint measure on all four incident plane faces | 0.50248527210125 | 0.50248701648371 |
+
+The [four-face witness](proofs/plane38.md#measuring-the-increase-after-readjustment) satisfies all original rows and has a common measure on 666 symmetry classes of quadruples. The gain over two faces lies strictly between 0.00000048869360 and 0.00000235670955. The same data admit a continuous positive definite density, so adding more moments with no additional measurements cannot go beyond this witness.
 
 The upper endpoints apply only to the optimization problems. They give no physical upper bound. The one-face program raises the minimum by more than 0.00000189302762. Its odd sector alone proves the one-face lower endpoint. Adding the even sector can increase that minimum by less than 0.00000006204140.
 

@@ -193,6 +193,8 @@ if __name__ == "__main__":
     benchmark36.previous(state)
     import upper37
     upper37.check(state)
+    import upper38
+    upper38.check(state)
     import solution36
     solution36.append(state)
     import exp36
@@ -207,5 +209,6 @@ if __name__ == "__main__":
     third37.check(state.k)
     import plane38
     plane38.append(state)
+    upper38.prices(state)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)

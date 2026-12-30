@@ -66,6 +66,8 @@ A [three-face square](beta64/proofs/third37.md) fails at both two-face witnesses
 
 The [continuous four-face price](beta64/proofs/plane38.md#simultaneous-readjustment) proves **a strict gain above 0.00000048869360** over the two-face minimum. Both opposite pairs and all axial cross terms use the same measure. The two-face upper endpoint makes this comparison possible even though the new result is one-sided.
 
+The [four-face feasible point](beta64/proofs/plane38.md#measuring-the-increase-after-readjustment) puts the minimum strictly between **0.50248527210125 and 0.50248701648371**. The gain over two faces is strictly between **0.00000048869360 and 0.00000235670955**. Both upper endpoints concern relaxations alone.
+
 ## What changes at six
 
 The [first reconstruction](beta6/README.md) reached $0.47305255540046$, independently clearing the earlier threshold $0.47301626454220$. A second fit uses 10,836 new directions selected against trial solutions, including joint reflection and space–time comparisons. It reaches $0.47341199936331$. Both certificates are checked from the same underlying probability tables. For each, two integer checks agree through 17 decimal places after charging positive residuals. The original [nine-page note](certificates/Lunars-SU3-Shared-Outputs.pdf) covers the earlier bound $0.47236974610408$.
