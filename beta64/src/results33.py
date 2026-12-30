@@ -24,6 +24,7 @@ CHECKPOINTS = (
     ('first37', 170836, '0.50248344269722'),
     ('wider37', 170837, '0.50248352130064'),
     ('broad37', 170838, '0.50248370125505'),
+    ('full37', 170839, '0.50248465977416'),
 )
 
 
@@ -42,7 +43,7 @@ def negative_controls(state, weights):
 
 
 def verify(s):
-    assert len(s.rows) == layer35.END+5 and len(s.eq) == 10570 and len(s.k) == 46052
+    assert len(s.rows) == layer35.END+6 and len(s.eq) == 10570 and len(s.k) == 46052
     bind33.check(s)
     archived = {key for key in index_files() if key.startswith('dual')}
     expected = {'dualgoodx32.json'} | {'dual'+tag+'.json' for tag, _, _ in CHECKPOINTS}
@@ -108,6 +109,11 @@ def verify(s):
             assert a[-1] > 0 and not any(a[-5:-1])
             assert sum(w > 0 for w in a[10571:]) == 156682
             assert Q(floor)-solution36.UPPER == Q('0.00000021337243')
+        if tag == 'full37':
+            assert y == Q(39710403428099494582092, 100000000000381312507205)
+            assert a[-1] > 0 and not any(a[-6:-1])
+            assert sum(w > 0 for w in a[10571:]) == 156707
+            assert Q(floor)-solution36.UPPER == Q('0.00000117189154')
         lower = verify24.t[0]+verify24.delta[0]*y
         assert lower > Q(floor) > best
         assert int(lower * 10**14) == Q(floor)*10**14
@@ -117,5 +123,5 @@ def verify(s):
     assert CHECKPOINTS
     negative_controls(state, a)
     solution36.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
-    print("Two-face gain in infimum above 0.00000021337243 PASS")
+    print("Two-face gain in infimum above 0.00000117189154 PASS")
     print("PASS at beta=6.4, strict lower bound", CHECKPOINTS[-1][2])

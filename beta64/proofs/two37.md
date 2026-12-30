@@ -108,3 +108,27 @@ y_{\rm charge}\ge\frac{39709706893069550050016}{100000000001312781581215},
 $$
 
 The increase uses the old **upper** endpoint. Subtracting the previous certified lower bound instead gives the improvement of the certificates, which need not equal the change of the infima. No optimality of any numerical price fit is assumed.
+
+## Full joint refit
+
+The [numerical solve](../solve37.py) uses a single optimization problem. Its 46,052 original coordinates, including all 1,523 vertex masses, can readjust. There are 10,570 signed equations, one normalization and 170,833 earlier inequalities. The two parity sectors add 150 and 30 equalities on the same masses. Every diagonal and off-diagonal entry of every $B_{ij}$ participates. The one-face constraints follow by taking the weighted marginal.
+
+To find a feasible point, the search uses 7,808 nonnegative weights on proposed columns. Each column is the symmetrized mass at a pair of traces in a particular rank-one matrix direction. This makes a numerical linear program with 53,860 columns and 181,584 rows before removing empty columns and presolving. The [saved trial](../search/trial37.npz) includes all coordinates, all multipliers, and the pairs and directions. The solver drops small entries at about $10^{-12}$ during discovery. The proof rebuilds the original coefficients.
+
+The old point only helps select trial directions. The finite support used for the search can raise the optimum. In particular **a dual of that finite search alone gives no lower bound for the continuous problem**. Every lower price in this calculation must pass the square test above. Feasibility at any specific support, in contrast, gives an upper bound for $m_2$ once the true coefficients are checked.
+
+The numerical run stopped after 137 iterations with an imprecise interior solution. The solver reported an unknown final status, a relative gap of about $6.51\times10^{-7}$ and no crossover basis. Its approximate score was 0.50248481662624. Some entries and row residuals were negative. The numerical point by itself is insufficient for a feasibility claim.
+
+### Continuous price after the joint fit
+
+The [price search](../refit37.py) takes linear multipliers from the full trial and the two earlier fits. After normalizing the charge coefficient, it optimizes their mixing ratios, 33 vertex prices and both sets of symmetric matrix entries. The numerical separation step uses local minimization from a mesh on the square. This is only a way of proposing certificates. One earlier proposal missed a negative region in the odd block. The determinant check rejected it.
+
+The [saved price proposal](../search/refit37.npz) and the [verified integer certificate](../data/full37.zip) give a price positive on the entire square using 49 and 94 terminal rectangles up to interchange. The replay checks all 1,523 projected coefficients and gives zero price to all five earlier supporting rows. Two integer evaluations with 156,707 positive inequality prices give
+
+$$
+ y_{\rm charge}\ge\frac{39710403428099494582092}{100000000000381312507205},
+ \qquad m_2>0.50248465977416,
+ \qquad m_2-m_1>0.00000117189154 .
+$$
+
+This proves a strict change in the infimum using the one-face upper bound. Under the [analytic assumptions](README.md) it also proves $u_L(6.4)>0.50248465977416$.

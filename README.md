@@ -7,7 +7,7 @@ Consider the isotropic Wilson measure on a four-dimensional periodic hypercube o
 | Coupling | Conditional lower bound with a public replay | Open target, approximately | Evidence |
 |---|---:|---:|---|
 | $6$ | $u_L>0.47341199936331$ | 0.48544515497825 | [Regenerated certificates](beta6/README.md) · [Original five rounds](certificates/README.md) |
-| $32/5=6.4$ | $u_L>0.50248370125505$ | 0.52776954201452 | [Two-face certificate](beta64/proofs/two37.md) · [Analytic arguments](beta64/proofs/README.md) |
+| $32/5=6.4$ | $u_L>0.50248465977416$ | 0.52776954201452 | [Two-face certificate](beta64/proofs/two37.md) · [Analytic arguments](beta64/proofs/README.md) |
 
 The verifiers reconstruct finite inequalities and check their arithmetic. Applying the results to the Wilson measure depends on the transfer, spectral, reflection and marginal arguments. **Those mathematical steps are open for review.** Neither row reaches the proposed target $t+72t^5t'$, where $t=(\log\int e^{\beta \operatorname{Re}\operatorname{Tr}(U)/3}\,dU)'$.
 
@@ -58,7 +58,7 @@ The [exact benchmark](beta64/proofs/benchmark36.md) puts the minimum of the 170,
 
 The [archived refit trial](beta64/proofs/follow35.md) passes the two separate matrix tests at contacts 0.20 and 0.55. A joint test excludes it even after total changes of up to 0.00028 in the vertex masses. The [joint refit](beta64/proofs/solution36.md) allows all earlier variables to change while both parity sectors share the same vertex masses. Its minimum lies strictly between **0.50248342584122 and 0.50248348788262**. The lower endpoint beats the previous relaxation's upper endpoint. The new upper endpoint limits this one-face method alone. It gives no upper bound on the physical plaquette.
 
-The [same bracket holds for the exact exponential](beta64/proofs/exp36.md). The four one-face observables even admit a continuous positive definite matrix density at the new feasible point. It satisfies moment positivity at every order. Further progress past the upper endpoint requires additional information about the state. A [two-by-two test on opposite faces](beta64/proofs/opposite36.md) already excludes this point. The squared cross term is over 2.70 times the product of the diagonal terms. The [two-face calculation](beta64/proofs/two37.md) keeps every mixed product of the four measured functions and raises the conditional floor. The [broader refit](beta64/proofs/two37.md#all-signed-equations-in-the-price-search) proves that the minimum rises by more than 0.00000021337243 even with all earlier variables free. Its price is checked on the entire continuous square.
+The [same bracket holds for the exact exponential](beta64/proofs/exp36.md). The four one-face observables even admit a continuous positive definite matrix density at the new feasible point. It satisfies moment positivity at every order. Further progress past the upper endpoint requires additional information about the state. A [two-by-two test on opposite faces](beta64/proofs/opposite36.md) already excludes this point. The squared cross term is over 2.70 times the product of the diagonal terms. The [two-face calculation](beta64/proofs/two37.md) keeps every mixed product of the four measured functions and raises the conditional floor. The [full refit](beta64/proofs/two37.md#full-joint-refit) proves that the minimum rises by more than 0.00000117189154 even with all earlier variables free. Its price is checked on the entire continuous square.
 
 ## What changes at six
 

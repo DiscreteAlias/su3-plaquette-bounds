@@ -59,9 +59,9 @@ Omit `--refined` to search the first system instead. The search verifies its res
 | [First two-face certificate](beta64/proofs/two37.md) | .venv/bin/python -I -B beta64/src/two37.py | Continuous two-face price PASS on 43 and 31 rectangles up to interchange |
 | Rebuild the programs, the integer bounds and the assignment exclusions | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
 
-The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 original inequalities, followed by two supporting inequalities for the full one-face program and three for the joint two-face program. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `PASS at beta=6.4, strict lower bound 0.50248370125505`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
+The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 original inequalities, followed by two supporting inequalities for the full one-face program and four for the joint two-face program. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `PASS at beta=6.4, strict lower bound 0.50248465977416`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
 
-The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all seventeen prefix digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
+The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all eighteen prefix digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
 
 The [exact benchmark](beta64/proofs/benchmark36.md) is checked during the full replay. Expect `Earlier LP feasible with all 170833 rows, score below 0.50248153281360 PASS`. To regenerate a rational point from the signed trial using SciPy 1.17.0, choose a new output path and run
 
@@ -102,7 +102,21 @@ The [wider price](beta64/proofs/two37.md#strict-increase-after-readjustment) can
 
 The second command reruns six alternating fits. The numerical solver can issue precision warnings. All proof claims use the full exact checks.
 
-### Joint moment search at 6.4
+### The joint two-face measure at 6.4
+
+The [full program](beta64/proofs/two37.md#full-joint-refit) has two optional numerical stages. The first two commands below replay the price repair or repeat its search from the [saved coupled trial](beta64/search/trial37.npz). The last two repeat the large numerical solve and refit a price using that new output. Use SciPy 1.17.0 and fresh output paths.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python -I -B beta64/refit37.py restored-full37.zip
+.venv/bin/python -I -B beta64/refit37.py searched-full37.zip --search
+.venv/bin/python -I -B beta64/solve37.py new-trial37.npz
+.venv/bin/python -I -B beta64/refit37.py new-full37.zip --trial new-trial37.npz
+~~~
+
+Pass the option --trial beta64/search/trial37.npz to solve37.py to reuse the saved directions. The numerical search took about 50 minutes and stopped at 137 iterations with an imprecise status. The arithmetic replay reads the integer certificate directly. Reruns on other machines can vary, including whether repair succeeds.
+
+### Joint one-face moment search at 6.4
 
 The full replay checks the [two-sided result](beta64/proofs/solution36.md) with integer and rational arithmetic. Expect the following two lines before the final conditional lower bound.
 

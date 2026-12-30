@@ -3,10 +3,12 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50248370125505.
+u_L(6.4)>0.50248465977416.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
+
+The [full refit](proofs/two37.md#full-joint-refit) matches both opposite faces with one matrix measure. It allows all earlier coordinates and the new weights to move simultaneously. The [price](data/full37.zip) raises the certified lower bound by 0.00000123393294 relative to the one-face certificate. Its separation from the one-face **upper** endpoint gives a strict gain above 0.00000117189154 in the relaxation itself.
 
 ## Verification
 
@@ -87,6 +89,7 @@ The [new calculation](proofs/repricing33.md) adds 29,663 indexed comparisons to 
 | First joint two-face price | 170,836 | 156,701 | 0.50248344269722 |
 | Wider two-face search | 170,837 | 156,701 | 0.50248352130064 |
 | All signed equations in the price search | 170,838 | 156,682 | 0.50248370125505 |
+| Joint measure after full refit | 170,839 | 156,707 | 0.50248465977416 |
 
 The two one-face row counts refer to the exact verification. Each adds one supporting inequality derived from the whole continuous program. Both arise from the same simultaneous search. The stronger certificate gives the direct supporting inequality zero weight.
 
