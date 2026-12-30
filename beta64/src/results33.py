@@ -29,6 +29,8 @@ CHECKPOINTS = (
     ('net38', 170954, '0.50248491653358'),
     ('fine38', 170955, '0.50248495471409'),
     ('full38', 170956, '0.50248527210125'),
+    ('prelim39', 171007, '0.50248794925187'),
+    ('joint39', 171079, '0.50248833705790'),
 )
 
 
@@ -47,7 +49,7 @@ def negative_controls(state, weights):
 
 
 def verify(s):
-    assert len(s.rows) == layer35.END+123 and len(s.eq) == 10570 and len(s.k) == 46052
+    assert len(s.rows) == layer35.END+246 and len(s.eq) == 10570 and len(s.k) == 46052
     bind33.check(s)
     archived = {key for key in index_files() if key.startswith('dual')}
     expected = {'dualgoodx32.json'} | {'dual'+tag+'.json' for tag, _, _ in CHECKPOINTS}
@@ -145,6 +147,17 @@ def verify(s):
                 assert Q(floor)-upper37.UPPER == Q('0.00000048869360')
                 assert Q(floor)-Q('0.50248465977416') == Q('0.00000061232709')
                 print('Full four-face gain over two-face minimum exceeds 0.00000048869360 PASS')
+        if tag in ('prelim39', 'joint39'):
+            import upper38
+            num, count, positive, change = {
+                'prelim39': (19856396910634939309976, 51, 156723, '0.00000093276816'),
+                'joint39': (19856537815823183626904, 72, 156741, '0.00000132057419')
+            }[tag]
+            assert y == Q(num, 50000000000019462763379)
+            assert sum(w>0 for w in a[10571:]) == positive
+            assert all(w>0 for w in a[-count:])
+            assert Q(floor)-upper38.UPPER == Q(change)
+            print('Complex four-face gain over real minimum exceeds', change, 'PASS')
         lower = verify24.t[0]+verify24.delta[0]*y
         assert lower > Q(floor) > best
         assert int(lower * 10**14) == Q(floor)*10**14

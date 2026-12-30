@@ -7,7 +7,7 @@ Consider the isotropic Wilson measure on a four-dimensional periodic hypercube o
 | Coupling | Conditional lower bound with a public replay | Open target, approximately | Evidence |
 |---|---:|---:|---|
 | $6$ | $u_L>0.47341199936331$ | 0.48544515497825 | [Regenerated certificates](beta6/README.md) · [Original five rounds](certificates/README.md) |
-| $32/5=6.4$ | $u_L>0.50248527210125$ | 0.52776954201452 | [Four-face certificate](beta64/proofs/plane38.md) · [Analytic arguments](beta64/proofs/README.md) |
+| $32/5=6.4$ | $u_L>0.50248833705790$ | 0.52776954201452 | [Complex-trace certificate](beta64/proofs/trace39.md) · [Analytic arguments](beta64/proofs/README.md) |
 
 The verifiers reconstruct finite inequalities and check their arithmetic. Applying the results to the Wilson measure depends on the transfer, spectral, reflection and marginal arguments. **Those mathematical steps are open for review.** Neither row reaches the proposed target $t+72t^5t'$, where $t=(\log\int e^{\beta \operatorname{Re}\operatorname{Tr}(U)/3}\,dU)'$.
 
@@ -68,7 +68,7 @@ The [continuous four-face price](beta64/proofs/plane38.md#simultaneous-readjustm
 
 The [four-face feasible point](beta64/proofs/plane38.md#measuring-the-increase-after-readjustment) puts the minimum strictly between **0.50248527210125 and 0.50248701648371**. The gain over two faces is strictly between **0.00000048869360 and 0.00000235670955**. Both upper endpoints concern relaxations alone.
 
-One [square using the imaginary part of a trace](beta64/proofs/phase38.md) excludes the four-face point. Its squared cross term exceeds the Cauchy–Schwarz limit by more than **57.35%**. The gain in the minimum from this additional condition is unknown.
+One [square using the imaginary part of a trace](beta64/proofs/phase38.md) excludes the four-face point. Its squared cross term exceeds the Cauchy–Schwarz limit by more than **57.35%**. The [joint complex-trace comparison](beta64/proofs/trace39.md) proves that including the complex data on the four faces increases the minimum by **more than 0.00000132057419**. The effect of the single square alone is unknown.
 
 ## What changes at six
 

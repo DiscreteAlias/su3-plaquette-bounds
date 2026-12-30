@@ -213,5 +213,7 @@ if __name__ == "__main__":
     # This comparison uses phase data beyond the four real traces.
     import phase38
     phase38.check(state.k)
+    import trace39
+    trace39.append(state)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)
