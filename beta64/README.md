@@ -3,10 +3,12 @@
 The proposed finite-volume bound for the normalized SU(3) Wilson plaquette is
 
 $$
-u_L(6.4)>0.50248527210125.
+u_L(6.4)>0.50248833705790.
 $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
+
+The [complex four-face program](proofs/trace39.md) couples both axial sectors, allowing correlations between real and imaginary parts on different faces. Two certificates use 51 and 72 new inequalities. The [second certificate](data/joint39.zip) beats the feasible real-trace score by more than 0.00000132057419. Both are lower bounds for the continuous program. Its exact optimum is open.
 
 The [four-face price](proofs/plane38.md) uses a single positive matrix measure for both opposite pairs. Its [integer certificate](data/full38.zip) raises the lower endpoint by 0.00000061232709 at the displayed precision. The two-face feasible point then proves a gain above 0.00000048869360 in the minimum, with all earlier variables free.
 
@@ -33,11 +35,12 @@ The [joint refit](proofs/solution36.md) brackets the minimum after all 288 missi
 | Previous 170,833 inequalities | 0.50248147720298 | 0.50248153281360 |
 | All previous constraints and the full one-face program | 0.50248342584122 | 0.50248348788262 |
 | Full joint measure for two opposite faces | 0.50248465977416 | 0.50248478340765 |
-| Joint measure on all four incident plane faces | 0.50248527210125 | 0.50248701648371 |
+| Real traces on all four incident plane faces | 0.50248527210125 | 0.50248701648371 |
+| Complex traces on all four incident plane faces | 0.50248833705790 | Open |
 
 The [four-face witness](proofs/plane38.md#measuring-the-increase-after-readjustment) satisfies all original rows and has a common measure on 666 symmetry classes of quadruples. The gain over two faces lies strictly between 0.00000048869360 and 0.00000235670955. The same data admit a continuous positive definite density, so adding more moments with no additional measurements cannot go beyond this witness.
 
-A [complex-trace square](proofs/phase38.md) couples the two axial sectors through the imaginary part of one plane trace. It rejects the four-face witness and all normalized vertex vectors within $\ell^1$ distance 0.00095564. This test is outside the four-face program in the table.
+A [complex-trace square](proofs/phase38.md) couples the two axial sectors through the imaginary part of one plane trace. It rejects the four-face witness and all normalized vertex vectors within $\ell^1$ distance 0.00095564. This test is outside the real four-face program. It follows from the complex one.
 
 The upper endpoints apply only to the optimization problems. They give no physical upper bound. The one-face program raises the minimum by more than 0.00000189302762. Its odd sector alone proves the one-face lower endpoint. Adding the even sector can increase that minimum by less than 0.00000006204140.
 
