@@ -72,3 +72,26 @@ $$
 $$
 
 This is a conditional physical bound under the [analytic assumptions](README.md). Its floor lies inside the [one-face bracket](solution36.md). By itself it cannot establish a strict increase of the relaxation's optimum.
+
+## Strict increase after readjustment
+
+Let $m_2$ denote the infimum of $t_-+\Delta_-y_{\rm charge}$ over the 170,833 original comparisons, all 10,570 signed equations, the normalization, nonnegative variables and the two-face program above. Let $m_1$ denote the corresponding one-face value with the [exact exponential](exp36.md). Then
+
+$$
+m_1<0.50248348788262<0.50248352130064<m_2,\qquad
+m_2-m_1>0.00000003341802 .
+$$
+
+The first inequality is supplied by the old feasible point. The last strict lower endpoint follows from the [wider certificate](../data/wider37.zip) with
+
+$$
+ y_{\rm charge}\ge\frac{19854788061584447208526}{49999999999564549916125}.
+$$
+
+This excludes a whole interval of objective values irrespective of how any measured or auxiliary variables change. The upper endpoint for $m_1$ concerns that relaxation alone. The physical claim is conditional on the [analytic arguments](README.md).
+
+### How the price was found
+
+The [optional search](../refine37.py) alternated a linear price fit and a joint matrix fit six times. The linear fit allowed changes on 4,415 earlier multiplier indices including the normalization. It used provisional support directions from the preceding fits. The last matrix fit also adjusted 25 prices supported on the vertex coordinates. The verifier discards the provisional directions. It checks the final submitted price on 58 and 36 terminal rectangles up to interchange, then checks its 1,523 projected coefficients in two ways.
+
+The [saved numerical state](../search/wider37.npz) records the chosen indices, proposed linear prices, final vertex subset and the two-face proposal. Its conversion uses the exact total-mass identity from normalized equation 0 and equations 1092 through 1140. It transfers a uniform slack on the vertex columns to the unit and pays any remaining positive auxiliary entries by directed integer repair. The replay inserts zero prices on the two previous one-face rows and the first two-face row. The resulting proof uses 156,701 positive inequality multipliers. Restrictions on the numerical search affect discovery only.

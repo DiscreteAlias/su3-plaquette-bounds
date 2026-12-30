@@ -268,6 +268,15 @@ def append(state):
     assert len(state.rows) == 170835
     state.rows.append(first(state.k))
     state.tags.append('first37')
+    row, leaves = supporting(state.k, 'wider37')
+    assert leaves == [58, 36] and len(row) == 1523
+    from graph19 import read
+    from benchmark36 import dot
+    old = read('feasible36')
+    assert -dot(row, old) > Q('0.00008938')*old[state.one]*max(map(abs, row.values()))
+    state.rows.append(row)
+    state.tags.append('wider37')
+    print('Wider two-face price PASS on 58 and 36 rectangles up to interchange', flush=True)
 
 
 if __name__ == '__main__':
