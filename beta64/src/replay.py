@@ -202,5 +202,8 @@ if __name__ == "__main__":
     import two37
     two37.append(state)
     upper37.prices(state)
+    # This independent exclusion is outside the two-face program.
+    import third37
+    third37.check(state.k)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)

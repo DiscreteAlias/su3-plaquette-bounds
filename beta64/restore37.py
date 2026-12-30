@@ -68,8 +68,9 @@ def entries(s, x, atoms, fresh=False):
     improved = segment37.blend(point, other, s.one, 1, 40)
     recover36.benchmark36.linear(s, improved)
     weights = [support(s.k, improved, k, group) for k, group in enumerate(proposed)]
-    return dict(trial37=[den, raw], point37=point, atoms37=ext,
-                improved37=improved, weights37=weights)
+    # Preserve the member order of the published witness archive.
+    return dict(trial37=[den, raw], point37=point, improved37=improved,
+                weights37=weights, atoms37=ext)
 
 
 if __name__ == '__main__':
