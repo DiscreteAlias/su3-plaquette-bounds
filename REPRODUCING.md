@@ -264,3 +264,18 @@ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 .venv/bin/python -I -B beta64/net38.py --fine fine-local38.zip
 .venv/bin/python -I -B beta64/net38.py --full full-local38.zip
 ~~~
+
+
+The [four-face feasibility certificate](beta64/proofs/plane38.md#measuring-the-increase-after-readjustment) is also part of the full replay. It works directly from the integer data, without a numerical solver.
+
+~~~text
+Shared four-face point and 666 matrix masses PASS
+0.50248527210125 < four-face minimum < 0.50248701648371 PASS
+0.00000048869360 < gain over two faces < 0.00000235670955 PASS
+~~~
+
+To generate a feasible-point certificate from the saved numerical trial, support and free-coordinate correction, run the following command with the same single-thread settings. The optional --search flag repeats the comparison search and may take much longer. The exact checks decide whether a new proposal works.
+
+~~~sh
+.venv/bin/python -I -B beta64/restore38.py point-local38.zip
+~~~
