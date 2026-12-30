@@ -305,6 +305,9 @@ Complex four-face gain over real minimum exceeds 0.00000132057419 PASS
 Complex four-face gain over real minimum exceeds 0.00000139201631 PASS
 All complex products matched with 2206 orbit masses PASS
 Projected ceiling for 23 earlier budgets below 0.50251161630032 PASS
+firstcap39 all lattice constraints PASS, score below 0.50902973517624
+ceiling39 all lattice constraints PASS, score below 0.50902972316420
+0.50248840850002 < complex four-face minimum < 0.50902972316420 PASS
 PASS at beta=6.4, strict lower bound 0.50248840850002
 ~~~
 
@@ -322,3 +325,23 @@ The first command below verifies the positive matrices and simultaneous repair o
 .venv/bin/python -I -B beta64/src/tensor39.py
 .venv/bin/python -I -B beta64/complex39.py
 ~~~
+
+## Full joint complex witnesses
+
+Run the first command to check just the two common matrix measures against their exact lattice coordinates. Run the second to rebuild and check all lattice rows, objective values and both sides of the [full bracket](beta64/proofs/ceiling39.md).
+
+~~~sh
+.venv/bin/python -I -B beta64/src/feasible39.py
+.venv/bin/python -I -B beta64/run_checks.py
+~~~
+
+The optional numerical search below uses SciPy, single-thread settings, several gigabytes of memory and new output paths. The first pass starts with the previous real witness. The next two passes refine the same joint system. The last command attempts a new rational recovery. The last command uses the stored numerical proposal. Substitute local-stage2.npz to try recovery on the new trial.
+
+~~~sh
+.venv/bin/python -I -B beta64/jointfit39.py local-stage0.npz
+.venv/bin/python -I -B beta64/jointfit39.py local-stage1.npz --stage 1 --start local-stage0.npz
+.venv/bin/python -I -B beta64/jointfit39.py local-stage2.npz --stage 2 --start local-stage1.npz
+.venv/bin/python -I -B beta64/finish39.py beta64/search/ceiling39.npz local-ceiling39.zip
+~~~
+
+The search can vary with the numerical libraries. The proof uses the saved integer archives directly and needs no optimizer. The projection-only example and the two full witnesses are different assignments.

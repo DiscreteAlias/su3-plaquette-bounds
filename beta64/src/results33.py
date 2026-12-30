@@ -170,6 +170,9 @@ def verify(s):
     negative_controls(state, a)
     import tensor39
     tensor39.projected(s, CHECKPOINTS)
+    import feasible39
+    feasible39.check(s)
+    feasible39.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
     solution36.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
     import upper37
     upper37.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})

@@ -70,6 +70,8 @@ The [four-face feasible point](beta64/proofs/plane38.md#measuring-the-increase-a
 
 One [square using the imaginary part of a trace](beta64/proofs/phase38.md) excludes the four-face point. Its squared cross term exceeds the Cauchy–Schwarz limit by more than **57.35%**. The [joint complex-trace comparison](beta64/proofs/trace39.md) proves that including the complex data on the four faces increases the minimum by **more than 0.00000139201631**. The effect of the single square alone is unknown.
 
+There is now a [full feasible assignment for complex traces](beta64/proofs/ceiling39.md). It satisfies every lattice comparison and all 5,868 entries with one positive matrix measure. The relaxed minimum lies strictly between **0.50248840850002 and 0.50902972316420**. Even the upper endpoint falls short of the target by 0.01873981885032. The physical target remains open.
+
 ## What changes at six
 
 The [first reconstruction](beta6/README.md) reached $0.47305255540046$, independently clearing the earlier threshold $0.47301626454220$. A second fit uses 10,836 new directions selected against trial solutions, including joint reflection and space–time comparisons. It reaches $0.47341199936331$. Both certificates are checked from the same underlying probability tables. For each, two integer checks agree through 17 decimal places after charging positive residuals. The original [nine-page note](certificates/Lunars-SU3-Shared-Outputs.pdf) covers the earlier bound $0.47236974610408$.

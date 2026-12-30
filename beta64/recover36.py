@@ -40,8 +40,10 @@ def matrix(s):
     return sp.csr_matrix((values, indices, ptr), shape=(len(rows), len(s.k)))
 
 
-def eliminate(equations, n, unit):
+def eliminate(equations, n, unit, *, deferred=None):
     """Integer elimination, shortest row first. Never pivot on the unit."""
+    if deferred is None:
+        deferred = {}
     rows = [r.copy() for r in equations]
     uses = [set() for _ in range(n)]
     for i, r in enumerate(rows):
@@ -55,7 +57,8 @@ def eliminate(equations, n, unit):
         a = rows[i]
         if len(a) != length or not a:
             continue
-        p = min(a, key=lambda j: (j == unit, len(uses[j]), abs(a[j]), j))
+        p = min(a, key=lambda j: (j == unit, j in deferred, deferred.get(j, 0),
+                                  len(uses[j]), abs(a[j]), j))
         assert p != unit
         if a[p] < 0:
             a = {j: -v for j, v in a.items()}
@@ -97,9 +100,9 @@ def substitute(x, factors):
     return [int(t*common) for t in y]
 
 
-def null_matrix(factors, n, unit):
+def null_matrix(factors, n, unit, *, fixed=()):
     pivot = {p for p, h, row in factors}
-    cols = [j for j in range(n) if j not in pivot and j != unit]
+    cols = [j for j in range(n) if j not in pivot and j != unit and j not in fixed]
     rows = [{} for _ in range(n)]
     for i, j in enumerate(cols):
         rows[j][i] = 1.

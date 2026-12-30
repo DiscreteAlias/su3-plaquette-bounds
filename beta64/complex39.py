@@ -262,9 +262,8 @@ def iteration(m,B,n,amplitude,seed,ridge=2.e-8,history=12):
     return result
 
 
-def rebalance(meas,pp,W,file):
+def repair_measure(meas,p,W):
     keys=Quick().k
-    p=[round(float(x)*10**31)for x in pp]
     A,e=tensor39.target(keys,p)
     N=96*sum(p)
     inv=la.inv(meas.P)
@@ -282,7 +281,7 @@ def rebalance(meas,pp,W,file):
         T,h=tensor39.achieved(R)
         f=A*(16*tensor39.D)-T*N
         target=16*N*tensor39.D*tensor39.K**4
-        error=np.array(f[:,mask],float)/target
+        error=np.array(f[:,mask]/target,float)
         B=np.empty((406,7,7))
         B[:,tensor39.AX,tensor39.BX]=B[:,tensor39.BX,tensor39.AX]=error.T
         y=np.r_[flat(B,ev,a,b,meas.sc,meas.Q[0]),flat(B,od,c,d,np.sqrt(2.),meas.Q[1])]
@@ -293,7 +292,13 @@ def rebalance(meas,pp,W,file):
         R+=orig(Delta)
     guard=tensor39.verify(keys,p,R.tolist())
     print('passed',guard,flush=True)
-    recover36.write(file,{'projection39':[p,R.tolist()]})
+    return R.tolist()
+
+
+def rebalance(meas,pp,W,file):
+    p=[round(float(x)*10**31)for x in pp]
+    R=repair_measure(meas,p,W)
+    recover36.write(file,{'projection39':[p,R]})
 
 
 if __name__=='__main__':
