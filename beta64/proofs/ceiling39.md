@@ -8,18 +8,19 @@ Let $m_{\mathbb C}$ be the infimum in the joint complex program and $m_4$ its pr
 
 $$
 \begin{aligned}
- 0.50248840850002 &< m_{\mathbb C} < 0.50837545249615,\\
- 0.00000139201631 &< m_{\mathbb C}-m_4 < 0.00589018039490 .
+ 0.50248840850002 &< m_{\mathbb C} < 0.50624328543094,\\
+ 0.00000139201631 &< m_{\mathbb C}-m_4 < 0.00375801332969 .
 \end{aligned}
 $$
 
-The target exceeds the upper endpoint by 0.01939408951837. These upper tests apply to the **relaxation only**. There is no claim that the feasible assignments arise from any Wilson lattice measure. In particular they do not disprove the desired physical lower bound.
+The target exceeds the upper endpoint by 0.02152625658358. These upper tests apply to the **relaxation only**. There is no claim that the feasible assignments arise from any Wilson lattice measure. In particular they do not disprove the desired physical lower bound.
 
 | Witness | Upper endpoint for the score | Tight original inequalities | Positive matrix orbits |
 |---|---:|---:|---:|
 | [First full assignment](../data/firstcap39.zip) | 0.50902973517624 | 460 | 2,206 |
 | [Second full assignment](../data/ceiling39.zip) | 0.50902972316420 | 460 | 2,206 |
 | [One-tenth mixture](../data/blend39.zip) | 0.50837545249615 | 460 | 2,206 |
+| [Further simultaneous refit](../data/refit39.zip) | 0.50624328543094 | 460 | 2,206 |
 
 The smaller [projected ceiling](projection39.md) of 0.50251161630032 answers a different question. It applies when only 23 specified combinations of the nonvertex constraints are retained. These witnesses keep every original constraint individually.
 
@@ -36,6 +37,12 @@ For the second witness the directed error in each moment is below $1.54\cdot10^{
 Let $x$ be the normalized second full assignment and $z$ the [real four-face point](../data/point38.zip). The new assignment is $(9x+z)/10$. The verifier combines the two denominators exactly and rechecks every comparison, including all the new complex inequalities. The linear score decreases by 0.00065427066805 at the displayed precision.
 
 There is no admissible complex measure for $z$. Hence convex combination of the two earlier measures does not give this result. We [solved for new orbit matrices](../blend39.py) against the mixed assignment, allowing every matrix entry to move. The [file](../data/blend39.zip) contains just these matrices. The same directional error calculation gives a maximum error below $1.55\cdot10^{-29}$ and a sufficient orbit margin of $4424314483210/10^{37}$. All 2,206 guarded tests pass. The resulting ceiling also implies that even an optimal price in this program would leave more than 76.71% of the gap from the third complex certificate to the target.
+
+## Further simultaneous refit
+
+The next search lowered the trial charge cap to 0.403 and then allowed it to rise to 0.423. We let all lattice variables, slacks and matrix entries readjust again. The resulting numerical point still failed comparisons. To obtain a candidate with more room, we took a 55% share of a partially corrected proposal and 45% of the second full assignment. We then solved for new matrices and corrected the linear coordinates again. The resulting charge exceeds 0.423. The trial caps were search parameters only.
+
+The [new assignment](../data/refit39.zip) gives a score below 0.50624328543094. Its maximum directed error is below $1.62\cdot10^{-29}$, and the required orbit margin is $4628395061777/10^{37}$. The same verifier checks all coordinates, rows, matching equations and guarded positivity tests. Even the optimal lower bound using this program leaves more than **85.14%** of the gap from 0.50248840850002 to the target.
 
 ## Why additional unmeasured products cannot remove the ceiling
 
@@ -59,4 +66,4 @@ The [numerical search](../jointfit39.py) uses every original coordinate and all 
 
 For a large scaled inequality matrix $T$, let $D$ have diagonal entries $\sum_i |T_{ij}|\sum_k |T_{ik}|$. Cauchy–Schwarz gives $T^TT\preceq D$. Appending a free output with map $(D-T^TT)^{1/2}$ reduces the normal matrix for the two outputs to the diagonal $D$. The code keeps the input of this free output and applies its Gram matrix implicitly. Later passes put the largest violations into the sparse linear solve and use Anderson acceleration. Every remaining comparison still enters the iteration.
 
-The [restoration](../finish39.py) reserves the vertex coordinates when eliminating the signed equations, using one of them for normalization. It solves for changes in the other free coordinates, adds failed comparisons, and reimposes the equations by rational substitution. Finally it recalculates the orbit matrices for the fixed normalized vertex masses. The numerical charge cap in discovery was 0.5. Neither numerical convergence nor an optimizer status is used by the proof.
+The [restoration](../finish39.py) reserves the vertex coordinates when eliminating the signed equations, using one of them for normalization. It solves for changes in the other free coordinates, adds failed comparisons, and reimposes the equations by rational substitution. Finally it recalculates the orbit matrices for the fixed normalized vertex masses. The first two witnesses used a numerical charge cap of 0.5. Neither numerical convergence nor an optimizer status is used by the proof.
