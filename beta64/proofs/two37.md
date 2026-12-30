@@ -192,3 +192,5 @@ In particular all weights are strictly positive for the exact exponential. Take 
 The same measured data admit a continuous, everywhere positive definite matrix density. Replace each pair of point masses by equal continuous probability bumps on the square near the two locations, using one-sided bumps at the boundary. Keep its positive rank-one direction. As the radii shrink, the two column matrices converge to the invertible matrices just certified. Subtract the measured moments of a sufficiently small positive constant identity density from the two right-hand sides. By continuity of matrix inversion the perturbed systems still have strictly positive weights. Restoring the constant density and undoing the congruence proves the assertion.
 
 Thus any tightening that keeps these measured data and follows solely from positivity of this joint measure at additional orders still admits the point. A further bound above its score must involve information beyond those requirements.
+
+A [square involving a third plane face](third37.md) already excludes both points. That additional condition is outside the program defining $m_2$.

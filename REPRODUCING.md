@@ -131,6 +131,12 @@ The first optional command below uses the [saved correction](beta64/search/corre
 .venv/bin/python -I -B beta64/restore37.py new-point37.zip --trial new-trial37.npz
 ~~~
 
+The [three-face exclusion](beta64/proofs/third37.md) runs independently of the price calculation and uses the same two certified witnesses. It is included in the full replay and can also be checked separately using NumPy.
+
+~~~sh
+.venv/bin/python -I -B beta64/src/third37.py
+~~~
+
 ### Joint one-face moment search at 6.4
 
 The full replay checks the [two-sided result](beta64/proofs/solution36.md) with integer and rational arithmetic. Expect the following two lines before the final conditional lower bound.
