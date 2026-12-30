@@ -115,4 +115,4 @@ $$
 
 Consequently $m_{\mathbb C}-m_4>0.00000139201631$. The lower endpoint moved up by 0.00000313639877 from the real program. This closes about 0.012405% of the gap from 0.50248527210125 to 0.52776954201452. The difference between the last two certificates also reflects freedom to choose new directions. It does not isolate the contribution of the two boundary tests.
 
-The [full moment comparison on the projected system](projection39.md) gives a complementary limit on what can be obtained with the earlier combinations of the other lattice constraints.
+The [full feasible point](ceiling39.md) proves an upper endpoint for the complex minimum, including all individual lattice rows. The [full moment comparison on the projected system](projection39.md) gives a complementary limit on what can be obtained with the earlier combinations of the other lattice constraints.

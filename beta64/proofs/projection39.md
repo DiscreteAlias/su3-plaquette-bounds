@@ -1,6 +1,6 @@
 # What can be proved with the earlier linear combinations?
 
-Here we match **every** complex moment entry of the [four incident faces](trace39.md). One positive measure suffices for all products, including the odd entries between the axial sectors. This is an upper test on a particular projection. It does not give a feasible point for the entire lattice program.
+Here we match **every** complex moment entry of the [four incident faces](trace39.md). One positive measure suffices for all products, including the odd entries between the axial sectors. This is an upper test on a particular projection. For the entire lattice program see the [separate full witnesses](ceiling39.md).
 
 ## Which constraints remain in the projection?
 
