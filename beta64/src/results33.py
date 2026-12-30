@@ -31,6 +31,7 @@ CHECKPOINTS = (
     ('full38', 170956, '0.50248527210125'),
     ('prelim39', 171007, '0.50248794925187'),
     ('joint39', 171079, '0.50248833705790'),
+    ('edge39', 171154, '0.50248840850002'),
 )
 
 
@@ -49,7 +50,7 @@ def negative_controls(state, weights):
 
 
 def verify(s):
-    assert len(s.rows) == layer35.END+246 and len(s.eq) == 10570 and len(s.k) == 46052
+    assert len(s.rows) == layer35.END+321 and len(s.eq) == 10570 and len(s.k) == 46052
     bind33.check(s)
     archived = {key for key in index_files() if key.startswith('dual')}
     expected = {'dualgoodx32.json'} | {'dual'+tag+'.json' for tag, _, _ in CHECKPOINTS}
@@ -147,11 +148,12 @@ def verify(s):
                 assert Q(floor)-upper37.UPPER == Q('0.00000048869360')
                 assert Q(floor)-Q('0.50248465977416') == Q('0.00000061232709')
                 print('Full four-face gain over two-face minimum exceeds 0.00000048869360 PASS')
-        if tag in ('prelim39', 'joint39'):
+        if tag in ('prelim39', 'joint39', 'edge39'):
             import upper38
             num, count, positive, change = {
                 'prelim39': (19856396910634939309976, 51, 156723, '0.00000093276816'),
-                'joint39': (19856537815823183626904, 72, 156741, '0.00000132057419')
+                'joint39': (19856537815823183626904, 72, 156741, '0.00000132057419'),
+                'edge39': (19856563773556200200040, 75, 156744, '0.00000139201631')
             }[tag]
             assert y == Q(num, 50000000000019462763379)
             assert sum(w>0 for w in a[10571:]) == positive
@@ -166,6 +168,8 @@ def verify(s):
         print("Verified at 32/5", tag, floor, flush=True)
     assert CHECKPOINTS
     negative_controls(state, a)
+    import tensor39
+    tensor39.projected(s, CHECKPOINTS)
     solution36.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
     import upper37
     upper37.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})

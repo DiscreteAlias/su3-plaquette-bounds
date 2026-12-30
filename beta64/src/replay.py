@@ -215,5 +215,7 @@ if __name__ == "__main__":
     phase38.check(state.k)
     import trace39
     trace39.append(state)
+    import edge39
+    edge39.append(state)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)

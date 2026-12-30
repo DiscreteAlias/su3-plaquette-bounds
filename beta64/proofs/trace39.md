@@ -1,6 +1,6 @@
 # Complex traces on the four incident faces
 
-The [real four-face witness](plane38.md#measuring-the-increase-after-readjustment) failed a [single phase test](phase38.md). Excluding a point leaves open whether a different assignment could achieve its score. Here two certificates settle that question for the joint complex data.
+The [real four-face witness](plane38.md#measuring-the-increase-after-readjustment) failed a [single phase test](phase38.md). Excluding a point leaves open whether a different assignment could achieve its score. Here three certificates settle that question for the joint complex data.
 
 ## The continuous program
 
@@ -86,3 +86,33 @@ $$
 $$
 
 The increase over the earlier **lower certificate** is 0.00000306495665 at the displayed precision, or about 0.012122% of its remaining gap to 0.52776954201452. The physical interpretation remains conditional on the [analytic arguments](README.md). No physical upper bound is implied.
+
+## Using the boundary of the complex trace region
+
+A further pair of tests uses the discriminant of the characteristic polynomial. Write $L=2s+3$ and $H=|\chi|^2+12s+9=10+6X+\chi_8$, where $\chi_8$ denotes the adjoint character. The minimum real trace gives $L\ge0$. For eigenvalues $\lambda_j$ with product one, expansion of the discriminant of $u^3-\chi u^2+\bar\chi u-1$ gives
+
+$$
+4L^3-H^2
+=27-18|\chi|^2+8\operatorname{Re}(\chi^3)-|\chi|^4
+=\prod_{j<k}|\lambda_j-\lambda_k|^2\ge0.
+$$
+
+Indeed each absolute square is $-(\lambda_j-\lambda_k)^2/(\lambda_j\lambda_k)$ on the unit circle. Thus for any real $\rho$,
+
+$$
+ P_\rho=L^2+\rho^2 L+\rho H
+ \ \ge\ L(\sqrt L-|\rho|)^2\ \ge\ 0.
+$$
+
+The [checker](../src/edge39.py) expands this polynomial in the original six characters. The two tests use $\rho=-49/20$ on both members of one opposite pair and a modulus square on the other pair. Their products stay in the same seven-function basis. The proof applies on the closed region, including its cusps.
+
+In the next search we kept the earlier linear prices available and added these boundary tests to the search over square directions. The [third certificate](../data/edge39.zip) uses 75 further directions with positive multipliers, including both boundary tests. Only 34 of these 75 reject the real four-face point. Both integer evaluations on 171,154 inequalities, with 156,744 positive prices, give
+
+$$
+ y_{\rm charge}\ge\frac{19856563773556200200040}{50000000000019462763379},
+ \qquad m_{\mathbb C}>0.50248840850002.
+$$
+
+Consequently $m_{\mathbb C}-m_4>0.00000139201631$. The lower endpoint moved up by 0.00000313639877 from the real program. This closes about 0.012405% of the gap from 0.50248527210125 to 0.52776954201452. The difference between the last two certificates also reflects freedom to choose new directions. It does not isolate the contribution of the two boundary tests.
+
+The [full moment comparison on the projected system](projection39.md) gives a complementary limit on what can be obtained with the earlier combinations of the other lattice constraints.
