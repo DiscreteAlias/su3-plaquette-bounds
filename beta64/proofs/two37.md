@@ -132,3 +132,63 @@ $$
 $$
 
 This proves a strict change in the infimum using the one-face upper bound. Under the [analytic assumptions](README.md) it also proves $u_L(6.4)>0.50248465977416$.
+
+## Measuring the change in the minimum
+
+The [two certified feasible points](../data/point37.zip) give successive strict upper bounds on $m_2$. Together with the square certificate the result is
+
+$$
+\boxed{0.50248465977416 < m_2 < 0.50248478340765},
+\qquad
+\boxed{0.00000117189154 < m_2-m_1 < 0.00000135756643}.
+$$
+
+The width of the first interval is $0.00000012363349$. For the second interval subtract the [one-face endpoints](exp36.md) in reverse order. These upper bounds apply only to optimization problems. In particular they say nothing about a physical upper bound on the plaquette.
+
+### Two feasible points
+
+The trial has 20 negative entries. The [sparse correction](../correct37.py) operates on the 46,052 original coordinates. It minimizes a weighted sum of absolute changes, adding inequalities as needed. The numerical search took 15 passes. The last pass used 1,452 inequalities in addition to the imposed signed relations, the normalization, the variable bounds and the previously identified tight relations. The saved [free-coordinate correction](../search/correction37.npz) is interpreted as dyadic data. Substitution in the original integer relations yields a rational point $x$ differing from the original trial by less than $3\times10^{-12}$ per coordinate after normalization.
+
+The initial dictionary did not yield a certified basis in the first attempt. The [second search](../segment37.py) generates extra directions by fitting positive matrix blocks at trace pairs along the segment back to the old one-face point $x_1$. Let $z_*=(39x+x_1)/40$ in normalized coordinates. This combination changes all entries by the same interpolation rule. It is essential to fit the measure again, since $x_1$ itself fails the joint test. The replay checks all 46,052 entries of the identity. Both rational points are strictly positive, satisfy all signed relations, have 460 tight comparisons among the original 170,833, and strictly satisfy the six additional price inequalities.
+
+| Point | Strict upper bound on its score | Certified lower margin on each even weight | Certified lower margin on each odd weight |
+|---|---:|---:|---:|
+| Repaired trial $x$ | 0.50248481662624 | $4.3\times10^{-9}$ | $7.03\times10^{-8}$ |
+| Interpolated point $z_*$ | 0.50248478340765 | $1.29\times10^{-8}$ | $7.39\times10^{-8}$ |
+
+The exact charge at the second point is
+
+$$
+ y_{\rm charge}(z_*)=\frac{30724505999007219796375013855230361106841}{77371252455336267181195264000000000000000}.
+$$
+
+### Certifying the measure
+
+The [restoration](../restore37.py) first repairs the shared coordinate vector, using exact substitution for signed relations and a correction in the remaining coordinates. The [verifier](../src/upper37.py) checks that rational point against the entire original list. It then rebuilds all 180 targets from this same point by assigning orbit masses to ordered labels, summing the spectator pair and applying the two congruences. Signed entries use outward bounds in both directions.
+
+In one sector, let $T$ be the square matrix of columns from the [certificate](../data/point37.zip) and $b$ the measured vector. There are 150 columns in the even block and 30 in the odd block. Both locations and directions are rational. The two exponentials, their normalization and the label coefficients are enclosed with rational operations. With $P=10^{48}$ the replay gives integer endpoints
+
+$$
+ A\le PT\le H,\qquad l\le Pb\le h.
+$$
+
+For positive trial weights $w/D$ and an approximate inverse $R/D$ set $U=PD$ and $J=|R|(H-A)$. The verifier forms
+
+$$
+ \eta=\left\|\,|U I-RA|+J\,\right\|_\infty,\qquad
+ e=\left\|\,|R(Dl-Aw)|+|R|D(h-l)+Jw\,\right\|_\infty .
+$$
+
+Here absolute values are entrywise and the matrix infinity norm uses row sums. The bounds give $\|I-RT/D\|_\infty\le\eta/U<1$. Thus $T$ is invertible. The exact weights satisfy
+
+$$
+ \|T^{-1}b-w/D\|_\infty\le\frac{e}{D(U-\eta)}<\frac{\min w}{D}.
+$$
+
+In particular all weights are strictly positive for the exact exponential. Take the direct sum of the two measures on the union of their supports and undo the congruence. Splitting each weight equally between $(z,t)$ and $(t,z)$ realizes the ordered products. This construction supplies every higher mixed moment from the same measure, including moments never used to fit the objective. It does not assert that the measure comes from a Wilson ensemble.
+
+### What further moment tests can change
+
+The same measured data admit a continuous, everywhere positive definite matrix density. Replace each pair of point masses by equal continuous probability bumps on the square near the two locations, using one-sided bumps at the boundary. Keep its positive rank-one direction. As the radii shrink, the two column matrices converge to the invertible matrices just certified. Subtract the measured moments of a sufficiently small positive constant identity density from the two right-hand sides. By continuity of matrix inversion the perturbed systems still have strictly positive weights. Restoring the constant density and undoing the congruence proves the assertion.
+
+Thus any tightening that keeps these measured data and follows solely from positivity of this joint measure at additional orders still admits the point. A further bound above its score must involve information beyond those requirements.

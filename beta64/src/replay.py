@@ -191,6 +191,8 @@ if __name__ == "__main__":
     cone36.previous(state.k)
     import benchmark36
     benchmark36.previous(state)
+    import upper37
+    upper37.check(state)
     import solution36
     solution36.append(state)
     import exp36
@@ -199,5 +201,6 @@ if __name__ == "__main__":
     opposite36.check(state.k)
     import two37
     two37.append(state)
+    upper37.prices(state)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)
