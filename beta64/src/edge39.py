@@ -82,3 +82,18 @@ def append(s):
     s.rows.extend(new)
     s.tags.extend(['edge39']*len(new))
     assert len({tuple(sorted(r.items())) for r in s.rows[-198:]})==198
+
+
+def after_refit(s,last='fine39'):
+    from benchmark36 import dot
+    assert len(s.rows)==171154
+    assert last in ('full39','fine39')
+    old=read('point38')
+    for tag,count,bad in [('full39',85,48),('fine39',73,40)]:
+        new=checks(s.k,tag)
+        assert len(new)==count and sum(dot(r,old)<0 for r in new)==bad
+        s.rows.extend(new)
+        s.tags.extend([tag]*count)
+        if tag==last:
+            break
+    assert len({tuple(sorted(r.items())) for r in s.rows[170956:]})==len(s.rows)-170956

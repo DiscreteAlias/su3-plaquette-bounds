@@ -67,6 +67,12 @@ def construct(s, options, ids, scale, weights):
 
 def restore(s, tag, search):
     options = np.vstack([refit37.proposals(refit37.TRIAL), net38.trial_prices()])
+    if tag in ('full39','fine39'):
+        # Keep only the old linear multipliers. Never use the support matching prices.
+        with np.load(price38.SEARCH/'trial39.npz',allow_pickle=False) as data:
+            proposal=data['row'][:181404].copy()
+        proposal[10571:]=np.maximum(0.,proposal[10571:])
+        options=np.vstack([options,proposal])
     G, scale, ids, E = budgets(recover36.matrix(s), options)
     solution36.append(s)
     two37.append(s)
@@ -77,12 +83,18 @@ def restore(s, tag, search):
         s.tags.extend([key]*len(rows))
         if key==tag:
             break
-    if tag=='edge39':
+    if tag in ('edge39','full39','fine39'):
         import edge39
         edge39.append(s)
+        if tag!='edge39':
+            edge39.after_refit(s,tag)
     if search:
         B = np.vstack([E]+[net38.auxrow(r) for r in s.rows[170833:]])
         weights = fit(G, B)
+    elif tag in ('full39','fine39'):
+        with np.load(price38.SEARCH/(tag+'.npz'),allow_pickle=False) as f:
+            weights=f['v']
+            assert np.array_equal(ids,f['ids'])
     elif tag=='edge39':
         with np.load(price38.SEARCH/'edge39.npz', allow_pickle=False) as f:
             weights=f['v']
@@ -104,9 +116,12 @@ if __name__ == '__main__':
     g = parser.add_mutually_exclusive_group()
     g.add_argument('--first', action='store_true')
     g.add_argument('--edge', action='store_true')
+    g.add_argument('--full', action='store_true')
+    g.add_argument('--fine', action='store_true')
     parser.add_argument('--search', action='store_true')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Choose a new output.')
-    tag = 'prelim39' if args.first else 'edge39' if args.edge else 'joint39'
+    tag = ('prelim39' if args.first else 'edge39' if args.edge else
+           'full39' if args.full else 'fine39' if args.fine else 'joint39')
     recover36.write(args.output, restore(recover36.build(), tag, args.search))

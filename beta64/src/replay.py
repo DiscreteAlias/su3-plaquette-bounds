@@ -217,5 +217,6 @@ if __name__ == "__main__":
     trace39.append(state)
     import edge39
     edge39.append(state)
+    edge39.after_refit(state)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)

@@ -1,6 +1,6 @@
 # Complex traces on the four incident faces
 
-The [real four-face witness](plane38.md#measuring-the-increase-after-readjustment) failed a [single phase test](phase38.md). Excluding a point leaves open whether a different assignment could achieve its score. Here three certificates settle that question for the joint complex data.
+The [real four-face witness](plane38.md#measuring-the-increase-after-readjustment) failed a [single phase test](phase38.md). Excluding a point leaves open whether a different assignment could achieve its score. Here five certificates settle that question for the joint complex data.
 
 ## The continuous program
 
@@ -116,3 +116,35 @@ $$
 Consequently $m_{\mathbb C}-m_4>0.00000139201631$. The lower endpoint moved up by 0.00000313639877 from the real program. This closes about 0.012405% of the gap from 0.50248527210125 to 0.52776954201452. The difference between the last two certificates also reflects freedom to choose new directions. It does not isolate the contribution of the two boundary tests.
 
 The [full feasible point](ceiling39.md) proves an upper endpoint for the complex minimum, including all individual lattice rows. The [full moment comparison on the projected system](projection39.md) gives a complementary limit on what can be obtained with the earlier combinations of the other lattice constraints.
+
+## Repricing after a joint lattice fit
+
+The [full feasibility calculation](ceiling39.md) uses every one of the 5,868 moment entries in the same search as the linear constraints. Its exact witness is an upper bound on the relaxed minimum. To find useful lower prices efficiently we also ran a separate [linear search](../solve39.py) that kept all 46,052 earlier coordinates free.
+
+This second search uses 10,297 nonnegative weights on common four-face sites with real seven-component axial vectors, in the [saved support](../search/support39.npz). It retains the 990 entries from the real program. Adding $t_i^2$ with spectator weights $\prod_{j\ne i}w(s_j)$ contributes 18 entries. The analogous $t_i$ and $z_i t_i$ add 10 each, all between the sectors. Average over $i$ using face symmetry. One set of weights matches all 1,028 entries. The earlier 123 complex tests are also present, including mixed tests. This smaller moment list is used only to obtain candidate linear prices.
+
+The linear search has 56,349 columns and 182,678 rows including the normalization. HiGHS 1.8.0 ran 130 interior point iterations. It omitted 669,839 small entries, reported a relative primal-dual gap of about $6.60\cdot10^{-7}$ and returned an imprecise result. The [trial](../search/trial39.npz) has a numerical score near 0.50249689 and some negative coordinates. This score is neither endpoint of the bracket.
+
+For the lower certificates we **discard** the support, all matching multipliers and all other rows of this trial beyond the original 181,404. Clip negative inequality multipliers to zero. Use the resulting linear combination as a fifth option alongside the four older options. Normalize by the charge coefficient and release the same 36 vertex multipliers. The final search used approximately 63.70% of the option derived from the real four-face fit and 36.30% of the newly obtained option. The integer reconstruction checks the result on every column and need not trust the linear solver.
+
+We iterated 100 times between separating negative directions and refitting the vertex prices with the earlier rows available. The next 90 solves retained the 85 newly priced directions and added a finer search over left-endpoint Hermite contacts. Contacts at $-1/20$ and $-2/20$ supplied many of the final directions. The [recorded prices](../price39.py) use the same everywhere valid character squares and scalar remainders as above. All 158 additional directions act on the original vertex variables. No restriction to a finite set of physical traces survives in the lower bound.
+
+| Certificate | Further directions | Negative at the real witness | Positive inequality multipliers | Strict lower endpoint |
+|---|---:|---:|---:|---:|
+| [After the lattice fit](../data/full39.zip) | 85 | 48 | 156,762 | 0.50249207414271 |
+| [Finer contacts](../data/fine39.zip) | 73 | 40 | 156,757 | 0.50249267916273 |
+
+The two integer checks give a final charge bound of
+
+$$
+ y_{\rm charge}\ge\frac{4964528868358135892907}{12500000000074956012422}.
+$$
+
+Thus the increase of the **certified floor** over 0.50248527210125 is 0.00000740706148 at the displayed precision. This closes roughly 0.029295% of the original gap. More importantly the new certificate beats the **feasible real upper endpoint** of 0.50248701648371, giving
+
+$$
+\boxed{m_{\mathbb C}>0.50249267916273},\qquad
+\boxed{m_{\mathbb C}-m_4>0.00000566267902}.
+$$
+
+The [simultaneous upper witness](ceiling39.md) leaves more than 85.16% of the remaining gap to 0.52776954201452 outside the reach of this relaxation.
