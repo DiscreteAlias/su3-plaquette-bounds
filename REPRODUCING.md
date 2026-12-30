@@ -59,9 +59,9 @@ Omit `--refined` to search the first system instead. The search verifies its res
 | [First two-face certificate](beta64/proofs/two37.md) | .venv/bin/python -I -B beta64/src/two37.py | Continuous two-face price PASS on 43 and 31 rectangles up to interchange |
 | Rebuild the programs, the integer bounds and the assignment exclusions | .venv/bin/python -I -B beta64/run_checks.py | FOUR PATHS PASS |
 
-The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 original inequalities, followed by two supporting inequalities for the full one-face program and two for the joint two-face program. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `PASS at beta=6.4, strict lower bound 0.50248352130064`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
+The full replay includes the shorter tests. Allow several minutes. It checks 46,052 variables, 10,570 equalities, one normalization and 170,833 original inequalities, followed by two supporting inequalities for the full one-face program and three for the joint two-face program. The example beginning with 0.50295197378002 passes the original 131,138 rows. It fails 13,351 of the next 29,663 tests and 2,526 of the 4,652 further rows. The [block extension](beta64/proofs/layer35.md) adds 5,380 more rows. It rejects this example on 648 rows and the rounded primal trial on 5,355. Expect `PASS at beta=6.4, strict lower bound 0.50248370125505`. The verifier reads the original direction file in [beta6](beta6/directions.zip) and recalculates the supports at $32/5$. See [the certificate guide](beta64/README.md) for the differences between the lists.
 
-The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all sixteen prefix digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
+The [ordered matrix digests](beta64/src/bind33.py) include the column dictionary, the unit and objective indices, every equality, the normalization and the successive lists of inequalities. For each list, sort column indices within a row and keep the order of the rows. The replay checks all seventeen prefix digests, accounts for every archived multiplier vector and requires both integer evaluators to reject a truncated vector and a negative inequality price.
 
 The [exact benchmark](beta64/proofs/benchmark36.md) is checked during the full replay. Expect `Earlier LP feasible with all 170833 rows, score below 0.50248153281360 PASS`. To regenerate a rational point from the signed trial using SciPy 1.17.0, choose a new output path and run
 
@@ -91,11 +91,13 @@ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 .venv/bin/python -I -B beta64/price37.py first37.zip
 ~~~
 
-The [wider price](beta64/proofs/two37.md#strict-increase-after-readjustment) can be regenerated from its [saved trial](beta64/search/wider37.npz) or searched again using the stored subset of indices. The full offline replay requires neither SciPy nor these optional runs.
+The [wider price](beta64/proofs/two37.md#strict-increase-after-readjustment) can be regenerated from its [saved trial](beta64/search/wider37.npz) or searched again using the stored subset of indices. The next [saved trial](beta64/search/broad37.npz) uses the last of those directions as a proposal and allows every signed equation to change price. The full offline replay requires neither SciPy nor these optional runs.
 
 ~~~sh
 .venv/bin/python -I -B beta64/refine37.py restored-wider37.zip
 .venv/bin/python -I -B beta64/refine37.py new-wider37.zip --search
+.venv/bin/python -I -B beta64/refine37.py restored-broad37.zip --broad
+.venv/bin/python -I -B beta64/refine37.py new-broad37.zip --broad --search
 ~~~
 
 The second command reruns six alternating fits. The numerical solver can issue precision warnings. All proof claims use the full exact checks.

@@ -277,6 +277,12 @@ def append(state):
     state.rows.append(row)
     state.tags.append('wider37')
     print('Wider two-face price PASS on 58 and 36 rectangles up to interchange', flush=True)
+    row, leaves = supporting(state.k, 'broad37')
+    assert leaves == [54, 34] and len(row) == 1523
+    assert -dot(row, old) > Q('0.00010421')*old[state.one]*max(map(abs, row.values()))
+    state.rows.append(row)
+    state.tags.append('broad37')
+    print('Broad two-face price PASS on 54 and 34 rectangles up to interchange', flush=True)
 
 
 if __name__ == '__main__':
