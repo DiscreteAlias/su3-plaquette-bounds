@@ -123,5 +123,6 @@ def verify(s):
     assert CHECKPOINTS
     negative_controls(state, a)
     solution36.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
-    print("Two-face gain in infimum above 0.00000117189154 PASS")
+    import upper37
+    upper37.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
     print("PASS at beta=6.4, strict lower bound", CHECKPOINTS[-1][2])

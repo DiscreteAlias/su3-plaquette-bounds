@@ -116,6 +116,21 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 
 Pass the option --trial beta64/search/trial37.npz to solve37.py to reuse the saved directions. The numerical search took about 50 minutes and stopped at 137 iterations with an imprecise status. The arithmetic replay reads the integer certificate directly. Reruns on other machines can vary, including whether repair succeeds.
 
+The [two-face witnesses](beta64/proofs/two37.md#measuring-the-change-in-the-minimum) are part of the offline replay. Look for these lines.
+
+~~~text
+0.50248465977416 < two-face minimum < 0.50248478340765 PASS
+0.00000117189154 < gain over one face < 0.00000135756643 PASS
+~~~
+
+The first optional command below uses the [saved correction](beta64/search/correction37.npz) and regenerates both rational points and all four positive representations. The second repeats the 15-pass sparse search. The third attempts to repair a different coupled trial. The numerical routines can return warnings even when their output is sufficient for exact repair. The exact check is decisive. Only the original data files belong in the data directory.
+
+~~~sh
+.venv/bin/python -I -B beta64/restore37.py restored-point37.zip
+.venv/bin/python -I -B beta64/restore37.py searched-point37.zip --search
+.venv/bin/python -I -B beta64/restore37.py new-point37.zip --trial new-trial37.npz
+~~~
+
 ### Joint one-face moment search at 6.4
 
 The full replay checks the [two-sided result](beta64/proofs/solution36.md) with integer and rational arithmetic. Expect the following two lines before the final conditional lower bound.

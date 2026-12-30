@@ -30,8 +30,11 @@ The [joint refit](proofs/solution36.md) brackets the minimum after all 288 missi
 |---|---:|---:|
 | Previous 170,833 inequalities | 0.50248147720298 | 0.50248153281360 |
 | All previous constraints and the full one-face program | 0.50248342584122 | 0.50248348788262 |
+| Full joint measure for two opposite faces | 0.50248465977416 | 0.50248478340765 |
 
-The gain in the minimum exceeds 0.00000189302762. The upper endpoints apply only to the two optimization problems. They give no physical upper bound. The odd sector already forces the stronger lower endpoint. The even sector can add less than 0.00000006204140 once the odd sector is present.
+The upper endpoints apply only to the optimization problems. They give no physical upper bound. The one-face program raises the minimum by more than 0.00000189302762. Its odd sector alone proves the one-face lower endpoint. Adding the even sector can increase that minimum by less than 0.00000006204140.
+
+The [two-face program](proofs/two37.md#measuring-the-change-in-the-minimum) then increases the minimum by strictly between 0.00000117189154 and 0.00000135756643. The [witness archive](data/point37.zip) supplies two rational points, each with a common measure in both sectors. For each point the [verifier](src/upper37.py) proves strict positivity of all 180 weights for the true exponential using integer enclosures. This limits the improvement obtainable from higher mixed moments of the same measure alone.
 
 The [whole one-face program](proofs/cone36.md) has an equivalent formulation with 90 scalar equations and positive matrix measures. The previous rounded trial has an exact 60-column representation for its even block and a negative quadratic form in the odd block. The [checker](src/cone36.py) verifies both statements.
 
