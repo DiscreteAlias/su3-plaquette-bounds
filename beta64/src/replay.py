@@ -210,5 +210,8 @@ if __name__ == "__main__":
     import plane38
     plane38.append(state)
     upper38.prices(state)
+    # This comparison uses phase data beyond the four real traces.
+    import phase38
+    phase38.check(state.k)
     results33.verify(state)
     print("FOUR PATHS PASS", flush=True)
