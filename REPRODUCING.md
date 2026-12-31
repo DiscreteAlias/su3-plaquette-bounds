@@ -311,6 +311,9 @@ firstcap39 all lattice constraints PASS, score below 0.50902973517624
 ceiling39 all lattice constraints PASS, score below 0.50902972316420
 blend39 all lattice constraints PASS, score below 0.50837545249615
 refit39 all lattice constraints PASS, score below 0.50624328543094
+common40 all lattice constraints PASS, score below 0.50592835740307
+join40 all lattice constraints PASS, score below 0.50591444607795
+0.50249267916273 < local overlap minimum < 0.50591444607795 PASS
 0.50249267916273 < complex four-face minimum < 0.50624328543094 PASS
 PASS at beta=6.4, strict lower bound 0.50249267916273
 ~~~
@@ -328,6 +331,23 @@ The first command below verifies the positive matrices and simultaneous repair o
 ~~~sh
 .venv/bin/python -I -B beta64/src/tensor39.py
 .venv/bin/python -I -B beta64/complex39.py
+~~~
+
+## Overlapping planes on 19 links
+
+The [overlap proof](beta64/proofs/overlap40.md) checks a common event in each earlier representative, two new joint laws, and the fourth trace moment after deleting the six weights. Run the first command for the distribution checks alone. Run the second for the full verification, including the corrected lattice assignments.
+
+~~~sh
+.venv/bin/python -I -B beta64/src/overlap40.py
+.venv/bin/python -I -B beta64/run_checks.py
+~~~
+
+Expect `All 65890 masses and 2206 conditional factorizations PASS` twice. The [first archive](beta64/data/common40.zip) preserves the previous vertex vector. The [second](beta64/data/join40.zip) uses new vertex data. The two archives include the exact changes to the lattice coordinates. NumPy proposes inverse factors and the acceptance inequalities use integer arithmetic.
+
+The optional numerical fit below also requires SciPy. It starts from the first law and refits all six slots at the second vertex vector. It tests numerical scalar and semidefinite feasibility. Use the exact replay above for the complete positivity and arithmetic certificates.
+
+~~~sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -I -B beta64/fit40.py
 ~~~
 
 ## Full joint complex witnesses

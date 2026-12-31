@@ -8,6 +8,8 @@ $$
 
 This is conditional on the [analytic arguments](proofs/README.md). The arithmetic is reproducible. The physical setting is the isotropic four-dimensional periodic hypercube with even $L\ge4$, Haar probability and one Wilson weight per unoriented plaquette. Neither a proof of the full target nor a calculation of an exact optimum is claimed.
 
+The [overlap calculation](proofs/overlap40.md) keeps a common distribution on all 19 local links across the three reflection planes. A conditional test rejects the four saved matrix measures. A new joint law preserves the earlier best vertex data. A [second joint law](data/join40.zip) and lattice refit bring the feasible score below 0.50591444607795. Even optimizing this relaxation leaves more than 86.46% of the gap to the target. The physical lower certificate is unchanged.
+
 The [complex four-face program](proofs/trace39.md) couples both axial sectors, allowing correlations between real and imaginary parts on different faces. The [latest certificate](data/fine39.zip) uses the refitted linear prices and finer Hermite contacts. It beats the feasible real-trace score by more than 0.00000566267902. The [full feasibility check](proofs/ceiling39.md) matches all 5,868 entries with one measure while satisfying all 171,312 inequalities. This relaxation cannot prove the full target. A [separate projection](proofs/projection39.md) tests what can be reached using only the earlier combinations of the nonvertex constraints.
 
 The [four-face price](proofs/plane38.md) uses a single positive matrix measure for both opposite pairs. Its [integer certificate](data/full38.zip) raises the lower endpoint by 0.00000061232709 at the displayed precision. The two-face feasible point then proves a gain above 0.00000048869360 in the minimum, with all earlier variables free.
@@ -36,7 +38,10 @@ The [joint refit](proofs/solution36.md) brackets the minimum after all 288 missi
 | All previous constraints and the full one-face program | 0.50248342584122 | 0.50248348788262 |
 | Full joint measure for two opposite faces | 0.50248465977416 | 0.50248478340765 |
 | Real traces on all four incident plane faces | 0.50248527210125 | 0.50248701648371 |
-| Complex traces on all four incident plane faces | 0.50249267916273 | 0.50624328543094 |
+| Complex traces on all four incident plane faces | 0.50249267916273 | 0.50591444607795 |
+| Shared local links on all three reflection planes | 0.50249267916273 | 0.50591444607795 |
+
+The last two rows use the same lower certificate and the same feasible point. Equality of their minima is open.
 
 The [four-face witness](proofs/plane38.md#measuring-the-increase-after-readjustment) satisfies all original rows and has a common measure on 666 symmetry classes of quadruples. The gain over two faces lies strictly between 0.00000048869360 and 0.00000235670955. The same data admit a continuous positive definite density, so adding more moments with no additional measurements cannot go beyond this witness.
 
