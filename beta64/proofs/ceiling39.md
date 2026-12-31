@@ -2,6 +2,8 @@
 
 At $\beta=32/5$ one and the same assignment passes every lattice row and has a common positive matrix measure for [all the prescribed complex moments](trace39.md). In particular the relaxation cannot establish the target $0.52776954201452$, even with an optimal choice of tests drawing only on this information.
 
+The later [local overlap construction](overlap40.md) tightens the complex upper endpoint to 0.50591444607795 and explains how the last assignment below can survive a failure of its original matrix measure.
+
 ## Full comparison
 
 Let $m_{\mathbb C}$ be the infimum in the joint complex program and $m_4$ its predecessor using real traces. Both use the same lower-endpoint score $\underline t+\underline\delta\, y$. The [lower certificate](trace39.md#repricing-after-a-joint-lattice-fit), [real four-face bracket](plane38.md#measuring-the-increase-after-readjustment) and the upper witnesses below give

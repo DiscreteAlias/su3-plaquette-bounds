@@ -188,6 +188,8 @@ def verify(s):
     tensor39.projected(s, CHECKPOINTS)
     import feasible39
     feasible39.check(s)
+    import overlap40
+    overlap40.check(s.k,s)
     feasible39.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
     solution36.bracket({tag: Q(floor) for tag, _, floor in CHECKPOINTS})
     import upper37

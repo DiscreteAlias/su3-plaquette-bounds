@@ -70,7 +70,7 @@ The [four-face feasible point](beta64/proofs/plane38.md#measuring-the-increase-a
 
 One [square using the imaginary part of a trace](beta64/proofs/phase38.md) excludes the four-face point. Its squared cross term exceeds the Cauchy–Schwarz limit by more than **57.35%**. The [joint complex-trace comparison](beta64/proofs/trace39.md) proves that including the complex data on the four faces increases the minimum by **more than 0.00000566267902**. The effect of the single square alone is unknown.
 
-There is now a [full feasible assignment for complex traces](beta64/proofs/ceiling39.md). It satisfies every lattice comparison and all 5,868 entries with one positive matrix measure. The relaxed minimum lies strictly between **0.50249267916273 and 0.50624328543094**. Even the upper endpoint falls short of the target by 0.02152625658358. The physical target remains open.
+The [three overlapping planes](beta64/proofs/overlap40.md) share a single law on the marked link and the six return paths. All four earlier matrix measures fail an overlap test. A replacement law preserves the best earlier assignment, and two refits give **0.50249267916273 < local overlap minimum < 0.50591444607795**. The stronger local program still cannot reach the target. Its new witnesses [fail a conditional Haar test](beta64/proofs/overlap40.md#a-further-shared-link-test). The physical target remains open.
 
 ## What changes at six
 
